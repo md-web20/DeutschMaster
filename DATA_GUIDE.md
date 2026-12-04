@@ -15,7 +15,12 @@ Learning content lives in `src/data/`. Add or update entries there; the React co
 - `src/data/vocab/index.ts` combines the level lists for the app. Add new level files to that export if you create one.
 - Vocabulary voice mode (`DE`, `DE → EN`, `DE → BN`, or `DE → EN → BN`) is saved in browser local storage. Bangla playback requires an installed Bangla speech voice.
 
-The 12 vocabulary categories are `Alltag & Haus`, `Familie & Menschen`, `Essen & Trinken`, `Arbeit & Beruf`, `Schule & Bildung`, `Reisen & Verkehr`, `Gesundheit & Körper`, `Einkaufen & Geld`, `Freizeit & Medien`, `Natur & Umwelt`, `Gesellschaft & Meinung`, and `Verben & Konnektoren`.
+Vocabulary entries use one of these 18 categories:
+
+- **Themen:** `Alltag & Haus`, `Familie & Menschen`, `Essen & Trinken`, `Arbeit & Beruf`, `Schule & Bildung`, `Reisen & Verkehr`, `Gesundheit & Körper`, `Einkaufen & Geld`, `Freizeit & Medien`, `Natur & Umwelt`, `Gesellschaft & Meinung`, and `Prüfung & Dokumente`.
+- **Wortarten & Grundlagen:** `Verben`, `Adjektive & Adverbien`, `Präpositionen`, `Konnektoren`, `Pronomen & Fragewörter`, and `Zeit, Zahlen & Maße`.
+
+The `article` field accepts `der`, `die`, `das`, `der/die`, `die/das`, `der/das`, or `null`. Use a slash-separated article when a noun has more than one valid gender. Plural-only nouns use `article: 'die'` and `grammarTag: 'Pl.'`.
 
 ## Grammar
 
@@ -40,6 +45,6 @@ The 12 vocabulary categories are `Alltag & Haus`, `Familie & Menschen`, `Essen &
 
 ## Types and saved progress
 
-- Shared content shapes are in `src/types/modules.ts`; app and saved-progress shapes are in `src/types/app.ts`.
+- Shared content shapes are in `src/types/modules.ts`; app and saved-progress shapes are in `src/types/app.ts`. Grammar rules support all vocabulary levels (A1–B2).
 - User progress, including saved reading words and module check-ins, is persisted through `src/utils/storage.ts`.
 - Browser speech sequencing, saved multilingual voice mode, and German pronunciation recognition helpers live in `src/utils/speech.ts`.

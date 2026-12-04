@@ -1,3 +1,5 @@
+import type { Article } from './app'
+
 export type BilingualText = {
   en: string
   bn: string
@@ -9,7 +11,7 @@ export type GlossaryEntry = {
   word: string
   meaningEn: string
   meaningBn: string
-  article?: 'der' | 'die' | 'das'
+  article?: Exclude<Article, null>
   pluralOrForms?: string
 }
 

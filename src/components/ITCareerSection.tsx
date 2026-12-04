@@ -6,6 +6,7 @@ import type { ITInterviewQuestion } from '../data/modules/itCareer'
 import { createGermanSpeechRecognition, isVoiceMode, loadVoiceMode, saveVoiceMode, speakGerman, speakMultilingual, stopSpeech } from '../utils/speech'
 import type { GermanSpeechRecognition, RecognitionErrorEvent, RecognitionEvent, VoiceMode } from '../utils/speech'
 import { uiText } from '../utils/language'
+import { articleColorClass } from '../utils/vocab'
 
 type ITCareerSectionProps = {
   lang: UiLang
@@ -47,10 +48,6 @@ function recognitionError(lang: UiLang, event: RecognitionErrorEvent): string {
     return bilingual(lang, 'No speech was detected. Try again near the microphone.', 'কোনো কথা শনাক্ত হয়নি। মাইক্রোফোনের কাছে থেকে আবার বলুন।')
   }
   return bilingual(lang, `Speech recognition stopped (${event.error}).`, `কথা শনাক্ত করা যায়নি (${event.error})।`)
-}
-
-function careerWordColor(article: string | null): string {
-  return article ? `word-${article}` : 'word-neutral'
 }
 
 export function ITCareerSection({ lang }: ITCareerSectionProps) {
@@ -182,7 +179,7 @@ export function ITCareerSection({ lang }: ITCareerSectionProps) {
         <div className="career-section-heading"><div><span className="section-kicker">{bilingual(lang, 'TAB A', 'ট্যাব A')}</span><h2>{bilingual(lang, 'IT & Office Wortschatz', 'আইটি ও অফিসের শব্দভাণ্ডার')}</h2></div><span>{itCareerVocabulary.length} {bilingual(lang, 'words', 'টি শব্দ')}</span></div>
         <div className="career-word-grid">
           {itCareerVocabulary.map((item) => <article className="career-word-card card" key={item.id}>
-            <div className={`article-badge ${careerWordColor(item.article)}`}>{item.article ?? '↗'}</div>
+            <div className={`article-badge ${articleColorClass(item.article)}`}>{item.article ?? '↗'}</div>
             <div className="career-word-content">
               <div className="career-word-heading"><h3 lang="de">{item.word}</h3><span className="level-tag">{item.level}</span><button type="button" className="audio-button" onClick={() => playSpeech({ de: item.word, en: item.meaningEn, bn: item.meaningBn })} aria-label={`Play ${item.word} with translations`}><Volume2 size={15} /></button></div>
               <p className="career-word-splitter">🧩 {item.wordSplitter}</p>

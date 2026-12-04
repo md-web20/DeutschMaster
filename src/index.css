@@ -534,10 +534,13 @@ header .text-sm {
 
 .vocab-category-pills {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-  gap: 8px;
+  gap: 10px;
   margin: 0 0 18px;
 }
+
+.vocab-category-group { display: grid; gap: 7px; }
+.vocab-category-group h2 { margin: 0; color: #64748b; font-size: 0.75rem; font-weight: 850; letter-spacing: 0.04em; }
+.vocab-category-group-pills { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
 
 .category-pill {
   display: flex;
@@ -1372,6 +1375,7 @@ header .text-sm {
 .article-badge.word-der { color: #1d4ed8; background: #dbeafe; }
 .article-badge.word-die { color: #be123c; background: #ffe4e6; }
 .article-badge.word-das { color: #047857; background: #d1fae5; }
+.article-badge.word-dual { width: auto; min-width: 48px; padding: 0 6px; color: #5b21b6; background: linear-gradient(135deg, #ede9fe, #e2e8f0); font-size: 0.72rem; }
 .article-badge.word-neutral { color: #b45309; background: #fef3c7; }
 
 .word-main,
@@ -1792,6 +1796,7 @@ header .text-sm {
 .article-choice-der.selected { border-color: #2563eb; color: #1d4ed8; background: #dbeafe; }
 .article-choice-die.selected { border-color: #e11d48; color: #be123c; background: #ffe4e6; }
 .article-choice-das.selected { border-color: #059669; color: #047857; background: #d1fae5; }
+.article-choice-dual.selected { border-color: #7c3aed; color: #5b21b6; background: linear-gradient(135deg, #ede9fe, #e2e8f0); }
 
 .typing-input-row {
   display: flex;
@@ -2285,7 +2290,9 @@ header .text-sm {
   gap: 4px;
 }
 
-.lookup-word { color: #312e81; font-size: 1rem; font-weight: 850; }
+.lookup-word { display: inline-flex; align-items: center; gap: 8px; color: #312e81; font-size: 1rem; font-weight: 850; }
+.lookup-article-badge { width: 30px; height: 28px; min-width: 30px; flex-basis: auto; border-radius: 8px; font-size: 0.68rem; }
+.lookup-article-badge.word-dual { min-width: 44px; }
 .lookup-meaning { color: #1e293b; line-height: 1.5; }
 .lookup-audio { width: 34px; height: 34px; }
 

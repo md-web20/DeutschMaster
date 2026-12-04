@@ -1,8 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { ArrowRight, BookOpen, Check, ChevronLeft, ChevronRight, Diamond, Headphones, Play, RotateCcw, Search, Sparkles, Square, Volume2, X } from 'lucide-react'
+import { VOCAB_CATEGORY_GROUPS, VOCAB_CATEGORY_META } from '../types/app'
 import type { Article, Level, UiLang, UserProgress, VocabCategory, VocabItem } from '../types/app'
 import { isVoiceMode, loadVoiceMode, saveVoiceMode, speakGerman, speakMultilingual, stopSpeech } from '../utils/speech'
 import type { SpeechSpeed, VoiceMode } from '../utils/speech'
+import { articleColorClass } from '../utils/vocab'
 
 type VocabSectionProps = {
   lang: UiLang
@@ -13,12 +15,12 @@ type VocabSectionProps = {
 
 type StudyMode = 'browse' | 'flashcards' | 'typing' | 'quick-revision'
 
-const categories: VocabCategory[] = [
-  'Alltag & Haus', 'Familie & Menschen', 'Essen & Trinken', 'Arbeit & Beruf',
-  'Schule & Bildung', 'Reisen & Verkehr', 'Gesundheit & Körper', 'Einkaufen & Geld',
-  'Freizeit & Medien', 'Natur & Umwelt', 'Gesellschaft & Meinung',
-  'Verben', 'Präpositionen', 'Konnektoren',
-]
+const categories: VocabCategory[] = VOCAB_CATEGORY_META.map(({ id }) => id)
+const categoryGroups = (['themen', 'grundlagen'] as const).map((group) => ({
+  id: group,
+  ...VOCAB_CATEGORY_GROUPS[group],
+  categories: VOCAB_CATEGORY_META.filter((item) => item.group === group),
+}))
 const levels: Level[] = ['A1', 'A2', 'B1', 'B2']
 const levelTabs: ('All' | Level)[] = ['All', ...levels]
 const chapters = Array.from({ length: 12 }, (_, index) => `Kapitel ${index + 1}`)
@@ -35,25 +37,9 @@ function copy(lang: UiLang, en: string, bn: string): string {
 }
 
 function categoryName(lang: UiLang, category: VocabCategory): string {
-  const en: Record<VocabCategory, string> = {
-    'Alltag & Haus': 'Everyday Life & Home', 'Familie & Menschen': 'Family & People',
-    'Essen & Trinken': 'Food & Drink', 'Arbeit & Beruf': 'Work & Careers',
-    'Schule & Bildung': 'School & Education', 'Reisen & Verkehr': 'Travel & Transport',
-    'Gesundheit & Körper': 'Health & Body', 'Einkaufen & Geld': 'Shopping & Money',
-    'Freizeit & Medien': 'Leisure & Media', 'Natur & Umwelt': 'Nature & Environment',
-    'Gesellschaft & Meinung': 'Society & Opinions', 'Verben': 'Verbs',
-    'Präpositionen': 'Prepositions', 'Konnektoren': 'Connectors',
-  }
-  const bn: Record<VocabCategory, string> = {
-    'Alltag & Haus': 'দৈনন্দিন জীবন ও ঘর', 'Familie & Menschen': 'পরিবার ও মানুষ',
-    'Essen & Trinken': 'খাবার ও পানীয়', 'Arbeit & Beruf': 'কাজ ও পেশা',
-    'Schule & Bildung': 'স্কুল ও শিক্ষা', 'Reisen & Verkehr': 'ভ্রমণ ও যাতায়াত',
-    'Gesundheit & Körper': 'স্বাস্থ্য ও শরীর', 'Einkaufen & Geld': 'কেনাকাটা ও অর্থ',
-    'Freizeit & Medien': 'অবসর ও গণমাধ্যম', 'Natur & Umwelt': 'প্রকৃতি ও পরিবেশ',
-    'Gesellschaft & Meinung': 'সমাজ ও মতামত', 'Verben': 'ক্রিয়া',
-    'Präpositionen': 'প্রিপোজিশন', 'Konnektoren': 'সংযোজক',
-  }
-  return lang === 'en' ? en[category] : bn[category]
+  const metadata = VOCAB_CATEGORY_META.find((item) => item.id === category)
+  if (!metadata) throw new Error(`Missing vocabulary category metadata: ${category}`)
+  return lang === 'en' ? metadata.labelEn : metadata.labelBn
 }
 
 function grammarTagColor(tag: string): string {
@@ -100,9 +86,8 @@ function proTip(item: VocabItem, lang: UiLang): string {
   return lang === 'bn' ? bn || en : lang === 'both' ? [bn, en].filter(Boolean).join(' · ') : en || bn
 }
 
-function getWordColor(item: VocabItem): string {
-  if (!item.article) return 'word-neutral'
-  return `word-${item.article}`
+function isArticleAnswerCorrect(answer: Article, expected: Article): boolean {
+  return answer !== null && expected !== null && (answer === expected || expected.split('/').includes(answer))
 }
 
 function localDate(): string {
@@ -153,6 +138,9 @@ export function VocabSection({ lang, progress, vocabulary, onProgressChange }: V
   const flashItem = flashcards.length ? flashcards[flashIndex % flashcards.length] : undefined
   const typingItems = useMemo(() => filtered.filter((item) => item.article !== null), [filtered])
   const typingItem = typingItems.length ? typingItems[typingIndex % typingItems.length] : undefined
+  const typingCorrect = typingItem !== undefined
+    && isArticleAnswerCorrect(articleAnswer, typingItem.article)
+    && typedWord.trim().toLocaleLowerCase() === typingItem.word.toLocaleLowerCase()
   const masteredCount = vocabulary.filter((item) => progress.srs[item.id] === 'mastered').length
   const learningCount = vocabulary.filter((item) => progress.srs[item.id] === 'learning').length
   const levelCounts = useMemo(() => ({
@@ -225,9 +213,8 @@ export function VocabSection({ lang, progress, vocabulary, onProgressChange }: V
 
   function submitTyping() {
     if (!typingItem) return
-    const isCorrect = articleAnswer === typingItem.article && typedWord.trim().toLocaleLowerCase() === typingItem.word.toLocaleLowerCase()
     setChecked(true)
-    if (isCorrect) {
+    if (typingCorrect) {
       speakWord(typingItem)
       grade(typingItem, 'mastered')
     }
@@ -376,14 +363,21 @@ export function VocabSection({ lang, progress, vocabulary, onProgressChange }: V
         </button>)}
       </nav>
 
-      <nav className="vocab-category-pills" role="tablist" aria-label={copy(lang, 'Vocabulary categories', 'শব্দভাণ্ডারের বিষয়')}>
-        <button type="button" role="tab" aria-selected={category === 'All'} className={`category-pill category-pill-all ${category === 'All' ? 'active' : ''}`} onClick={() => { resetStudy(); setCategory('All') }}>
-          <span>{copy(lang, 'All Categories', 'সব বিষয়')}</span><small>{categoryCounts.get('All') ?? 0}</small>
+      <nav className="vocab-category-pills" aria-label={copy(lang, 'Vocabulary categories', 'শব্দভাণ্ডারের বিষয়')}>
+        <button type="button" aria-pressed={category === 'All'} className={`category-pill category-pill-all ${category === 'All' ? 'active' : ''}`} onClick={() => { resetStudy(); setCategory('All') }}>
+          <span>{copy(lang, 'All Topics', 'সব বিষয়')}</span><small>{categoryCounts.get('All') ?? 0}</small>
         </button>
-        {categories.map((item, index) => (
-          <button type="button" role="tab" aria-selected={category === item} key={item} className={`category-pill category-pill-color-${index % 6} ${category === item ? 'active' : ''}`} onClick={() => { resetStudy(); setCategory(item) }}>
-            <span>{categoryName(lang, item)}</span><small>{categoryCounts.get(item) ?? 0}</small>
-          </button>
+        {categoryGroups.map((group) => (
+          <section className={`vocab-category-group vocab-category-group-${group.id}`} key={group.id}>
+            <h2>{copy(lang, `${group.labelEn} · ${group.labelDe}`, `${group.labelBn} · ${group.labelDe}`)}</h2>
+            <div className="vocab-category-group-pills" role="tablist" aria-label={copy(lang, group.labelEn, group.labelBn)}>
+              {group.categories.map((item, index) => (
+                <button type="button" role="tab" aria-selected={category === item.id} key={item.id} className={`category-pill category-pill-color-${index % 6} ${category === item.id ? 'active' : ''}`} onClick={() => { resetStudy(); setCategory(item.id) }}>
+                  <span>{categoryName(lang, item.id)}</span><small>{categoryCounts.get(item.id) ?? 0}</small>
+                </button>
+              ))}
+            </div>
+          </section>
         ))}
       </nav>
 
@@ -426,7 +420,7 @@ export function VocabSection({ lang, progress, vocabulary, onProgressChange }: V
                   ? (lang === 'en' ? '★ Medium' : '★ মাঝারি')
                   : (lang === 'en' ? '• Basic' : '• সাধারণ')
               return <article className={`word-row importance-${importance}`} key={item.id}>
-              <div className={`article-badge ${getWordColor(item)}`}>{item.article ?? '↗'}</div>
+              <div className={`article-badge ${articleColorClass(item.article)}`}>{item.article ?? '↗'}</div>
               <div className="word-main"><div className="word-title-line"><h3>{item.word}</h3>{item.grammarTag && <GrammarTag tag={item.grammarTag} />}<span className={`importance-tag importance-tag-${importance}`}>{importanceLabel}</span><span className="level-tag">{item.level}</span>{item.chapter && <span className="chapter-tag">{item.chapter}</span>}<button type="button" className="audio-button" onClick={() => speakWord(item)} aria-label={`Pronounce ${item.word} at normal speed`} title={copy(lang, 'Normal speed', 'স্বাভাবিক গতি')}><Volume2 size={15} /></button><button type="button" className="slow-audio-button" onClick={() => speakWord(item, 'slow')} aria-label={`Pronounce ${item.word} slowly`} title={copy(lang, 'Slow speed', 'ধীর গতি')}>0.72×</button>{lang !== 'en' && item.pronunciationBn && <span className="pronunciation-pill">🗣️ উচ্চারণ: {item.pronunciationBn}</span>}</div>{item.wordSplitter && <p className="word-splitter-pill">🧩 {lang === 'en' ? `Word-Splitter: ${item.wordSplitter}` : `শব্দ ভাঙা: ${item.wordSplitter}`}</p>}<WordMeaning item={item} lang={lang} /><WordExamples item={item} lang={lang} />{proTip(item, lang) && <div className="vocab-pro-tip"><strong>💎 {copy(lang, 'Exam / Real-Life Hack', 'পরীক্ষা / বাস্তব জীবনের কৌশল')}</strong><span>{proTip(item, lang)}</span></div>}</div>
               <div className="word-side"><span className="plural-label">{item.pluralOrForms}</span><span className="category-tag">{categoryName(lang, item.category)}</span><div className="grade-buttons"><button type="button" className="grade-learning" onClick={() => grade(item, 'learning')} title={copy(lang, 'Still learning', 'এখনও শিখছি')}>{copy(lang, 'Again', 'আবার')}</button><button type="button" className="grade-mastered" onClick={() => grade(item, 'mastered')} title={copy(lang, 'I know this', 'জানি')}><Check size={13} /> {copy(lang, 'Know it', 'জানি')}</button></div></div>
               </article>
@@ -438,12 +432,12 @@ export function VocabSection({ lang, progress, vocabulary, onProgressChange }: V
 
         {mode === 'flashcards' && <div className="practice-panel flash-panel">
           <div className="practice-topline"><span className="practice-label"><RotateCcw size={14} /> {copy(lang, 'RETRIEVAL PRACTICE', 'মনে করার অনুশীলন')}</span><span className="practice-counter">{flashcards.length ? `${flashIndex + 1} / ${flashcards.length}` : '0 / 0'}</span></div>
-          {flashItem ? <><button type="button" className={`flashcard ${flipped ? 'flipped' : ''}`} onClick={() => setFlipped((value) => !value)} aria-label={copy(lang, 'Flip flashcard', 'কার্ড উল্টান')}><span className={`article-badge ${getWordColor(flashItem)}`}>{flashItem.article ?? '↗'}</span>{!flipped ? <><span className="flash-word-heading"><strong>{flashItem.word}</strong>{flashItem.grammarTag && <GrammarTag tag={flashItem.grammarTag} />}</span><span className="flash-level">{flashItem.level} · {categoryName(lang, flashItem.category)}</span>{flashItem.wordSplitter && <span className="flash-word-splitter">🧩 {flashItem.wordSplitter}</span>}<span className="flash-hint">{copy(lang, 'Click or press Space to reveal', 'দেখতে ক্লিক করুন বা Space চাপুন')}</span></> : <><WordMeaning item={flashItem} lang={lang} className="flash-meaning" /><span className="flash-answer-word"><span>{flashItem.word}</span>{flashItem.grammarTag && <GrammarTag tag={flashItem.grammarTag} />}<span>· {flashItem.pluralOrForms}</span></span><WordExamples item={flashItem} lang={lang} className="flash-example" />{flashItem.wordSplitter && <span className="flash-word-splitter">🧩 {flashItem.wordSplitter}</span>}</>}<span className="flash-audio" onClick={(event) => { event.stopPropagation(); speakWord(flashItem) }}><Volume2 size={16} /> {copy(lang, 'Listen', 'শুনুন')}</span><span className="flash-slow-audio" onClick={(event) => { event.stopPropagation(); speakWord(flashItem, 'slow') }}>0.72× {copy(lang, 'Slow', 'ধীরে')}</span>{lang !== 'en' && flashItem.pronunciationBn && <span className="flash-pronunciation">🗣️ উচ্চারণ: {flashItem.pronunciationBn}</span>}{proTip(flashItem, lang) && <span className="flash-pro-tip">💎 {copy(lang, 'Exam / Real-Life Hack', 'পরীক্ষা / বাস্তব জীবনের কৌশল')}: {proTip(flashItem, lang)}</span>}</button><div className="flash-controls"><button type="button" className="secondary-button" onClick={nextFlashcard}><ChevronLeft size={16} />{copy(lang, 'Skip', 'এড়িয়ে যান')}</button><span>{copy(lang, 'How well did you remember?', 'কতটা মনে ছিল?')}</span><button type="button" className="grade-learning" onClick={() => { grade(flashItem, 'learning'); nextFlashcard() }}>{copy(lang, 'Still learning', 'শিখছি')}</button><button type="button" className="grade-mastered" onClick={() => grade(flashItem, 'mastered')}><Check size={14} />{copy(lang, 'Got it', 'পেরেছি')}</button></div></> : <div className="empty-state"><Check size={22} /><strong>{copy(lang, 'All caught up!', 'সব রিভিউ শেষ!')}</strong><span>{copy(lang, 'No new or learning words in the current selection.', 'এই নির্বাচনে নতুন বা শেখার মতো শব্দ নেই।')}</span></div>}
+          {flashItem ? <><button type="button" className={`flashcard ${flipped ? 'flipped' : ''}`} onClick={() => setFlipped((value) => !value)} aria-label={copy(lang, 'Flip flashcard', 'কার্ড উল্টান')}><span className={`article-badge ${articleColorClass(flashItem.article)}`}>{flashItem.article ?? '↗'}</span>{!flipped ? <><span className="flash-word-heading"><strong>{flashItem.word}</strong>{flashItem.grammarTag && <GrammarTag tag={flashItem.grammarTag} />}</span><span className="flash-level">{flashItem.level} · {categoryName(lang, flashItem.category)}</span>{flashItem.wordSplitter && <span className="flash-word-splitter">🧩 {flashItem.wordSplitter}</span>}<span className="flash-hint">{copy(lang, 'Click or press Space to reveal', 'দেখতে ক্লিক করুন বা Space চাপুন')}</span></> : <><WordMeaning item={flashItem} lang={lang} className="flash-meaning" /><span className="flash-answer-word"><span>{flashItem.word}</span>{flashItem.grammarTag && <GrammarTag tag={flashItem.grammarTag} />}<span>· {flashItem.pluralOrForms}</span></span><WordExamples item={flashItem} lang={lang} className="flash-example" />{flashItem.wordSplitter && <span className="flash-word-splitter">🧩 {flashItem.wordSplitter}</span>}</>}<span className="flash-audio" onClick={(event) => { event.stopPropagation(); speakWord(flashItem) }}><Volume2 size={16} /> {copy(lang, 'Listen', 'শুনুন')}</span><span className="flash-slow-audio" onClick={(event) => { event.stopPropagation(); speakWord(flashItem, 'slow') }}>0.72× {copy(lang, 'Slow', 'ধীরে')}</span>{lang !== 'en' && flashItem.pronunciationBn && <span className="flash-pronunciation">🗣️ উচ্চারণ: {flashItem.pronunciationBn}</span>}{proTip(flashItem, lang) && <span className="flash-pro-tip">💎 {copy(lang, 'Exam / Real-Life Hack', 'পরীক্ষা / বাস্তব জীবনের কৌশল')}: {proTip(flashItem, lang)}</span>}</button><div className="flash-controls"><button type="button" className="secondary-button" onClick={nextFlashcard}><ChevronLeft size={16} />{copy(lang, 'Skip', 'এড়িয়ে যান')}</button><span>{copy(lang, 'How well did you remember?', 'কতটা মনে ছিল?')}</span><button type="button" className="grade-learning" onClick={() => { grade(flashItem, 'learning'); nextFlashcard() }}>{copy(lang, 'Still learning', 'শিখছি')}</button><button type="button" className="grade-mastered" onClick={() => grade(flashItem, 'mastered')}><Check size={14} />{copy(lang, 'Got it', 'পেরেছি')}</button></div></> : <div className="empty-state"><Check size={22} /><strong>{copy(lang, 'All caught up!', 'সব রিভিউ শেষ!')}</strong><span>{copy(lang, 'No new or learning words in the current selection.', 'এই নির্বাচনে নতুন বা শেখার মতো শব্দ নেই।')}</span></div>}
         </div>}
 
         {mode === 'typing' && <div className="practice-panel typing-panel">
           <div className="practice-topline"><span className="practice-label"><Sparkles size={14} /> {copy(lang, 'SPELL IT · SAY THE ARTICLE', 'বানান লিখুন · আর্টিকেল বাছুন')}</span><span className="practice-counter">{typingItems.length ? `${typingIndex + 1} / ${typingItems.length}` : '0 / 0'}</span></div>
-          {typingItem ? <><div className="typing-prompt"><span className="typing-level">{typingItem.level} · {categoryName(lang, typingItem.category)}</span><p>{lang === 'bn' ? typingItem.exampleBn : typingItem.exampleEn}</p><small>{copy(lang, 'Complete the German word from this example', 'উদাহরণ দেখে জার্মান শব্দটি লিখুন')}</small></div><div className="article-choice">{(['der', 'die', 'das'] as const).map((article) => <button key={article} type="button" onClick={() => { setArticleAnswer(article); setChecked(false) }} className={`article-choice-${article} ${articleAnswer === article ? 'selected' : ''}`}>{article}</button>)}</div><div className="typing-input-row"><input ref={inputRef} value={typedWord} onChange={(event) => { setTypedWord(event.target.value); setChecked(false) }} onKeyDown={(event) => { if (event.key === 'Enter') submitTyping() }} placeholder={copy(lang, 'Type the German word…', 'জার্মান শব্দটি লিখুন…')} autoComplete="off" /><button type="button" className="primary-button" onClick={submitTyping}>{copy(lang, 'Check', 'যাচাই')} <ArrowRight size={15} /></button></div><div className="special-keys">{specialChars.map((character) => <button key={character} type="button" onClick={() => insertCharacter(character)}>{character}</button>)}<span>{copy(lang, 'German characters', 'জার্মান অক্ষর')}</span></div>{checked && <div className={`typing-feedback ${articleAnswer === typingItem.article && typedWord.trim().toLocaleLowerCase() === typingItem.word.toLocaleLowerCase() ? 'correct' : 'incorrect'}`}>{articleAnswer === typingItem.article && typedWord.trim().toLocaleLowerCase() === typingItem.word.toLocaleLowerCase() ? <><Check size={16} />{copy(lang, 'Richtig! Great work.', 'ঠিক হয়েছে! দারুণ।')}</> : <><X size={16} />{copy(lang, `Not quite — the answer is ${typingItem.article} ${typingItem.word}.`, `ঠিক হয়নি — উত্তর ${typingItem.article} ${typingItem.word}।`)}</>}</div>}<div className="typing-bottom"><button type="button" className="quiet-button" onClick={() => speakWord(typingItem)}><Headphones size={15} />{copy(lang, 'Hear the word', 'শব্দটি শুনুন')}</button><button type="button" className="quiet-button" onClick={nextTyping}>{copy(lang, 'Next word', 'পরের শব্দ')} <ChevronRight size={15} /></button></div></> : <div className="empty-state"><strong>{copy(lang, 'No nouns in this selection', 'এই নির্বাচনে কোনো বিশেষ্য নেই')}</strong><span>{copy(lang, 'Adjust the filters to find words with articles.', 'আর্টিকেলসহ শব্দ পেতে ফিল্টার পরিবর্তন করুন.')}</span></div>}
+          {typingItem ? <><div className="typing-prompt"><span className="typing-level">{typingItem.level} · {categoryName(lang, typingItem.category)}</span><p>{lang === 'bn' ? typingItem.exampleBn : typingItem.exampleEn}</p><small>{copy(lang, 'Complete the German word from this example', 'উদাহরণ দেখে জার্মান শব্দটি লিখুন')}</small></div><div className="article-choice">{(['der', 'die', 'das'] as const).map((article) => <button key={article} type="button" onClick={() => { setArticleAnswer(article); setChecked(false) }} className={`article-choice-${article} ${articleAnswer === article ? 'selected' : ''}`}>{article}</button>)}{typingItem.article?.includes('/') && <button type="button" onClick={() => { setArticleAnswer(typingItem.article); setChecked(false) }} className={`article-choice-dual ${articleAnswer === typingItem.article ? 'selected' : ''}`}>{typingItem.article}</button>}</div><div className="typing-input-row"><input ref={inputRef} value={typedWord} onChange={(event) => { setTypedWord(event.target.value); setChecked(false) }} onKeyDown={(event) => { if (event.key === 'Enter') submitTyping() }} placeholder={copy(lang, 'Type the German word…', 'জার্মান শব্দটি লিখুন…')} autoComplete="off" /><button type="button" className="primary-button" onClick={submitTyping}>{copy(lang, 'Check', 'যাচাই')} <ArrowRight size={15} /></button></div><div className="special-keys">{specialChars.map((character) => <button key={character} type="button" onClick={() => insertCharacter(character)}>{character}</button>)}<span>{copy(lang, 'German characters', 'জার্মান অক্ষর')}</span></div>{checked && <div className={`typing-feedback ${typingCorrect ? 'correct' : 'incorrect'}`}>{typingCorrect ? <><Check size={16} />{copy(lang, 'Richtig! Great work.', 'ঠিক হয়েছে! দারুণ।')}</> : <><X size={16} />{copy(lang, `Not quite — the answer is ${typingItem.article} ${typingItem.word}.`, `ঠিক হয়নি — উত্তর ${typingItem.article} ${typingItem.word}।`)}</>}</div>}<div className="typing-bottom"><button type="button" className="quiet-button" onClick={() => speakWord(typingItem)}><Headphones size={15} />{copy(lang, 'Hear the word', 'শব্দটি শুনুন')}</button><button type="button" className="quiet-button" onClick={nextTyping}>{copy(lang, 'Next word', 'পরের শব্দ')} <ChevronRight size={15} /></button></div></> : <div className="empty-state"><strong>{copy(lang, 'No nouns in this selection', 'এই নির্বাচনে কোনো বিশেষ্য নেই')}</strong><span>{copy(lang, 'Adjust the filters to find words with articles.', 'আর্টিকেলসহ শব্দ পেতে ফিল্টার পরিবর্তন করুন.')}</span></div>}
         </div>}
 
         {mode === 'quick-revision' && <section className="quick-revision">
@@ -465,7 +459,7 @@ export function VocabSection({ lang, progress, vocabulary, onProgressChange }: V
                 <div className={`quick-revision-row ${quickActiveWordId === item.id ? 'active' : ''}`} role="listitem" key={item.id}>
                   <span className={`quick-status-marker quick-status-${status}`} role="img" aria-label={copy(lang, status === 'mastered' ? 'Mastered' : status === 'learning' ? 'Learning' : 'New', status === 'mastered' ? 'আয়ত্ত' : status === 'learning' ? 'শিখছি' : 'নতুন')} />
                   <div className="quick-revision-word">
-                    <span className={`article-badge ${getWordColor(item)}`}>{item.article ?? '↗'}</span>
+                    <span className={`article-badge ${articleColorClass(item.article)}`}>{item.article ?? '↗'}</span>
                     <strong>{item.word}</strong>
                     {item.grammarTag && <GrammarTag tag={item.grammarTag} />}
                   </div>

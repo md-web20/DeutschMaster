@@ -4,6 +4,7 @@ import type { UiLang, VocabItem } from '../types/app'
 import type { GlossaryEntry } from '../types/modules'
 import { speakGerman } from '../utils/speech'
 import { learningText, uiText } from '../utils/language'
+import { articleColorClass } from '../utils/vocab'
 
 type ClickableGermanTextProps = {
   text: string
@@ -119,7 +120,10 @@ export function ClickableGermanText({
       {selected && selectedItem && (
         <aside className="word-lookup" aria-live="polite">
           <div className="lookup-copy">
-            <span className="lookup-word">{selected.entry.article ? `${selected.entry.article} ` : ''}{selected.entry.word || selected.word}</span>
+            <span className="lookup-word">
+              {selected.entry.article && <span className={`article-badge lookup-article-badge ${articleColorClass(selected.entry.article)}`}>{selected.entry.article}</span>}
+              {selected.entry.word || selected.word}
+            </span>
             <span className="lookup-meaning">{learningText(lang, selected.entry.meaningEn, selected.entry.meaningBn)}</span>
           </div>
           <button type="button" className="lookup-audio" onClick={() => speakGerman(selected.word)} aria-label={`Pronounce ${selected.word}`}>
