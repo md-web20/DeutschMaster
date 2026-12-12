@@ -757,6 +757,10 @@ const chapterSeventeen: GrammarRule = {
 
 export const kapitel16_20Grammar: GrammarRule[] = [
     chapterSixteen,
+    chapterSeventeen,
+    //chapterEighteen,
+    //chapterNineteen,
+    //chapterTwenty
 
 
 ]
