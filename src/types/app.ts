@@ -1,6 +1,9 @@
 export type UiLang = 'bn' | 'en' | 'both'
 export type Level = 'A1' | 'A2' | 'B1' | 'B2'
-export type Article = 'der' | 'die' | 'das' | 'der/die' | 'die/das' | 'der/das' | null
+export type Article = 'der' | 'die' | 'das' | 'der/die' | 'die/der' | 'die/das' | 'der/das' | 'das/der' | null
+
+export type { GrammarRule, GrammarCategory, GrammarTable } from './grammar'
+
 
 export type VocabCategory =
   // Themen (বিষয়ভিত্তিক)
@@ -206,39 +209,8 @@ export type VocabItem = {
   importance?: 'high' | 'medium' | 'basic'
 }
 
-export type GrammarSegment = {
-  text: string
-  role?: 'subject' | 'verb' | 'object' | 'connector'
-}
 
-export type GrammarRule = {
-  id: string
-  level: Level
-  chapter?: string
-  titleEn: string
-  titleBn: string
-  explanationEn: string
-  explanationBn: string
-  examples: {
-    segments: GrammarSegment[]
-    pronunciationBn?: string
-    meaningEn: string
-    meaningBn: string
-  }[]
-  fillBlank: {
-    prompt: string
-    choices: string[]
-    answer: string
-    explanationEn: string
-    explanationBn: string
-  }
-  wordOrder: {
-    tokens: string[]
-    answer: string[]
-    explanationEn: string
-    explanationBn: string
-  }
-}
+
 
 export type SrsStatus = 'new' | 'learning' | 'mastered'
 export type GoetheModule = 'lesen' | 'hoeren' | 'schreiben' | 'sprechen'
@@ -270,6 +242,18 @@ export type ModelltestAttempt = {
   moduleScores: ModelltestModuleScores
 }
 
+export type TutorWeakness = {
+  count: number
+  lastSeen: string
+  labelBn: string
+  labelEn: string
+}
+
+export type GrammarRuleCompletion = {
+  score: number
+  total: number
+}
+
 export type UserProgress = {
   srs: Record<string, SrsStatus>
   xp: number
@@ -281,4 +265,6 @@ export type UserProgress = {
   writingCheckIns: WritingCheckIn[]
   speakingCheckIns: SpeakingCheckIn[]
   modelltestHistory: ModelltestAttempt[]
+  tutorWeaknesses: Record<string, TutorWeakness>
+  completedGrammarRules?: Record<string, GrammarRuleCompletion>
 }

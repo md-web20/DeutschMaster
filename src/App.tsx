@@ -14,6 +14,7 @@ import type { UiLang, UserProgress } from './types/app'
 import { loadUiLang, progressStorage, saveUiLang } from './utils/storage'
 
 const ITCareerSection = lazy(() => import('./components/ITCareerSection').then((module) => ({ default: module.ITCareerSection })))
+const SatzbauStudioSection = lazy(() => import('./components/SatzbauStudioSection').then((module) => ({ default: module.SatzbauStudioSection })))
 
 function App() {
   const [lang, setLang] = useState<UiLang>(loadUiLang)
@@ -48,7 +49,7 @@ function App() {
       ) : activeTab === 'Vocabulary' ? (
         <VocabSection lang={lang} progress={progress} vocabulary={learningVocabulary} onProgressChange={setProgress} />
       ) : activeTab === 'Grammar' ? (
-        <GrammarSection lang={lang} onProgressChange={setProgress} />
+        <GrammarSection lang={lang} progress={progress} onProgressChange={setProgress} />
       ) : activeTab === 'Lesen' ? (
         <LesenSection lang={lang} progress={progress} onProgressChange={setProgress} />
       ) : activeTab === 'Hören' ? (
@@ -60,6 +61,10 @@ function App() {
       ) : activeTab === 'IT & Karriere' ? (
         <Suspense fallback={<main className="page-wrap">{lang === 'en' ? 'Loading IT & Karriere…' : 'লোড হচ্ছে…'}</main>}>
           <ITCareerSection lang={lang} />
+        </Suspense>
+      ) : activeTab === 'Satzbau-Studio' ? (
+        <Suspense fallback={<main className="page-wrap">{lang === 'en' ? 'Loading Tutor Lab…' : 'বাক্য ল্যাব লোড হচ্ছে…'}</main>}>
+          <SatzbauStudioSection lang={lang} progress={progress} onProgressChange={setProgress} />
         </Suspense>
       ) : (
         null

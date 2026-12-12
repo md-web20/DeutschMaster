@@ -26,6 +26,8 @@ export const initialProgress: UserProgress = {
   writingCheckIns: [],
   speakingCheckIns: [],
   modelltestHistory: [],
+  tutorWeaknesses: {},
+  completedGrammarRules: {},
   moduleScores: {
     vocab: 0,
     grammar: 0,
@@ -39,6 +41,49 @@ export const initialProgress: UserProgress = {
 export interface ProgressStorage {
   load(): UserProgress
   save(progress: UserProgress): void
+}
+
+function validTutorWeaknesses(value: unknown): UserProgress['tutorWeaknesses'] {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return {}
+  return Object.fromEntries(
+    Object.entries(value).flatMap(([key, entry]) => {
+      if (!entry || typeof entry !== 'object') return []
+      const weakness = entry as Partial<UserProgress['tutorWeaknesses'][string]>
+      if (
+        typeof weakness.count !== 'number'
+        || !Number.isFinite(weakness.count)
+        || typeof weakness.lastSeen !== 'string'
+        || typeof weakness.labelBn !== 'string'
+        || typeof weakness.labelEn !== 'string'
+      ) return []
+      return [[key, {
+        count: Math.max(0, weakness.count),
+        lastSeen: weakness.lastSeen,
+        labelBn: weakness.labelBn,
+        labelEn: weakness.labelEn,
+      }]]
+    }),
+  )
+}
+
+function validCompletedGrammarRules(value: unknown): NonNullable<UserProgress['completedGrammarRules']> {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return {}
+  return Object.fromEntries(
+    Object.entries(value).flatMap(([key, entry]) => {
+      if (!entry || typeof entry !== 'object') return []
+      const completion = entry as { score?: unknown; total?: unknown }
+      if (
+        typeof completion.score !== 'number'
+        || !Number.isInteger(completion.score)
+        || typeof completion.total !== 'number'
+        || !Number.isInteger(completion.total)
+        || completion.total < 1
+        || completion.score < 0
+        || completion.score > completion.total
+      ) return []
+      return [[key, { score: completion.score, total: completion.total }]]
+    }),
+  )
 }
 
 export const progressStorage: ProgressStorage = {
@@ -56,6 +101,8 @@ export const progressStorage: ProgressStorage = {
         writingCheckIns: saved.writingCheckIns ?? [],
         speakingCheckIns: saved.speakingCheckIns ?? [],
         modelltestHistory: saved.modelltestHistory ?? [],
+        tutorWeaknesses: validTutorWeaknesses(saved.tutorWeaknesses),
+        completedGrammarRules: validCompletedGrammarRules(saved.completedGrammarRules),
         moduleScores: { ...initialProgress.moduleScores, ...saved.moduleScores },
       }
     } catch (error) {

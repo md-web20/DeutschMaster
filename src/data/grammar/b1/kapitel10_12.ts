@@ -1,0 +1,1039 @@
+import type { GrammarRule } from '../../../types/grammar'
+
+const b1Kapitel10: GrammarRule = {
+  id: 'b1-kap-10-plusquamperfekt-nachdem',
+  level: 'B1',
+  chapter: 'Kapitel 10',
+  category: 'Verben & Tempora',
+  titleDe: 'Plusquamperfekt & nachdem: Vorzeitigkeit in der Vergangenheit',
+  titleBn: 'অতীতের অতীত (Plusquamperfekt) এবং „nachdem“-এর সময়ের ধাপ নিয়ম',
+  titleEn: 'Past Perfect (Plusquamperfekt) & nachdem: Sequence of Past Events',
+  formula:
+    '১) Plusquamperfekt গঠন: hatte / war (Präteritum) + ... + Partizip II (Ende)\n' +
+    '২) „nachdem“ অতীত ধাপ নিয়ম (সবচেয়ে জরুরি!): Nachdem + [Plusquamperfekt: hatte/war ... Partizip II], [Präteritum / Perfekt] ...\n' +
+    '৩) „nachdem“ বর্তমান/ভবিষ্যৎ ধাপ নিয়ম: Nachdem + [Perfekt: habe/bin ... Partizip II], [Präsens / Futur I] ...',
+  explanationBn:
+    '🧠 ব্রেনে চিরতরে সেভ করার মেমোরি হুক — "টাইম মেশিন: অতীতের ভেতরে এক তলা নিচে!":\n' +
+    'ধরো, গতকাল দুটি ঘটনা ঘটেছে:\n' +
+    '   • সন্ধ্যা ৭:০০ টায়: আমি ফাইলটি সেভ করলাম (বেশি পুরোনো কাজ = "অতীতের অতীত" = **Plusquamperfekt**)।\n' +
+    '   • সন্ধ্যা ৭:৩০ টায়: আমি ল্যাপটপ বন্ধ করলাম (পরবর্তী সাধারণ অতীত = **Präteritum** বা **Perfekt**)।\n' +
+    'জার্মানরা যখন অতীতের দুই ঘটনার মধ্যে কোনটি **আরও আগে** ঘটেছে তা স্পষ্ট করতে চায়, তখন প্রথম ঘটনাটিকে ১ তলা নিচে নামিয়ে দেয়—এটাই `Plusquamperfekt`!\n\n' +
+    '⚙️ গঠন করার ১-সেকেন্ডের জাদু (কোনো নতুন মুখস্থ নেই!):\n' +
+    'তুমি তো ইতিমধ্যেই A1/A2-তে `Perfekt` (`habe` / `bin` + Partizip II) শিখেছ! এবার শুধু মাঝখানের `habe`-কে বানিয়ে দাও **`hatte`**, আর `bin`-কে বানিয়ে দাও **`war`** — ব্যস, ১০০% Plusquamperfekt তৈরি!\n' +
+    '   • Perfekt: Ich **habe** gegessen. -> Plusquamperfekt: Ich **hatte** gegessen.\n' +
+    '   • Perfekt: Der Zug **ist** abgefahren. -> Plusquamperfekt: Der Zug **war** abgefahren.\n' +
+    '(মনে রেখো `sein / war` কখন বসে: স্থান পরিবর্তন A->B যেমন `gehen, fahren, kommen, ankommen, umziehen`, অবস্থার পরিবর্তন যেমন `aufwachen, einschlafen, sterben`, এবং বিশেষ ক্রিয়া `sein, bleiben, werden, passieren, geschehen`)।\n\n' +
+    '🪜 „nachdem“-এর অকাট্য "১-ধাপ পেছনের নিয়ম" (Zeitenfolge):\n' +
+    '`nachdem` (= "... করার পর") একটি Subjunktor, তাই এর Verb একদম শেষে বসে। আর এর ভেতরের ঘটনাটি যেহেতু মূল বাক্যের আগেই শেষ হয়েছে, তাই `nachdem`-এর টেন্স সবসময় মূল বাক্যের টেন্স থেকে **ঠিক এক ধাপ পেছনে** থাকবে!\n' +
+    '   • ক) অতীতের গল্প/রিপোর্ট (৮০% পরীক্ষায় এটিই আসে!): মূল বাক্য **Präteritum / Perfekt** হলে -> `nachdem`-বাক্য হবে **Plusquamperfekt**!\n' +
+    '     উদাহরণ: "**Nachdem** ich die E-Mail **gelesen hatte**, **antwortete** ich sofort." (বা "...**habe** ich sofort **geantwortet**.")\n' +
+    '   • খ) বর্তমান বা ভবিষ্যতের রুটিন (২০%): মূল বাক্য **Präsens / Futur** হলে -> `nachdem`-বাক্য হবে **Perfekt**!\n' +
+    '     উদাহরণ: "**Nachdem** du die Datei **gespeichert hast**, **schließt** du das Programm."\n' +
+    '   • 🚨 সাবধান (ভুলেও দুদিকেই একই টেন্স নয়!): কখনোই "Nachdem ich las, antwortete ich" লিখবে না—দুদিকে সমান টেন্স দিলে `nachdem`-এর সিঁড়ি ভেঙে যায়!\n\n' +
+    '🔺 ত্রিমুখী যুদ্ধ: `nachdem` vs `nach` vs `danach`:\n' +
+    '   • **nachdem** (Subjunktor — Verb শেষে): "**Nachdem** wir gegessen **hatten**, gingen wir spazieren."\n' +
+    '   • **nach** (Präposition + Dativ Noun, কোনো Verb নেই!): "**Nach** dem Essen gingen wir spazieren."\n' +
+    '   • **danach** (Adverb — Pos 1 নিলে Inversion!): "Wir hatten gegessen. **Danach** **gingen** wir spazieren."\n\n' +
+    '🔥 A2 (সাধারণ) বনাম B1 (৯০%+ এক্সাম স্টাইল) তুলনা:\n' +
+    '• A2: "Zuerst habe ich den Text geprüft. Danach habe ich ihn abgeschickt."\n' +
+    '• B1 (৯০%+ Elite): "Nachdem ich den Text sorgfältig geprüft hatte, schickte ich ihn ab."\n\n' +
+    '🎯 Goethe B1 পরীক্ষায় নম্বর তোলার ম্যাপ:\n' +
+    '• Lesen (ক্রোনোলজি ফাঁদ): টেক্সটে থাকবে "Als wir am Bahnsteig ankamen, **war** der Zug schon **abgefahren**." — অপশনে দেবে: "Wir erreichten den Zug rechtzeitig" (Falsch! কারণ `war abgefahren` মানে আমরা পৌঁছানোর **আগেই** ট্রেন চলে গেছে!)।\n' +
+    '• Schreiben (Teil 1 — অতীতের কোনো অভিজ্ঞতা বা দুর্ঘটনার চিঠি): চিঠিতে অন্তত একটি `Nachdem ... hatte/war ..., [Präteritum]` বা `als ..., war ... schon ...` ব্যবহার করলে ব্যাকরণে শীর্ষ নম্বর নিশ্চিত!',
+  explanationEn:
+    'The Plusquamperfekt (past perfect) expresses an action that occurred earlier than another past event—literally one step deeper into the past. Forming it is effortless if you know the Perfekt: simply replace "haben/sein" in the present with their Präteritum forms "hatte/war" + Partizip II. It is most famously paired with the temporal subordinating conjunction "nachdem" ("after"), which enforces a strict one-step-back tense sequence (Zeitenfolge): if the main clause is in the past (Präteritum or Perfekt), the "nachdem" clause MUST be in the Plusquamperfekt ("hatte/war" at the very end after Partizip II). If the main clause is in the present or future, the "nachdem" clause takes the Perfekt. Never confuse the conjunction "nachdem" with the preposition "nach" (+ Dativ) or the adverb "danach", and never add a redundant "dann" after a "nachdem" clause.',
+  tables: [
+    {
+      title: '১. Plusquamperfekt গঠন (Perfekt থেকে ১ সেকেন্ডে রূপান্তর)',
+      headers: ['সহায়ক ক্রিয়া', 'Perfekt (বর্তমান-সম্পর্কিত)', 'Plusquamperfekt (অতীতের অতীত)', 'কখন ব্যবহৃত হয়?'],
+      rows: [
+        [
+          'haben -> hatte',
+          'ich habe gearbeitet / du hast gelernt',
+          'ich hatte gearbeitet / du hattest gelernt',
+          'বেশিরভাগ ক্রিয়া (Akkusativ-যুক্ত, রিফ্লেক্সিভ, সাধারণ)'
+        ],
+        [
+          'sein -> war',
+          'er ist gefahren / wir sind angekommen',
+          'er war gefahren / wir waren angekommen',
+          'গতি (A->B), অবস্থা বদল (aufwachen), sein/bleiben/werden/passieren'
+        ],
+        [
+          'Nebensatz-এ অবস্থান',
+          '..., weil ich gearbeitet habe.',
+          '..., nachdem ich gearbeitet hatte.',
+          'Nebensatz-এ "hatte/war" সবসময় Partizip II-এরও পরে একদম শেষে বসে!'
+        ]
+      ]
+    },
+    {
+      title: '২. „nachdem“-এর ১-ধাপ পেছনের সময়ের সিঁড়ি (Zeitenfolge Matrix)',
+      headers: ['প্রেক্ষাপট', '„nachdem“-বাক্য (১ ধাপ আগে)', 'মূল বাক্য (১ ধাপ পরে)', 'নিখুঁত উদাহরণ'],
+      rows: [
+        [
+          'অতীতের ঘটনা (৮০% কেস)',
+          'Plusquamperfekt (hatte/war + Partizip II)',
+          'Präteritum (বা Perfekt)',
+          'Nachdem er gegessen hatte, ging er zur Arbeit.'
+        ],
+        [
+          'বর্তমান / ভবিষ্যতের কাজ (২০%)',
+          'Perfekt (habe/bin + Partizip II)',
+          'Präsens (বা Futur I)',
+          'Nachdem du bezahlt hast, bekommst du das Ticket.'
+        ]
+      ]
+    },
+    {
+      title: '৩. ত্রিমুখী যুদ্ধ: „nachdem“ vs „nach“ vs „danach“',
+      headers: ['শব্দ', 'ব্যাকরণিক পরিচয়', 'সঠিক উদাহরণ (✅)', 'ভুল উদাহরণ (❌)'],
+      rows: [
+        [
+          'nachdem',
+          'Subjunktor (Verb শেষে)',
+          'Nachdem ich geduscht hatte, frühstückte ich.',
+          'Nachdem dem Duschen frühstückte ich.'
+        ],
+        [
+          'nach',
+          'Präposition (+ Dativ Noun)',
+          'Nach dem Duschen frühstückte ich.',
+          'Nach ich geduscht hatte, frühstückte ich.'
+        ],
+        [
+          'danach',
+          'Adverb (আলাদা বাক্যে Pos 1/3)',
+          'Ich duschte. Danach frühstückte ich.',
+          'Nachdem ich duschte, danach frühstückte ich.'
+        ]
+      ]
+    },
+    {
+      title: '৪. ৪-ধরনের বাক্যের পজিশন চার্ট (Pos 1 | Pos 2 | Pos 3 | Ende)',
+      headers: ['বাক্যের ধরন', 'Pos 1 (Vorfeld)', 'Pos 2 (Verb)', 'Pos 3 (Mitte)', 'Ende (Partizip II / Nebensatz)'],
+      rows: [
+        [
+          'হ্যাঁ-বোধক (Nachdem শুরুতে)',
+          'Nachdem er das Backup erstellt hatte,',
+          'startete',
+          'er den Server',
+          'neu.'
+        ],
+        [
+          'হ্যাঁ-বোধক (als + war schon)',
+          'Als wir ankamen,',
+          'war',
+          'der Zug leider schon',
+          'abgefahren.'
+        ],
+        [
+          'না-বোধক (Plusquamperfekt)',
+          'Wir',
+          'bekamen',
+          'keine Tickets, weil wir vorher nicht',
+          'reserviert hatten.'
+        ],
+        [
+          'হ্যাঁ/না প্রশ্ন (Hattest / Warst)',
+          '∅ (Ja/Nein-Frage)',
+          'Hattest',
+          'du den Vertrag schon genau',
+          'gelesen, bevor du unterschrieben hast?'
+        ],
+        [
+          'W-প্রশ্ন (Was + nachdem)',
+          'Was',
+          'hast',
+          'du gestern noch gemacht,',
+          'nachdem du den Kurs beendet hattest?'
+        ]
+      ]
+    }
+  ],
+  rulesBreakdownBn: [
+    '১. „hatte“ বা „war“ সবার শেষে: `nachdem`-বাক্যে কখনোই `...nachdem er hatte gegessen` লিখবে না—`hatte/war` অবশ্যই Partizip II-এর পরে একদম শেষে বসবে (`...nachdem er gegessen hatte`)!',
+    '২. টেন্সের সিঁড়ি ভাঙবে না: মূল বাক্যে অতীত (`ging / ist gegangen`) থাকলে `nachdem`-এ অবশ্যই Plusquamperfekt (`hatte / war`) বসাবে। আর মূল বাক্যে বর্তমান (`geht / schickt`) থাকলে `nachdem`-এ Perfekt (`hat / ist`) বসাবে।',
+    '৩. অপ্রয়োজনীয় „dann“ বা „danach“ বর্জন: বাংলায় "...করার পর, তারপর..." বললেও জার্মানে `Nachdem ... hatte, dann ging ich` বললে ভুল হবে—কমার পরপরই Verb (`ging ich`) বসাও!',
+    '৪. `als` + Plusquamperfekt ম্যাজিক: কেবল `nachdem` নয়, `als` বা `bevor` বা `weil`-এর সাথেও যখন বোঝাতে চাও একটি কাজ আগেই শেষ হয়ে গিয়েছিল, তখন `war/hatte + Partizip II` ব্যবহার করো ("Als ich kam, war sie schon weggegangen.")।'
+  ],
+  examTrapsBn: [
+    'ভুলের এক্স-রে ১ (দুদিকেই সাধারণ অতীত ব্যবহার): শিক্ষার্থীরা লেখে: ❌ "Nachdem ich meine Hausaufgaben machte, sah ich fern." কেন ভুল: `nachdem`-এ ১-ধাপ পেছনের টেন্স বাধ্যতামূলক! সঠিক রূপ: ✅ "Nachdem ich meine Hausaufgaben gemacht hatte, sah ich fern."',
+    'ভুলের এক্স-রে ২ (`war` বনাম `hatte` ভুল — বিশেষত `ankommen, einschlafen, bleiben`): ❌ "Nachdem der Zug angekommen hatte, ..." কেন ভুল: `ankommen` স্থান পরিবর্তন বোঝায়, তাই `sein -> war` নেবে! সঠিক রূপ: ✅ "Nachdem der Zug angekommen war, ..."।',
+    'ভুলের এক্স-রে ৩ (`nach` ও `nachdem` গুলিয়ে ফেলা এবং `hatte` শেষে না পাঠানো): ❌ "Nach ich hatte gegessen, dann schlief ich." এখানে ৩টি ভুল! সঠিক রূপ: ✅ "Nachdem ich gegessen hatte, schlief ich." (অথবা "Nach dem Essen schlief ich.")।',
+    'Goethe B1 Lesen/Hören ফাঁদ: অডিও বা টেক্সটে থাকবে "Er schickte die Bewerbung ab, **nachdem** er das Zeugnis **übersetzt hatte**." প্রশ্নে থাকবে "Er übersetzte das Zeugnis erst nach der Bewerbung" (Falsch! কারণ অনুবাদ আগেই হয়েছিল!)।'
+  ],
+  examples: [
+    // ৪টি হ্যাঁ-বোধক (affirmative)
+    {
+      german: 'Nachdem der Entwickler den Fehler im Code gefunden hatte, startete er das System sofort neu.',
+      pronunciationBn: 'নাখডেম ডেয়ার এন্টভিকলার ডেন ফেলার ইম কোড গেফুন্ডেন হাটে, শ্টার্টেটে এয়ার দাস সিস্টেম জোফর্ট নয়।',
+      meaningEn: 'After the developer had found the bug in the code, he immediately restarted the system.',
+      meaningBn: 'ডেভেলপার কোডের মধ্যে ত্রুটিটি খুঁজে পাওয়ার পর তিনি সাথে সাথেই সিস্টেমটি রিস্টার্ট করলেন।',
+      kind: 'affirmative',
+      noteBn: 'ক্লাসিক ১-ধাপ নিয়ম: ১ম কাজ "gefunden hatte" (Plusquamperfekt) -> কমার পরপরই ২য় কাজ "startete er ... neu" (Präteritum)।',
+      positionGrid: {
+        pos1: 'Nachdem der Entwickler ... gefunden hatte,',
+        pos2: 'startete',
+        pos3: 'er das System sofort',
+        ende: 'neu.'
+      }
+    },
+    {
+      german: 'Nachdem meine Kollegin rechtzeitig im Büro angekommen war, hat sie mir direkt bei der Präsentation geholfen.',
+      pronunciationBn: 'নাখডেম মাইনে কোলেগিন রেখটসাইটিখ ইম ব্যুরো আনগেকমেন ভার, হাট জি মিয়ার ডিরেক্ট বাই ডেয়ার প্রেজেন্টাটসিওন গেহোলফেন।',
+      meaningEn: 'After my colleague had arrived at the office on time, she helped me directly with the presentation.',
+      meaningBn: 'আমার সহকর্মী সময়মতো অফিসে পৌঁছানোর পর তিনি সরাসরি আমাকে প্রেজেন্টেশনে সাহায্য করেছেন।',
+      kind: 'affirmative',
+      noteBn: '"ankommen" ক্রিয়ায় "war" বসেছে এবং মূল বাক্যে Perfekt ("hat ... geholfen")—এটি কথা ও ইমেইলে ১০০% স্বাভাবিক!',
+      positionGrid: {
+        pos1: 'Nachdem meine Kollegin ... angekommen war,',
+        pos2: 'hat',
+        pos3: 'sie mir direkt bei der Präsentation',
+        ende: 'geholfen.'
+      }
+    },
+    {
+      german: 'Als ich gestern um acht Uhr am Bahnhof ankam, war mein Schnellzug leider schon abgefahren.',
+      pronunciationBn: 'আল্স ইখ গেস্টার্ন উম আখট উর আম বানহফ আনকাম, ভার মাইন শ্নেলসুগ লাইডার শোন আবগেফারেন।',
+      meaningEn: 'When I arrived at the station at eight yesterday, my express train had unfortunately already departed.',
+      meaningBn: 'আমি যখন গতকাল আটটায় স্টেশনে পৌঁছালাম, তখন আমার এক্সপ্রেস ট্রেনটি দুর্ভাগ্যবশত আগেই ছেড়ে গিয়েছিল।',
+      kind: 'affirmative',
+      noteBn: '"nachdem" ছাড়াও "als + schon" দিয়ে অতীতের অতীত! ট্রেন আগে ছেড়েছে ("war abgefahren"), আমি পরে এসেছি ("ankam")।',
+      positionGrid: {
+        pos1: 'Als ich gestern um acht Uhr am Bahnhof ankam,',
+        pos2: 'war',
+        pos3: 'mein Schnellzug leider schon',
+        ende: 'abgefahren.'
+      }
+    },
+    {
+      german: 'Nachdem du alle Formulare vollständig ausgefüllt hast, gibst du den Antrag direkt beim Berater ab.',
+      pronunciationBn: 'নাখডেম দু আলে ফর্মুলারে ফলশ্টেন্ডিখ আউসগেফ্যুল্ট হাস্ট, গিবস্ট দু ডেন আনট্রাগ ডিরেক্ট বাইম বেরাটার আব।',
+      meaningEn: 'After you have filled out all forms completely, you hand in the application directly to the advisor.',
+      meaningBn: 'তুমি সব ফর্ম সম্পূর্ণভাবে পূরণ করার পর সরাসরি পরামর্শদাতার কাছে আবেদনটি জমা দেবে।',
+      kind: 'affirmative',
+      noteBn: 'বর্তমান/ভবিষ্যতের নির্দেশনা! মূল বাক্যে Präsens ("gibst ... ab") থাকায় "nachdem"-অংশে Perfekt ("ausgefüllt hast") বসেছে।',
+      positionGrid: {
+        pos1: 'Nachdem du alle Formulare vollständig ausgefüllt hast,',
+        pos2: 'gibst',
+        pos3: 'du den Antrag direkt beim Berater',
+        ende: 'ab.'
+      }
+    },
+
+    // ৪টি না-বোধক (negative)
+    {
+      german: 'Nachdem der Bewerber drei Wochen lang keine Antwort erhalten hatte, rief er schließlich selbst in der Firma an.',
+      pronunciationBn: 'নাখডেম ডেয়ার বেভ্যার্বার ড্রাই ভোখেন লাং কাইনে আন্টভর্ট এয়ারহাল্টেন হাটে, রিফ এয়ার শ্লিসলিখ জেল্বস্ট ইন ডেয়ার ফির্মা আন।',
+      meaningEn: 'After the applicant had received no reply for three weeks, he finally called the company himself.',
+      meaningBn: 'তিন সপ্তাহ ধরে কোনো উত্তর না পাওয়ার পর আবেদনকারী অবশেষে নিজেই কোম্পানিতে ফোন করলেন।',
+      kind: 'negative',
+      noteBn: '"erhalten" অবিভাজ্য হওয়ায় Partizip II-ও "erhalten", এবং "keine Antwort erhalten hatte" শেষে বসেছে।',
+      positionGrid: {
+        pos1: 'Nachdem der Bewerber ... keine Antwort erhalten hatte,',
+        pos2: 'rief',
+        pos3: 'er schließlich selbst in der Firma',
+        ende: 'an.'
+      }
+    },
+    {
+      german: 'Der Teamleiter war gestern ziemlich verärgert, weil der neue Praktikant die wichtigen Dateien vorher nicht gesichert hatte.',
+      pronunciationBn: 'ডেয়ার টিমলাইটার ভার গেস্টার্ন সিমলিখ ফেয়ারএয়ারগার্ট, ভাইল ডেয়ার নয়ে প্রাকটিকান্ট ডি ভিখটিগেন ডাটাইন ফোরহেয়ার নিখট গেজিখার্ট হাটে।',
+      meaningEn: 'The team leader was quite annoyed yesterday because the new intern had not backed up the important files beforehand.',
+      meaningBn: 'টিম লিডার গতকাল বেশ বিরক্ত ছিলেন, কারণ নতুন ইন্টার্ন আগে থেকে গুরুত্বপূর্ণ ফাইলগুলো ব্যাকআপ করে রাখেননি।',
+      kind: 'negative',
+      noteBn: '"weil"-বাক্যে কারণটি আগে ঘটেছে বলে Plusquamperfekt ("nicht gesichert hatte") অসাধারণভাবে ব্যবহৃত হয়েছে!',
+      positionGrid: {
+        pos1: 'Der Teamleiter',
+        pos2: 'war',
+        pos3: 'gestern ziemlich verärgert,',
+        ende: 'weil der neue Praktikant ... vorher nicht gesichert hatte.'
+      }
+    },
+    {
+      german: 'Nachdem Lukas die ganze Nacht kaum geschlafen hatte, konnte er sich beim Gespräch nicht gut konzentrieren.',
+      pronunciationBn: 'নাখডেম লুকাস ডি গান্সে নাখট কাউম গেশ্লাফেন হাটে, কন্টে এয়ার জিখ বাইম গেশ্প্রেখ নিখট গুট কনসেন্ট্রিরেন।',
+      meaningEn: 'After Lukas had barely slept all night, he could not concentrate well during the interview.',
+      meaningBn: 'লুকাস সারারাত প্রায় না ঘুমানোর পর সাক্ষাৎকারের সময় ভালোভাবে মনোযোগ দিতে পারেনি।',
+      kind: 'negative',
+      noteBn: '"kaum" ও "nicht" মিলে বাস্তবসম্মত অতীতের বর্ণনা; "konnte" হলো Modalverb-এর Präteritum!',
+      positionGrid: {
+        pos1: 'Nachdem Lukas die ganze Nacht kaum geschlafen hatte,',
+        pos2: 'konnte',
+        pos3: 'er sich beim Gespräch nicht gut',
+        ende: 'konzentrieren.'
+      }
+    },
+    {
+      german: 'Wir bekamen gestern Abend leider keine Konzertkarten mehr, weil wir sie nicht rechtzeitig reserviert hatten.',
+      pronunciationBn: 'ভিয়ার বেকামেন গেস্টার্ন আবেন্ট লাইডার কাইনে কনসের্টকার্টেন মেয়ার, ভাইল ভিয়ার জি নিখট রেখটসাইটিখ রেজের্ভিয়ার্ট হাটেন।',
+      meaningEn: 'Unfortunately, we did not get any concert tickets yesterday evening because we had not reserved them in time.',
+      meaningBn: 'গতকাল সন্ধ্যায় দুর্ভাগ্যবশত আমরা আর কোনো কনসার্টের টিকিট পাইনি, কারণ আমরা সেগুলো সময়মতো রিজার্ভ করিনি।',
+      kind: 'negative',
+      noteBn: 'টিকিট না পাওয়ার কারণ ("nicht reserviert hatten") তারও আগের ঘটনা, তাই Plusquamperfekt!',
+      positionGrid: {
+        pos1: 'Wir',
+        pos2: 'bekamen',
+        pos3: 'gestern Abend leider keine Konzertkarten mehr,',
+        ende: 'weil wir sie nicht rechtzeitig reserviert hatten.'
+      }
+    },
+
+    // ৪টি হ্যাঁ-না প্রশ্ন (yesNoQuestion)
+    {
+      german: 'Hattest du den langen Arbeitsvertrag schon genau gelesen, bevor du ihn gestern unterschrieben hast?',
+      pronunciationBn: 'হাটেস্ট দু ডেন লাঙ্গেন আরবাইটসফেয়ারট্রাগ শোন গেনাউ গেলেজেন, বেফোর দু ইন গেস্টার্ন উন্টারশ্রিবেন হাস্ট?',
+      meaningEn: 'Had you already read the long employment contract carefully before you signed it yesterday?',
+      meaningBn: 'গতকাল স্বাক্ষর করার আগে তুমি কি দীর্ঘ চাকরির চুক্তিপত্রটি ইতিমধ্যেই ভালোভাবে পড়েছিলে?',
+      kind: 'yesNoQuestion',
+      noteBn: 'হ্যাঁ/না প্রশ্নে "Hattest" (du-রূপ!) শুরুতে, আর Partizip II ("gelesen") মূল অংশের শেষে বসেছে।',
+      positionGrid: {
+        pos1: '∅ (Ja/Nein-Frage)',
+        pos2: 'Hattest',
+        pos3: 'du den langen Arbeitsvertrag schon genau',
+        ende: 'gelesen, bevor du ihn gestern unterschrieben hast?'
+      }
+    },
+    {
+      german: 'Waren deine Freunde schon nach Hause gegangen, als du gestern spät abends ins Café kamst?',
+      pronunciationBn: 'ভারেন ডাইনে ফ্রয়ন্ডে শোন নাখ হাউজে গেগাঙ্গেন, আল্স দু গেস্টার্ন শ্পেট আবেন্টস ইন্স কাফে কামস্ট?',
+      meaningEn: 'Had your friends already gone home when you arrived at the café late yesterday evening?',
+      meaningBn: 'গতকাল গভীর সন্ধ্যায় তুমি যখন ক্যাফেতে এলে, তখন কি তোমার বন্ধুরা ইতিমধ্যেই বাড়ি চলে গিয়েছিল?',
+      kind: 'yesNoQuestion',
+      noteBn: '"gehen" -> "waren ... gegangen" (Plural "deine Freunde") + "als ... kamst"।',
+      positionGrid: {
+        pos1: '∅ (Ja/Nein-Frage)',
+        pos2: 'Waren',
+        pos3: 'deine Freunde schon nach Hause',
+        ende: 'gegangen, als du gestern spät abends ins Café kamst?'
+      }
+    },
+    {
+      german: 'Hast du dich sofort viel besser gefühlt, nachdem du endlich mit deiner Ausbilderin darüber gesprochen hattest?',
+      pronunciationBn: 'হাস্ট দু ডিখ জোফর্ট ফিল বেসার গেফ্যুল্ট, নাখডেম দু এন্ডলিখ মিট ডাইনার আউসবিল্ডেরিন ডারুবার গেশ্প্রোখেন হাটেস্ট?',
+      meaningEn: 'Did you immediately feel much better after you had finally spoken with your instructor about it?',
+      meaningBn: 'অবশেষে তোমার প্রশিক্ষকের সাথে বিষয়টি নিয়ে কথা বলার পর কি তোমার সাথে সাথেই অনেক ভালো লেগেছিল?',
+      kind: 'yesNoQuestion',
+      noteBn: 'প্রশ্নে Perfekt ("Hast ... gefühlt") এবং "nachdem"-এ ঠিক ১ ধাপ পেছনের Plusquamperfekt ("gesprochen hattest")!',
+      positionGrid: {
+        pos1: '∅ (Ja/Nein-Frage)',
+        pos2: 'Hast',
+        pos3: 'du dich sofort viel besser',
+        ende: 'gefühlt, nachdem du ... darüber gesprochen hattest?'
+      }
+    },
+    {
+      german: 'Schickst du mir eine kurze Nachricht, nachdem du sicher am Flughafen in Frankfurt gelandet bist?',
+      pronunciationBn: 'শিকস্ট দু মিয়ার আইনে কুর্টসে নাখরিখট, নাখডেম দু জিখার আম ফ্লুগহাফেন ইন ফ্রাঙ্কফুর্ট গেলান্ডেট বিস্ট?',
+      meaningEn: 'Will you send me a quick message after you have landed safely at the airport in Frankfurt?',
+      meaningBn: 'ফ্রাঙ্কফুর্ট বিমানবন্দরে নিরাপদে অবতরণ করার পর কি তুমি আমাকে একটি ছোট্ট মেসেজ পাঠাবে?',
+      kind: 'yesNoQuestion',
+      noteBn: 'ভবিষ্যতের হ্যাঁ/না প্রশ্ন ("Schickst du...") + ১ ধাপ আগে সম্পন্ন হওয়ার জন্য "nachdem"-এ Perfekt ("gelandet bist")!',
+      positionGrid: {
+        pos1: '∅ (Ja/Nein-Frage)',
+        pos2: 'Schickst',
+        pos3: 'du mir eine kurze Nachricht,',
+        ende: 'nachdem du sicher ... gelandet bist?'
+      }
+    },
+
+    // ৩টি W-প্রশ্ন (wQuestion)
+    {
+      german: 'Warum hattest du dieses wichtige Projekt nicht vorher auf einer externen Festplatte gespeichert?',
+      pronunciationBn: 'ভারুম হাটেস্ট দু ডিজেস ভিখটিগে প্রোইয়্যেক্ট নিখট ফোরহেয়ার আউফ আইনার এক্সটের্নেন ফেস্টপ্লাটে গেশ্পাইখার্ট?',
+      meaningEn: 'Why had you not saved this important project on an external hard drive beforehand?',
+      meaningBn: 'কেন তুমি এই গুরুত্বপূর্ণ প্রজেক্টটি আগে থেকে একটি এক্সটার্নাল হার্ড ড্রাইভে সেভ করে রাখোনি?',
+      kind: 'wQuestion',
+      noteBn: '"Warum" (Pos 1) + "hattest" (Pos 2) + "du ... nicht vorher ... gespeichert?"।',
+      positionGrid: {
+        pos1: 'Warum',
+        pos2: 'hattest',
+        pos3: 'du dieses wichtige Projekt nicht vorher auf einer externen Festplatte',
+        ende: 'gespeichert?'
+      }
+    },
+    {
+      german: 'Was hast du gestern Abend eigentlich noch gemacht, nachdem du alle Aufgaben für den Kurs erledigt hattest?',
+      pronunciationBn: 'ভাস হাস্ট দু গেস্টার্ন আবেন্ট আইগেন্টলিখ নখ গেমাখট, নাখডেম দু আলে আউফগাবেন ফ্যুয়ার ডেন কুরস এয়ারলেডিগট হাটেস্ট?',
+      meaningEn: 'What else did you actually do yesterday evening after you had finished all tasks for the course?',
+      meaningBn: 'কোর্সের সব কাজ শেষ করার পর গতকাল সন্ধ্যায় তুমি আসলে আর কী করেছিলে?',
+      kind: 'wQuestion',
+      noteBn: 'স্বাভাবিক কথোপকথনে W-প্রশ্ন ("hast ... gemacht" + "nachdem ... erledigt hattest")।',
+      positionGrid: {
+        pos1: 'Was',
+        pos2: 'hast',
+        pos3: 'du gestern Abend eigentlich noch',
+        ende: 'gemacht, nachdem du alle Aufgaben ... erledigt hattest?'
+      }
+    },
+    {
+      german: 'Wohin war dein Teamleiter schon gefahren, bevor das dringende Telefonat aus der Zentrale in Berlin kam?',
+      pronunciationBn: 'ভোহিন ভার ডাইন টিমলাইটার শোন গেফারেন, বেফোর দাস ড্রিঙ্গেন্ডে টেলিফোনাট আউস ডেয়ার সেন্ট্রালে ইন বার্লিন কাম?',
+      meaningEn: 'Where had your team leader already gone before the urgent phone call came from headquarters in Berlin?',
+      meaningBn: 'বার্লিনের প্রধান কার্যালয় থেকে জরুরি ফোন কলটি আসার আগেই তোমার টিম লিডার কোথায় চলে গিয়েছিলেন?',
+      kind: 'wQuestion',
+      noteBn: '"fahren" -> "war ... gefahren" (আগে যাওয়া হয়েছে) এবং "bevor ... kam" (কল পরে এসেছে)।',
+      positionGrid: {
+        pos1: 'Wohin',
+        pos2: 'war',
+        pos3: 'dein Teamleiter schon',
+        ende: 'gefahren, bevor das dringende Telefonat ... kam?'
+      }
+    }
+  ],
+  exercises: [
+    {
+      id: 'ex-b1-k10-01',
+      type: 'fillBlank',
+      promptBn: '„hatte“ নাকি „war“? সঠিক Plusquamperfekt সহায়ক ক্রিয়া বেছে নাও:',
+      promptDe: 'Nachdem der Techniker die alte Festplatte ausgetauscht ___, lief der Server wieder stabil.',
+      choices: ['hatte', 'war', 'hat', 'ist'],
+      answer: 'hatte',
+      explanationBn:
+        '"austauschen" (পরিবর্তন করা) একটি Akkusativ-যুক্ত ক্রিয়া ("die Festplatte"), তাই এটি "haben" নেয় -> অতীতের অতীতে "hatte" (এবং মূল বাক্যে Präteritum "lief")।',
+      explanationEn:
+        '"austauschen" takes a direct accusative object and uses "haben", so its Plusquamperfekt auxiliary is "hatte" (matching the past main verb "lief").'
+    },
+    {
+      id: 'ex-b1-k10-02',
+      type: 'fillBlank',
+      promptBn: 'গতি বোঝানো ক্রিয়া („abfliegen“) দেখে সঠিক সহায়ক ক্রিয়া বসাও:',
+      promptDe: 'Als wir um zwölf Uhr am Gate ankamen, ___ das Flugzeug leider schon vor zehn Minuten abgeflogen.',
+      choices: ['war', 'hatte', 'ist', 'hat'],
+      answer: 'war',
+      explanationBn:
+        '"abfliegen" স্থান পরিবর্তন (A->B) বোঝায় বলে "sein" নেয়, আর গল্পটি অতীতে ("ankamen") ঘটায় "war" হবে!',
+      explanationEn:
+        '"abfliegen" expresses movement and uses "sein". Since the arrival ("ankamen") is in the past, the earlier departure requires "war".'
+    },
+    {
+      id: 'ex-b1-k10-03',
+      type: 'fillBlank',
+      promptBn: 'বর্তমান/ভবিষ্যতের সিঁড়ি টেস্ট: মূল বাক্য Präsens হলে „nachdem“-এ কী বসবে?',
+      promptDe: 'Nachdem du alle Unterlagen im Portal hochgeladen ___, bekommst du sofort eine E-Mail-Bestätigung.',
+      choices: ['hast', 'hattest', 'bist', 'warst'],
+      answer: 'hast',
+      explanationBn:
+        'মূল বাক্যে Präsens ("bekommst") আছে! বর্তমান বা ভবিষ্যতের সিঁড়িতে "nachdem" ঠিক ১ ধাপ পেছনের Perfekt ("hast") নেয় ("hattest" নয়!)।',
+      explanationEn:
+        'Because the main clause is in the present tense ("bekommst"), the "nachdem" clause takes one step back to the Perfekt ("hast"), not Plusquamperfekt.'
+    },
+    {
+      id: 'ex-b1-k10-04',
+      type: 'fillBlank',
+      promptBn: 'ত্রিমুখী যুদ্ধ („nachdem“ vs „nach“ vs „danach“): শূন্যস্থানে Noun দেখে সঠিক উত্তর বেছে নাও:',
+      promptDe: '___ dem langen Projektmeeting gingen alle Entwickler zusammen in die Kantine.',
+      choices: ['Nach', 'Nachdem', 'Danach', 'Bevor'],
+      answer: 'Nach',
+      explanationBn:
+        '"dem langen Projektmeeting" একটি Dativ Noun Phrase (এখানে কোনো Verb নেই!)। তাই Preposition "Nach" একমাত্র সঠিক উত্তর।',
+      explanationEn:
+        '"dem langen Projektmeeting" is a dative noun phrase with no verb, so the preposition "Nach" is required.'
+    },
+    {
+      id: 'ex-b1-k10-05',
+      type: 'transform',
+      promptBn: 'A2 থেকে ৯০%+ B1 রূপান্তর: দুটি সাধারণ অতীত বাক্যকে „Nachdem“ + Plusquamperfekt দিয়ে জোড়া লাগাও:',
+      promptDe: 'A2: „Zuerst lernte ich zwei Stunden lang Vokabeln. Danach ging ich schlafen.“',
+      choices: [
+        'Nachdem ich zwei Stunden lang Vokabeln gelernt hatte, ging ich schlafen.',
+        'Nachdem ich zwei Stunden lang Vokabeln lernte, ging ich schlafen.',
+        'Nachdem ich zwei Stunden lang Vokabeln gelernt hatte, dann ging ich schlafen.',
+        'Nachdem ich zwei Stunden lang Vokabeln gelernt habe, ging ich schlafen.'
+      ],
+      answer: 'Nachdem ich zwei Stunden lang Vokabeln gelernt hatte, ging ich schlafen.',
+      explanationBn:
+        '১ম বাক্যে নিখুঁত সময়ের সিঁড়ি আছে ("gelernt hatte" -> "ging"), এবং কোনো অপ্রয়োজনীয় "dann" নেই! ২য় ও ৪র্থ অপশনে টেন্সের ধাপ ভুল, আর ৩য় অপশনে "dann" অতিরিক্ত।',
+      explanationEn:
+        'Option 1 correctly places the earlier action in Plusquamperfekt ("gelernt hatte") and avoids adding a redundant "dann" after the comma.'
+    },
+    {
+      id: 'ex-b1-k10-06',
+      type: 'transform',
+      promptBn: 'Error X-Ray („war“ vs „hatte“ ও Verb-এর অবস্থান ভুল): নিচের ভুল বাক্যটির সঠিক B1 রূপ কোনটি?',
+      promptDe: 'ভুল বাক্য: „Nachdem meine Freundin hatte in Berlin angekommen, rief sie mich sofort an.“',
+      choices: [
+        'Nachdem meine Freundin in Berlin angekommen war, rief sie mich sofort an.',
+        'Nachdem meine Freundin in Berlin angekommen hatte, rief sie mich sofort an.',
+        'Nachdem meine Freundin war in Berlin angekommen, rief sie mich sofort an.',
+        'Nachdem meine Freundin in Berlin angekommen war, sie rief mich sofort an.'
+      ],
+      answer: 'Nachdem meine Freundin in Berlin angekommen war, rief sie mich sofort an.',
+      explanationBn:
+        'এখানে ৩টি বিষয় ঠিক করা হয়েছে: ১) "ankommen" নেয় "war", ২) Nebensatz-এ "war" বসে "angekommen"-এর পরে একদম শেষে, ৩) কমার পর Verb "rief" Pos 2-এ!',
+      explanationEn:
+        'Option 1 fixes the auxiliary ("war" for "ankommen"), moves "war" to the very end of the "Nachdem" clause, and applies Verb-Comma-Verb ("rief sie").'
+    },
+    {
+      id: 'ex-b1-k10-07',
+      type: 'transform',
+      promptBn: 'Goethe B1 Lesen ক্রোনোলজি টেস্ট: নিচের বাক্যটির আসল সময়ের ক্রম কোনটি?',
+      promptDe: '„Als ich gestern das Büro betrat, hatte mein Chef das Meeting bereits beendet.“',
+      choices: [
+        'Zuerst beendete der Chef das Meeting; danach betrat ich das Büro.',
+        'Zuerst betrat ich das Büro; danach beendete der Chef das Meeting.',
+        'Mein Chef und ich beendeten das Meeting genau im selben Moment.',
+        'Mein Chef konnte das Meeting erst beenden, als ich im Büro war.'
+      ],
+      answer: 'Zuerst beendete der Chef das Meeting; danach betrat ich das Büro.',
+      explanationBn:
+        '"hatte ... beendet" হলো Plusquamperfekt (অর্থাৎ ১ম ঘটনা = আরও আগে ঘটেছে!), আর "betrat" হলো Präteritum (২য় ঘটনা)। তাই বস মিটিং আগেই শেষ করেছিলেন!',
+      explanationEn:
+        'Plusquamperfekt ("hatte ... beendet") marks the earlier event: the manager finished the meeting BEFORE I entered the office.'
+    },
+    {
+      id: 'ex-b1-k10-08',
+      type: 'wordOrder',
+      promptBn: 'শব্দগুলো সাজিয়ে „Nachdem“ + Plusquamperfekt („hatte“) দিয়ে নিখুঁত B1 বাক্য তৈরি করো:',
+      promptDe: '„টিম ফাইলটি সেভ করার পর সে প্রোগ্রামটি বন্ধ করল।“',
+      tokens: ['er', 'Datei', 'schloss', 'hatte,', 'das', 'Programm.', 'Tim', 'Nachdem', 'gespeichert', 'die'],
+      answer: 'Nachdem Tim die Datei gespeichert hatte, schloss er das Programm.',
+      explanationBn:
+        '"Nachdem Tim die Datei gespeichert hatte," ("hatte," সবার শেষে!) -> কমার পরপরই "schloss" (Pos 2) -> "er das Programm."।',
+      explanationEn:
+        'The "Nachdem" clause puts "hatte," at the end after "gespeichert", followed immediately by the main verb "schloss" after the comma.'
+    },
+    {
+      id: 'ex-b1-k10-09',
+      type: 'wordOrder',
+      promptBn: 'শব্দগুলো সাজিয়ে „Als ... war schon abgefahren“ (অতীতের অতীত) বাক্যটি গড়ো:',
+      promptDe: '„আমরা যখন স্টেশনে পৌঁছালাম, আমাদের ট্রেনটি তখনই ছেড়ে চলে গিয়েছিল।“',
+      tokens: ['war', 'abgefahren.', 'ankamen,', 'Zug', 'Als', 'schon', 'Bahnhof', 'wir', 'unser', 'am'],
+      answer: 'Als wir am Bahnhof ankamen, war unser Zug schon abgefahren.',
+      explanationBn:
+        '"Als wir am Bahnhof ankamen," -> কমার পর "war" (Pos 2) -> "unser Zug schon" -> "abgefahren."।',
+      explanationEn:
+        'After the "Als" clause, "war" takes Position 2 before "unser Zug", with "abgefahren" at the end.'
+    },
+    {
+      id: 'ex-b1-k10-10',
+      type: 'wordOrder',
+      promptBn: 'শব্দগুলো সাজিয়ে বর্তমানের সিঁড়ি („Nachdem + Perfekt -> Präsens“) বাক্যটি তৈরি করো:',
+      promptDe: '„লিসা সবকিছু যাচাই করার পর সে চিঠিটি পোস্ট করে।“',
+      tokens: ['Brief', 'sie', 'schickt', 'alles', 'Nachdem', 'hat,', 'ab.', 'den', 'Lisa', 'geprüft'],
+      answer: 'Nachdem Lisa alles geprüft hat, schickt sie den Brief ab.',
+      explanationBn:
+        '"Nachdem Lisa alles geprüft hat," (Perfekt!) -> "schickt" (Pos 2) -> "sie den Brief ab." (বিভাজ্য ক্রিয়া abschicken)।',
+      explanationEn:
+        'With a present-tense main verb ("schickt ... ab"), the "Nachdem" clause uses Perfekt ("geprüft hat").'
+    }
+  ]
+}
+
+
+
+const b1Kapitel11: GrammarRule = {
+  id: 'b1-kap-11-praeteritum-schriftdeutsch',
+  level: 'B1',
+  chapter: 'Kapitel 11',
+  category: 'Verben & Tempora',
+  titleDe: 'Präteritum im B1-Schriftdeutsch: Starke, schwache & gemischte Verben',
+  titleBn: 'লিখিত ও প্রমিত জার্মানের অতীত কাল (Präteritum): রিপোর্ট, সংবাদ ও অনিয়মিত ক্রিয়ার ছন্দ',
+  titleEn: 'Simple Past (Präteritum) in B1 Written German: Strong, Weak & Mixed Verbs',
+  formula:
+    '১) নিয়মিত (Schwach): Stamm + -te / -ete  [ich/er/sie/es লগইন এক: machte / arbeitete!]\n' +
+    '২) অনিয়মিত (Stark — Ablaut): স্বরবর্ণ বদলায় + কোনো „-te“ নেই!  [ich/er/sie/es-এ শূন্য বিভক্তি: gab, blieb, fuhr, kam!]\n' +
+    '৩) মিশ্র (Gemischt) & Modalverben: স্বরবর্ণ বদল (বা Umlaut বাদ) + „-te“  [brachte, dachte, kannte, wusste | konnte, musste, durfte]',
+  explanationBn:
+    '🧠 ব্রেনে চিরতরে সেভ করার মেমোরি হুক — "Perfekt (কথাবার্তা) বনাম Präteritum (খবর, রিপোর্ট ও গল্প)":\n' +
+    'A1–A2 লেভেলে তুমি প্রায় সবসময় `Perfekt` (`Ich habe gemacht`) বলতে, আর শুধু `war / hatte / konnte`-তে Präteritum ব্যবহার করতে। কিন্তু B1-এ এসে ছবিটা বদলে যায়!\n' +
+    'Goethe B1-এর **Lesen** (খবরের কাগজ, জীবনী, কোম্পানির রিপোর্ট, গল্প), **Hören** (রেডিও সংবাদ) এবং **Schreiben** (অতীতের ঘটনার আনুষ্ঠানিক বর্ণনা বা `nachdem`-এর মূল বাক্য)—এগুলোতে **Präteritum**-ই আসল রাজা! (সতর্কতা: একই অনুচ্ছেদে অকারণে Perfekt আর Präteritum মিশিয়ে ফেলবে না—লিখিত রিপোর্ট পুরোটা Präteritum-এ রাখাই প্রমিত!)।\n\n' +
+    '🎵 অনিয়মিত ক্রিয়া মুখস্থ না করে "৫টি স্বরধ্বনির ছন্দে" ব্রেনে গেঁথে নাও (Ablaut Melodies):\n' +
+    '১) **ei -> ie / i** (দীর্ঘ/হ্রস্ব ঈ): bl**ei**ben -> bl**ie**b, schr**ei**ben -> schr**ie**b, sch**ei**nen -> sch**ie**n, entsch**ei**den -> entsch**ie**d, st**ei**gen -> st**ie**g, vergl**ei**chen -> vergl**i**ch।\n' +
+    '২) **i -> a** (অ্যা/আ): f**i**nden -> f**a**nd, beg**i**nnen -> beg**a**nn, tr**i**nken -> tr**a**nk, gew**i**nnen -> gew**a**nn, s**i**tzen -> s**a**ß।\n' +
+    '৩) **e -> a** (সবচেয়ে বড় B1 দল!): g**e**ben -> g**a**b, l**e**sen -> l**a**s, s**e**hen -> s**a**h, spr**e**chen -> spr**a**ch, h**e**lfen -> h**a**lf, tr**e**ffen -> tr**a**f, n**e**hmen -> n**a**hm, verg**e**ssen -> verg**a**ß, st**e**hen -> st**a**nd (ব্যতিক্রম: g**e**hen -> g**i**ng)!।\n' +
+    '৪) **ie -> o** (ও): fl**ie**gen -> fl**o**g, verl**ie**ren -> verl**o**r, schl**ie**ßen -> schl**o**ss, b**ie**ten -> b**o**t, z**ie**hen -> z**o**g।\n' +
+    '৫) **a -> u / ie** (উ / ঈ): f**a**hren -> f**u**hr, tr**a**gen -> tr**u**g, w**a**chsen -> w**u**chs | schl**a**fen -> schl**ie**f, f**a**llen -> f**ie**l, h**a**lten -> h**ie**lt, l**a**ssen -> l**ie**ß, l**au**fen -> l**ie**f।\n' +
+    '   • বিশেষ VIP: k**o**mmen -> k**a**m, r**u**fen -> r**ie**f, t**u**n -> t**a**t।\n\n' +
+    '🧬 ২টি সূক্ষ্ম জাদু ও ফর্মুলা (যা ৯০% নম্বর নিশ্চিত করে):\n' +
+    '• ১ম ও ৩য় পুরুষ এক! (ich = er/sie/es): নিয়মিত (`ich machte = er machte`), অনিয়মিত (`ich gab = er gab`), মিশ্র (`ich brachte = er brachte`)—সবাইতে `ich` আর `er/sie/es` হুবহু এক!\n' +
+    '• নিয়মিত ক্রিয়ায় `-ete`: মূল ধাতু `t` বা `d` বা `chn/ffn` দিয়ে শেষ হলে `-te` নয়, `-ete` হবে (`arbeiten -> arbeit**ete**`, `warten -> wart**ete**`, `öffnen -> öffn**ete**`, `regnen -> regn**ete**`)।\n' +
+    '• মিশ্র ক্রিয়া (Gemischte Verben — সবচেয়ে বেশি ব্যবহৃত ৬টি): `bringen -> brachte`, `denken -> dachte`, `kennen -> kannte`, `nennen -> nannte`, `wissen -> wusste`, `brennen -> brannte`।\n' +
+    '• Modalverben (সব Umlaut উধাও!): `können -> konnte`, `müssen -> musste`, `dürfen -> durfte`, `mögen -> mochte` (`wollen -> wollte`, `sollen -> sollte`)।\n\n' +
+    '🔥 A2 (সাধারণ Perfekt) বনাম B1 (৯০%+ লিখিত রিপোর্ট/গল্প) তুলনা:\n' +
+    '• A2: "Im Jahr 2023 bin ich nach Berlin gekommen und habe dort einen Deutschkurs gemacht. Ich habe viele nette Leute getroffen."\n' +
+    '• B1 (৯০%+ Elite): "Im Jahr 2023 kam ich nach Berlin und besuchte dort einen Deutschkurs. Schon bald traf ich viele nette Kollegen, die mir sehr halfen."\n\n' +
+    '🎯 Goethe B1 পরীক্ষায় নম্বর তোলার ম্যাপ:\n' +
+    '• Lesen (লুক-অ্যালাইক ফাঁদ!): টেক্সটে লেখা থাকবে "**kannte**" (`kennen` = চিনতেন) বা "**konnte**" (`können` = পারতেন) বা "**brachte**" (`bringen` = এনেছিলেন) বা "**wurde**" (Passiv অতীত)। এগুলোকে কখনোই `könnte / bräuchte / würde` (Konjunktiv II) ভেবে ভুল করবে না!\n' +
+    '• Hören: রেডিও সংবাদে বা ইন্টারভিউয়ে অতীতের ঘটনায় `fand statt`, `entschied`, `gab es`, `stieg`—এই শব্দগুলো চিনতে পারলে গল্পের আসল ঘটনা ধরা সহজ হবে।',
+  explanationEn:
+    'While everyday spoken German relies primarily on Perfekt (except for "sein", "haben", "werden", and modal verbs), Präteritum (Simple Past) is the standard tense for written narratives, news articles, biographies, and reports in Goethe B1 Lesen, Hören, and formal Schreiben. Weak verbs add "-te" (or "-ete" after "-t/-d/-chn/-ffn"); strong verbs change their stem vowel (Ablaut) with zero ending in the "ich" and "er/sie/es" forms; and mixed verbs ("bringen -> brachte", "denken -> dachte", "kennen -> kannte", "wissen -> wusste") combine a vowel change with "-te". Modal verbs drop their umlauts ("konnte", "musste", "durfte"). Remember not to mix Perfekt and Präteritum randomly within a single narrative paragraph.',
+  tables: [
+    {
+      title: '১. Präteritum কনজুগেশন প্যাটার্ন (ich ও er/sie/es সর্বদা এক!)',
+      headers: ['ব্যক্তি', 'নিয়মিত (machen / arbeiten)', 'অনিয়মিত (geben / fahren)', 'মিশ্র (bringen / wissen)', 'Modal (können / müssen)'],
+      rows: [
+        ['ich', 'machte / arbeitete', 'gab / fuhr', 'brachte / wusste', 'konnte / musste'],
+        ['du', 'machtest / arbeitetest', 'gabst / fuhrst', 'brachtest / wusstest', 'konntest / musstest'],
+        ['er / sie / es', 'machte / arbeitete', 'gab / fuhr', 'brachte / wusste', 'konnte / musste'],
+        ['wir', 'machten / arbeiteten', 'gaben / fuhren', 'brachten / wussten', 'konnten / mussten'],
+        ['ihr', 'machtet / arbeitetet', 'gabt / fuhrt', 'brachtet / wusstet', 'konntet / musstet'],
+        ['sie / Sie', 'machten / arbeiteten', 'gaben / fuhren', 'brachten / wussten', 'konnten / mussten']
+      ]
+    },
+    {
+      title: '২. B1-এর অপরিহার্য অনিয়মিত ও মিশ্র ক্রিয়া (ছন্দ অনুযায়ী তালিকা)',
+      headers: ['স্বরধ্বনি ছন্দ', 'Infinitiv -> Präteritum -> Partizip II', 'B1-এ বাস্তব উদাহরণ'],
+      rows: [
+        [
+          'ei -> ie / i',
+          'bleiben->blieb | schreiben->schrieb | entscheiden->entschied',
+          'Er blieb zu Hause und schrieb die Bewerbung.'
+        ],
+        [
+          'i -> a',
+          'finden->fand | beginnen->begann | sitzen->saß | gewinnen->gewann',
+          'Der Kurs begann pünktlich und ich fand ihn super.'
+        ],
+        [
+          'e -> a (+ ging)',
+          'geben->gab | helfen->half | sprechen->sprach | treffen->traf | nehmen->nahm',
+          'Mein Kollege half mir und gab mir einen Tipp.'
+        ],
+        [
+          'ie -> o',
+          'verlieren->verlor | schließen->schloss | ziehen->zog | bieten->bot',
+          'Er zog nach Hamburg und verlor keine Zeit.'
+        ],
+        [
+          'a -> u / ie',
+          'fahren->fuhr | tragen->trug | schlafen->schlief | halten->hielt | lassen->ließ',
+          'Der Zug fuhr ab und hielt erst in Berlin.'
+        ],
+        [
+          'Gemischt (মিশ্র)',
+          'bringen->brachte | denken->dachte | kennen->kannte | wissen->wusste',
+          'Ich kannte die Regel und wusste die Antwort.'
+        ]
+      ]
+    },
+    {
+      title: '৩. Goethe B1 Lesen-এর মারাত্মক Look-Alike রাডার (Umlaut সতর্কতা!)',
+      headers: ['Präteritum (বাস্তব অতীত)', 'অর্থ', 'Konjunktiv II / অন্য শব্দ (ফাঁদ!)', 'পার্থক্য মনে রাখার উপায়'],
+      rows: [
+        ['kannte (kennen)', 'চিনত / জানত', 'konnte (পারত) vs könnte (পারতে পারে)', 'a = kennen, o = können, ö = Konjunktiv II'],
+        ['musste (müssen)', 'বাধ্য ছিল', 'müsste (করা উচিত হতো)', 'u = অতীত ঘটনা, ü = অবাস্তব/উপদেশ'],
+        ['brachte (bringen)', 'এনেছিল', 'brauchte (দরকার ছিল)', 'r এর পর a = আনা, au = প্রয়োজন হওয়া'],
+        ['war / hatte / wurde', 'ছিল / হয়েছিল', 'wäre / hätte / würde (হতো/থাকত)', 'Umlaut (ä/ü) মানেই কল্পনা বা ভদ্র অনুরোধ!']
+      ]
+    },
+    {
+      title: '৪. ৪-ধরনের বাক্যের পজিশন চার্ট (Pos 1 | Pos 2 | Pos 3 | Ende)',
+      headers: ['বাক্যের ধরন', 'Pos 1 (Vorfeld)', 'Pos 2 (Verb)', 'Pos 3 (Mitte)', 'Ende (Verb / Präfix / Nebensatz)'],
+      rows: [
+        [
+          'হ্যাঁ-বোধক (বিভাজ্য ক্রিয়া)',
+          'Die Firma',
+          'lud',
+          'mich direkt zum Gespräch',
+          'ein.'
+        ],
+        [
+          'হ্যাঁ-বোধক (গল্প/রিপোর্ট)',
+          'Im Jahr 2024',
+          'zog',
+          'Lukas nach Hamburg und begann',
+          'seine IT-Ausbildung.'
+        ],
+        [
+          'না-বোধক (wusste/verstand)',
+          'Am Anfang',
+          'wusste',
+          'ich die Lösung leider',
+          'nicht.'
+        ],
+        [
+          'হ্যাঁ/না প্রশ্ন (Fandest/Lief)',
+          '∅ (Ja/Nein-Frage)',
+          'Fandest',
+          'du das Interview schwer oder lief alles',
+          'nach Plan?'
+        ],
+        [
+          'W-প্রশ্ন (Wann + trafst)',
+          'Wann',
+          'trafst',
+          'du dich gestern mit dem Berater',
+          'im Bürgeramt?'
+        ]
+      ]
+    }
+  ],
+  rulesBreakdownBn: [
+    '১. „ich“ এবং „er/sie/es“ কখনো ভুল করবে না: Präteritum-এ এই দুই রূপ ১০০% একই থাকে (`ich gab / er gab`, `ich machte / sie machte`, `ich wusste / man wusste`)—কখনোই `ich gab-e` বা `er macht` লিখবে না!',
+    '২. বিভাজ্য ক্রিয়া Präteritum-এও ভেঙে যায়: মূল বাক্যে উপসর্গ একদম শেষে যায় (`einladen -> Er lud uns ein`, `anrufen -> Sie rief mich an`, `stattfinden -> Das Treffen fand gestern statt`), আর Nebensatz-এ জোড়া লাগে (`...als er uns einlud`)।',
+    '৩. Modalverb ও `sein/haben/wissen` সবসময় Präteritum পছন্দ করে: এমনকি মুখের কথায়ও আমরা `Ich habe gekonnt`-এর বদলে বলি `Ich konnte`, `Ich war`, `Ich hatte`, `Ich wusste`, `Ich dachte`!',
+    '৪. লেখায় কাল-সামঞ্জস্য (Tempus-Konsistenz): একটি গল্প বা রিপোর্ট Präteritum-এ শুরু করলে পুরো বর্ণনাই Präteritum-এ শেষ করো (অতীতের অতীত ছাড়া, যেখানে Plusquamperfekt বসবে)।'
+  ],
+  examTrapsBn: [
+    'ভুলের এক্স-রে ১ (শক্তিশালী ক্রিয়ায় দুর্বল „-te“ লাগানো): শিক্ষার্থীরা লেখে: ❌ "Er gebte mir das Buch", "Sie gingte nach Hause", "Ich sprechte Deutsch." কেন ভুল: এগুলো শক্তিশালী (Stark) ক্রিয়া—এদের স্বরবর্ণ বদলায় এবং কোনো `-te` লাগে না! সঠিক রূপ: ✅ "gab", "ging", "sprach"।',
+    'ভুলের এক্স-রে ২ (`arbeiten / warten`-এ `-e-` ভুলে যাওয়া): ❌ "Ich arbeitte gestern lange." সঠিক রূপ: ✅ "Ich arbeit**ete** gestern lange." (`t` বা `d`-এর পর `-ete`!)।',
+    'ভুলের এক্স-রে ৩ (Modalverben-এ ভুল বানান বা Umlaut রেখে দেওয়া): ❌ "Ich muste" (একটি `s`!), ❌ "Ich könnte gestern nicht kommen" (`ö` দিলে অর্থ হয় কল্পনা!). সঠিক রূপ: ✅ "Ich musste", ✅ "Ich konnte gestern nicht kommen."',
+    'Goethe B1 Lesen ও Hören ফাঁদ (`kannte` vs `konnte` এবং `brachte` vs `brauchte`): একটি অডিওতে বলা হলো "Ich **kannte** die Stadt nicht, deshalb **brachte** mir mein Freund eine Karte mit." — এখানে প্রথমটি `kennen` (চিনতাম না) ও দ্বিতীয়টি `bringen` (এনে দিয়েছিল); `können` বা `brauchen` নয়!'
+  ],
+  examples: [
+    // ৪টি হ্যাঁ-বোধক (affirmative)
+    {
+      german: 'Nach dem Schulabschluss zog Lukas nach Hamburg und begann dort seine Ausbildung zum Fachinformatiker.',
+      pronunciationBn: 'নাখ ডেম শুলআবশ্লুস সোগ লুকাস নাখ হামবুর্গ উন্ড বেগান ডর্ট জাইনে আউসবিল্ডুং সুম ফাখইনফরমাটিকার।',
+      meaningEn: 'After finishing school, Lukas moved to Hamburg and began his vocational training as an IT specialist there.',
+      meaningBn: 'স্কুল শেষ করার পর লুকাস হামবুর্গে চলে গেলেন এবং সেখানে ফাখইনফরমাটিকার হিসেবে তাঁর আউসবিল্ডুং শুরু করলেন।',
+      kind: 'affirmative',
+      noteBn: 'জীবনী বা রিপোর্টের প্রমিত স্টাইল: "ziehen -> zog" (ie->o) এবং "beginnen -> begann" (i->a)।',
+      positionGrid: {
+        pos1: 'Nach dem Schulabschluss',
+        pos2: 'zog',
+        pos3: 'Lukas nach Hamburg und begann dort',
+        ende: 'seine Ausbildung zum Fachinformatiker.'
+      }
+    },
+    {
+      german: 'Es gab gestern Abend ein technisches Problem im System, aber ein erfahrener Kollege half uns sofort.',
+      pronunciationBn: 'এস গাব গেস্টার্ন আবেন্ট আইন টেকনিশেস প্রবলেম ইম সিস্টেম, আবার আইন এয়ারফারেনার কোলেগে হাল্ফ উন্স জোফর্ট।',
+      meaningEn: 'There was a technical problem in the system yesterday evening, but an experienced colleague helped us immediately.',
+      meaningBn: 'গতকাল সন্ধ্যায় সিস্টেমে একটি কারিগরি সমস্যা ছিল, কিন্তু একজন অভিজ্ঞ সহকর্মী সাথে সাথেই আমাদের সাহায্য করলেন।',
+      kind: 'affirmative',
+      noteBn: '"es gibt -> es gab" এবং "helfen -> half" (e->a পরিবার)। অফিস রিপোর্টে অতি প্রয়োজনীয় দুটি ক্রিয়া!',
+      positionGrid: {
+        pos1: 'Es',
+        pos2: 'gab',
+        pos3: 'gestern Abend ein technisches Problem, aber ein erfahrener Kollege half uns',
+        ende: 'sofort.'
+      }
+    },
+    {
+      german: 'Die Personalabteilung rief mich am Dienstagmorgen an und lud mich direkt zum persönlichen Gespräch ein.',
+      pronunciationBn: 'ডি পেয়ারজোনালআবটাইলুং রিফ মিখ আম ডিন্সটাগমরগেন আন উন্ড লুড মিখ ডিরেক্ট সুম পেয়ারজ্যোনলিখেন গেশ্প্রেখ আইন।',
+      meaningEn: 'The HR department called me on Tuesday morning and invited me directly to a personal interview.',
+      meaningBn: 'এইচআর বিভাগ মঙ্গলবার সকালে আমাকে ফোন করেছিল এবং সরাসরি ব্যক্তিগত ইন্টারভিউয়ের জন্য আমন্ত্রণ জানিয়েছিল।',
+      kind: 'affirmative',
+      noteBn: 'দুটি বিভাজ্য অনিয়মিত ক্রিয়া! "anrufen -> rief ... an" এবং "einladen -> lud ... ein"।',
+      positionGrid: {
+        pos1: 'Die Personalabteilung',
+        pos2: 'rief',
+        pos3: 'mich am Dienstagmorgen an und lud mich direkt zum Gespräch',
+        ende: 'ein.'
+      }
+    },
+    {
+      german: 'Ich brachte alle beglaubigten Zeugnisse zum Termin mit und fand die Atmosphäre im Team sehr angenehm.',
+      pronunciationBn: 'ইখ ব্রাখটে আলে বেগ্লাউবিগটেন সয়গনিসে সুম টার্মিন মিট উন্ড ফান্ড ডি আটমস্ফেয়ারে ইম টিম জেয়ার আনগেনেম।',
+      meaningEn: 'I brought all certified certificates along to the appointment and found the atmosphere in the team very pleasant.',
+      meaningBn: 'আমি অ্যাপয়েন্টমেন্টে সব সত্যায়িত সার্টিফিকেট সাথে নিয়ে গিয়েছিলাম এবং টিমের পরিবেশটি আমার কাছে বেশ ভালো লেগেছিল।',
+      kind: 'affirmative',
+      noteBn: 'মিশ্র বিভাজ্য ক্রিয়া "mitbringen -> brachte ... mit" + শক্তিশালী ক্রিয়া "finden -> fand"।',
+      positionGrid: {
+        pos1: 'Ich',
+        pos2: 'brachte',
+        pos3: 'alle beglaubigten Zeugnisse zum Termin mit und fand die Atmosphäre',
+        ende: 'sehr angenehm.'
+      }
+    },
+
+    // ৪টি না-বোধক (negative)
+    {
+      german: 'Am Anfang wusste ich die richtige Antwort leider nicht und verstand auch die schwere Frage nicht.',
+      pronunciationBn: 'আম আনফাং ভুস্টে ইখ ডি রিখটিগে আন্টভর্ট লাইডার নিখট উন্ড ফেয়ারশ্টান্ড আউখ ডি শ্ভেরে ফ্রাগে নিখট।',
+      meaningEn: 'At the beginning, I unfortunately did not know the right answer and also did not understand the difficult question.',
+      meaningBn: 'শুরুতে দুর্ভাগ্যবশত আমি সঠিক উত্তরটি জানতাম না এবং কঠিন প্রশ্নটিও বুঝতে পারিনি।',
+      kind: 'negative',
+      noteBn: '"wissen -> wusste" (মিশ্র) এবং "verstehen -> verstand" (অবিভাজ্য ver- সহ শক্তিশালী ক্রিয়া)।',
+      positionGrid: {
+        pos1: 'Am Anfang',
+        pos2: 'wusste',
+        pos3: 'ich die richtige Antwort leider nicht und verstand auch die Frage',
+        ende: 'nicht.'
+      }
+    },
+    {
+      german: 'Wegen des Streiks fuhr gestern keine S-Bahn, sodass ich mein Büro leider nicht pünktlich erreichen konnte.',
+      pronunciationBn: 'ভেগেন ডেস শ্ট্রাইকস ফুআর গেস্টার্ন কাইনে এস-বান, জোডাস ইখ মাইন ব্যুরো লাইডার নিখট প্যুঙ্কটলিখ এয়াররাইখেন কন্টে।',
+      meaningEn: 'Because of the strike, no S-Bahn ran yesterday, so that I unfortunately could not reach my office on time.',
+      meaningBn: 'ধর্মঘটের কারণে গতকাল কোনো এস-বান চলেনি, যার ফলে আমি দুর্ভাগ্যবশত সময়মতো আমার অফিসে পৌঁছাতে পারিনি।',
+      kind: 'negative',
+      noteBn: 'Kausal + Konsekutiv-এর সাথে Präteritum: "fahren -> fuhr" এবং শেষে Modalverb "konnte" (Umlaut নেই!)।',
+      positionGrid: {
+        pos1: 'Wegen des Streiks',
+        pos2: 'fuhr',
+        pos3: 'gestern keine S-Bahn,',
+        ende: 'sodass ich mein Büro leider nicht pünktlich erreichen konnte.'
+      }
+    },
+    {
+      german: 'Er vergaß leider das neue Passwort für seinen Laptop und schrieb deshalb seinen Bericht nicht zu Ende.',
+      pronunciationBn: 'এয়ার ফেয়ারগাস লাইডার দাস নয়ে পাসভর্ট ফ্যুয়ার জাইনেন ল্যাপটপ উন্ড শ্রিব ডেসহাল্ব জাইনেন বেরিখট নিখট সু এন্ডে।',
+      meaningEn: 'Unfortunately, he forgot the new password for his laptop and therefore did not finish writing his report.',
+      meaningBn: 'সে দুর্ভাগ্যবশত তার ল্যাপটপের নতুন পাসওয়ার্ডটি ভুলে গিয়েছিল এবং তাই তার রিপোর্টটি লিখে শেষ করতে পারেনি।',
+      kind: 'negative',
+      noteBn: '"vergessen -> vergaß" (ß-সহ!) এবং "schreiben -> schrieb" (ei->ie)।',
+      positionGrid: {
+        pos1: 'Er',
+        pos2: 'vergaß',
+        pos3: 'leider das neue Passwort ... und schrieb deshalb seinen Bericht nicht',
+        ende: 'zu Ende.'
+      }
+    },
+    {
+      german: 'Trotz der freundlichen Einladung blieb Maria am Wochenende zu Hause und ging nicht mit uns ins Kino.',
+      pronunciationBn: 'ট্রটস ডেয়ার ফ্রয়ন্ডলিখেন আইনলাডুং ব্লিব মারিয়া আম ভোখেনএন্ডে সু হাউজে উন্ড গিং নিখট মিট উন্স ইন্স কিনো।',
+      meaningEn: 'Despite the friendly invitation, Maria stayed at home on the weekend and did not go to the cinema with us.',
+      meaningBn: 'আন্তরিক আমন্ত্রণ সত্ত্বেও মারিয়া সপ্তাহান্তে বাড়িতেই থেকে গিয়েছিল এবং আমাদের সাথে সিনেমায় যায়নি।',
+      kind: 'negative',
+      noteBn: '"bleiben -> blieb" এবং "gehen -> ging" (বিশেষ অনিয়মিত!) + "trotz + Genitiv" চর্চা!',
+      positionGrid: {
+        pos1: 'Trotz der freundlichen Einladung',
+        pos2: 'blieb',
+        pos3: 'Maria am Wochenende zu Hause und ging nicht',
+        ende: 'mit uns ins Kino.'
+      }
+    },
+
+    // ৪টি হ্যাঁ-না প্রশ্ন (yesNoQuestion)
+    {
+      german: 'Fandest du das Bewerbungsgespräch gestern schwer oder lief alles genau nach deinem Plan?',
+      pronunciationBn: 'ফান্ডেস্ট দু দাস বেভ্যার্বুংসগেশ্প্রেখ গেস্টার্ন শ্ভেয়ার ওডার লিফ আলেস গেনাউ নাখ ডাইনেম প্লান?',
+      meaningEn: 'Did you find the job interview difficult yesterday, or did everything go strictly according to your plan?',
+      meaningBn: 'গতকাল চাকরির ইন্টারভিউটি কি তোমার কাছে কঠিন লেগেছিল, নাকি সবকিছু তোমার পরিকল্পনা অনুযায়ীই চলেছিল?',
+      kind: 'yesNoQuestion',
+      noteBn: '"finden" -> du-রূপে "Fandest" ("-e-" যুক্ত হয়েছে উচ্চারণের সুবিধার্থে) এবং "laufen -> lief"।',
+      positionGrid: {
+        pos1: '∅ (Ja/Nein-Frage)',
+        pos2: 'Fandest',
+        pos3: 'du das Bewerbungsgespräch gestern schwer oder lief alles',
+        ende: 'genau nach deinem Plan?'
+      }
+    },
+    {
+      german: 'Kamen Sie gestern gut durch den starken Verkehr und sprachen Sie schon mit dem neuen Projektleiter?',
+      pronunciationBn: 'কামেন জি গেস্টার্ন গুট ডুর্খ ডেন শ্টার্কেন ফেয়ারকেয়ার উন্ড শ্প্রাখেন জি শোন মিট ডেম নয়েইন প্রোইয়্যেক্টলাইটার?',
+      meaningEn: 'Did you get through the heavy traffic well yesterday, and did you already speak with the new project manager?',
+      meaningBn: 'গতকাল কি আপনি প্রচণ্ড ট্রাফিকের মধ্য দিয়ে ভালোভাবে আসতে পেরেছিলেন এবং নতুন প্রজেক্ট লিডারের সাথে কথা বলেছিলেন?',
+      kind: 'yesNoQuestion',
+      noteBn: 'ভদ্র "Sie"-তে Präteritum: "kommen -> kamen" এবং "sprechen -> sprachen"।',
+      positionGrid: {
+        pos1: '∅ (Ja/Nein-Frage)',
+        pos2: 'Kamen',
+        pos3: 'Sie gestern gut durch den Verkehr und sprachen Sie schon',
+        ende: 'mit dem neuen Projektleiter?'
+      }
+    },
+    {
+      german: 'Nahmst du deinen Ausweis gestern eigentlich mit oder blieb er wieder auf deinem Schreibtisch liegen?',
+      pronunciationBn: 'নামস্ট দু ডাইনেন আউসভাইস গেস্টার্ন আইগেন্টলিখ মিট ওডার ব্লিব এয়ার ভিডার আউফ ডাইনেম শ্‌রাইবটিশ লিগেন?',
+      meaningEn: 'Did you actually take your ID card along yesterday, or did it remain lying on your desk again?',
+      meaningBn: 'গতকাল তুমি কি আসলে তোমার পরিচয়পত্রটি সাথে নিয়েছিলে, নাকি সেটি আবার তোমার ডেস্কেই পড়ে ছিল?',
+      kind: 'yesNoQuestion',
+      noteBn: 'বিভাজ্য ক্রিয়া "mitnehmen -> Nahmst ... mit" এবং স্থির অবস্থা "bleiben -> blieb ... liegen"।',
+      positionGrid: {
+        pos1: '∅ (Ja/Nein-Frage)',
+        pos2: 'Nahmst',
+        pos3: 'du deinen Ausweis gestern eigentlich mit oder blieb er wieder',
+        ende: 'liegen?'
+      }
+    },
+    {
+      german: 'Musstest du am Samstag wirklich bis abends arbeiten oder half dir dein Kollege bei der schwierigen Aufgabe?',
+      pronunciationBn: 'মুসটেস্ট দু আম জাম্সটাগ ভিয়ার্কলিখ বিস আবেন্টস আরবাইটেন ওডার হাল্ফ ডিয়ার ডাইন কোলেগে বাই ডেয়ার শ্ভিরিগেন আউফগাবে?',
+      meaningEn: 'Did you really have to work until evening on Saturday, or did your colleague help you with the difficult task?',
+      meaningBn: 'শনিবার কি তোমাকে সত্যিই সন্ধ্যা পর্যন্ত কাজ করতে হয়েছিল, নাকি তোমার সহকর্মী কঠিন কাজটিতে তোমাকে সাহায্য করেছিলেন?',
+      kind: 'yesNoQuestion',
+      noteBn: 'Modalverb "müssen -> Musstest" (দুটি s, কোনো Umlaut নয়) + "helfen -> half"।',
+      positionGrid: {
+        pos1: '∅ (Ja/Nein-Frage)',
+        pos2: 'Musstest',
+        pos3: 'du am Samstag wirklich bis abends arbeiten oder half dir dein Kollege',
+        ende: 'bei der schwierigen Aufgabe?'
+      }
+    },
+
+    // ৩টি W-প্রশ্ন (wQuestion)
+    {
+      german: 'Wann trafst du dich mit deinem Berater und wie entschied sich die Behörde am Ende des Gesprächs?',
+      pronunciationBn: 'ভান ট্রাফস্ট দু ডিখ মিট ডাইনেম বেরাটার উন্ড ভি এন্টশিড জিখ ডি বেহ্যোর্ডে আম এন্ডে ডেস গেশ্প্রেখস?',
+      meaningEn: 'When did you meet with your advisor, and how did the authority decide at the end of the conversation?',
+      meaningBn: 'তুমি তোমার পরামর্শদাতার সাথে কবে দেখা করেছিলে এবং আলোচনার শেষে কর্তৃপক্ষ কী সিদ্ধান্ত নিয়েছিল?',
+      kind: 'wQuestion',
+      noteBn: '"treffen -> trafst" এবং "entscheiden -> entschied" (ei->ie, অবিভাজ্য ent-)।',
+      positionGrid: {
+        pos1: 'Wann',
+        pos2: 'trafst',
+        pos3: 'du dich mit deinem Berater und wie entschied sich',
+        ende: 'die Behörde am Ende des Gesprächs?'
+      }
+    },
+    {
+      german: 'Warum schloss das beliebte Café in unserer Straße plötzlich und verlor dadurch so viele treue Stammgäste?',
+      pronunciationBn: 'ভারুম শ্লোস দাস বেলিব্টে কাফে ইন উনজেরার শ্ট্রাসে প্ল্যোটসলিখ উন্ড ফেয়ারলোর ডাডুর্খ জো ফিলে ট্রয়ে শ্টামগেস্টে?',
+      meaningEn: 'Why did the popular café on our street suddenly close and thereby lose so many loyal regular customers?',
+      meaningBn: 'আমাদের রাস্তার জনপ্রিয় ক্যাফেটি হঠাৎ কেন বন্ধ হয়ে গেল এবং এর ফলে এতজন নিয়মিত গ্রাহক হারাল?',
+      kind: 'wQuestion',
+      noteBn: 'দুটোই "ie -> o" পরিবারের ক্রিয়া: "schließen -> schloss" এবং "verlieren -> verlor"!',
+      positionGrid: {
+        pos1: 'Warum',
+        pos2: 'schloss',
+        pos3: 'das beliebte Café plötzlich und verlor dadurch',
+        ende: 'so viele treue Stammgäste?'
+      }
+    },
+    {
+      german: 'Wie fanden die Teilnehmer den neuen Workshop und welche praktischen Ideen brachten sie aus dem Kurs mit?',
+      pronunciationBn: 'ভি ফান্ডেন ডি টাইলনেমার ডেন নয়েইন ওয়ার্কশপ উন্ড ভেল্খে প্রাকটিশেন ইডিয়েন ব্রাখটেন জি আউস ডেম কুরস মিট?',
+      meaningEn: 'How did the participants find the new workshop, and what practical ideas did they bring back from the course?',
+      meaningBn: 'অংশগ্রহণকারীদের কাছে নতুন ওয়ার্কশপটি কেমন লেগেছিল এবং তাঁরা কোর্সটি থেকে কী কী বাস্তবধর্মী ধারণা নিয়ে ফিরেছিলেন?',
+      kind: 'wQuestion',
+      noteBn: 'Plural রূপ: "fanden" (finden) এবং "brachten ... mit" (mitbringen)।',
+      positionGrid: {
+        pos1: 'Wie',
+        pos2: 'fanden',
+        pos3: 'die Teilnehmer den Workshop und welche Ideen brachten sie',
+        ende: 'mit?'
+      }
+    }
+  ],
+  exercises: [
+    {
+      id: 'ex-b1-k11-01',
+      type: 'fillBlank',
+      promptBn: '„i -> a“ ছন্দ অনুযায়ী „beginnen“-এর সঠিক Präteritum রূপ বেছে নাও:',
+      promptDe: 'Im September 2025 ___ mein jüngerer Bruder seine neue IT-Ausbildung in München.',
+      choices: ['begann', 'beginnte', 'beginnt', 'begonnen'],
+      answer: 'begann',
+      explanationBn:
+        '"beginnen" একটি শক্তিশালী ক্রিয়া (`i -> a` পরিবার)। এর ৩য় পুরুষ singular (mein Bruder) রূপ হলো "begann" (কোনো `-te` নেই)।',
+      explanationEn:
+        '"beginnen" is a strong verb following the "i -> a" pattern; its third-person singular Präteritum form is "begann".'
+    },
+    {
+      id: 'ex-b1-k11-02',
+      type: 'fillBlank',
+      promptBn: 'লুক-অ্যালাইক ফাঁদ („kennen“ vs „können“)! অর্থ অনুযায়ী সঠিক ক্রিয়াটি বসাও:',
+      promptDe: 'Als ich neu nach Deutschland kam, ___ ich leider noch niemanden in meiner neuen Stadt.',
+      choices: ['kannte', 'konnte', 'könnte', 'kennte'],
+      answer: 'kannte',
+      explanationBn:
+        '"কাউকে চেনা" (jemanden kennen) ক্রিয়ার Präteritum হলো "kannte" (a দিয়ে)! "konnte" মানে "পারতাম" (können), যা এখানে অর্থ দেয় না।',
+      explanationEn:
+        'Knowing a person ("jemanden kennen") uses the mixed verb form "kannte", whereas "konnte" means "could" (from "können").'
+    },
+    {
+      id: 'ex-b1-k11-03',
+      type: 'fillBlank',
+      promptBn: '„-t / -d“ দিয়ে শেষ হওয়া নিয়মিত ক্রিয়া („arbeiten“): সঠিক Präteritum রূপ কোনটি?',
+      promptDe: 'Vor zwei Jahren ___ Frau Weber noch in einer kleinen Softwarefirma in Köln.',
+      choices: ['arbeitete', 'arbeite', 'arbeitet', 'gearbeitet'],
+      answer: 'arbeitete',
+      explanationBn:
+        '"arbeiten"-এর মূল ধাতু "t" দিয়ে শেষ হওয়ায় Präteritum-এ অতিরিক্ত "-e-" বসে হয় "arbeitete" (er/sie/es-রূপ)।',
+      explanationEn:
+        'Because the stem "arbeit-" ends in "-t", weak verbs add "-ete" in the Präteritum: "arbeitete".'
+    },
+    {
+      id: 'ex-b1-k11-04',
+      type: 'fillBlank',
+      promptBn: '„ie -> o“ ছন্দ অনুযায়ী „verlieren“-এর সঠিক Präteritum রূপ বসাও:',
+      promptDe: 'Bei dem schweren Sturm ___ unser gesamtes Büro leider für zwei Stunden die Internetverbindung.',
+      choices: ['verlor', 'verlierte', 'verloren', 'verliert'],
+      answer: 'verlor',
+      explanationBn:
+        '"verlieren" (`ie -> o` ছন্দ: verlieren -> verlor) এর singular রূপ "verlor" ("unser gesamtes Büro" হলো Singular)।',
+      explanationEn:
+        '"verlieren" follows the "ie -> o" strong verb pattern, giving the third-person singular form "verlor".'
+    },
+    {
+      id: 'ex-b1-k11-05',
+      type: 'transform',
+      promptBn: 'কথ্য Perfekt থেকে প্রমিত লিখিত Präteritum (Schreiben বুস্টার): সঠিক রূপ কোনটি?',
+      promptDe: 'Perfekt: „Gestern habe ich eine wichtige E-Mail geschrieben und bin dann zum Arzt gegangen.“',
+      choices: [
+        'Gestern schrieb ich eine wichtige E-Mail und ging dann zum Arzt.',
+        'Gestern schreibte ich eine wichtige E-Mail und gehte dann zum Arzt.',
+        'Gestern schreibe ich eine wichtige E-Mail und gehe dann zum Arzt.',
+        'Gestern schrieb ich eine wichtige E-Mail und bin dann zum Arzt gegangen.'
+      ],
+      answer: 'Gestern schrieb ich eine wichtige E-Mail und ging dann zum Arzt.',
+      explanationBn:
+        '"schreiben -> schrieb" (`ei -> ie`) এবং "gehen -> ging" (বিশেষ অনিয়মিত)। ৪র্থ অপশনে এক বাক্যে Präteritum ও Perfekt মিশিয়ে ভুল করা হয়েছে!',
+      explanationEn:
+        '"schreiben" becomes "schrieb" and "gehen" becomes "ging" in Präteritum, maintaining consistent past tense throughout the sentence.'
+    },
+    {
+      id: 'ex-b1-k11-06',
+      type: 'transform',
+      promptBn: 'Error X-Ray (Modalverb বানান + শক্তিশালী ক্রিয়ায় „-te“ ভুল): সঠিক বাক্যটি বেছে নাও:',
+      promptDe: 'ভুল বাক্য: „Ich muste gestern lange warten und er gebte mir kein Dokument.“',
+      choices: [
+        'Ich musste gestern lange warten und er gab mir kein Dokument.',
+        'Ich müsste gestern lange warten und er gab mir kein Dokument.',
+        'Ich musste gestern lange warten und er gebte mir kein Dokument.',
+        'Ich muste gestern lange warten und er gibt mir kein Dokument.'
+      ],
+      answer: 'Ich musste gestern lange warten und er gab mir kein Dokument.',
+      explanationBn:
+        '"müssen"-এর Präteritum হলো "musste" (দুটি s, কোনো Umlaut নয়; `müsste` হলো Konjunktiv II!) এবং "geben"-এর Präteritum হলো "gab" (`gebte` ভুল)।',
+      explanationEn:
+        '"müssen" forms "musste" (double s, no umlaut) in Präteritum, and the strong verb "geben" forms "gab".'
+    },
+    {
+      id: 'ex-b1-k11-07',
+      type: 'transform',
+      promptBn: 'Goethe B1 Lesen লুক-অ্যালাইক রাডার: নিচের Präteritum ক্রিয়া দুটির মূল Infinitiv কী?',
+      promptDe: '„Er brachte seine Unterlagen mit und konnte jede Frage sofort beantworten.“',
+      choices: [
+        'mitbringen und können',
+        'brauchen und kennen',
+        'mitbringen und kennen',
+        'brechen und können'
+      ],
+      answer: 'mitbringen und können',
+      explanationBn:
+        '"brachte ... mit" এসেছে "mitbringen" (সাথে আনা) থেকে ("brauchte" নয়!), আর "konnte" এসেছে "können" থেকে ("kannte" নয়!)।',
+      explanationEn:
+        '"brachte ... mit" is the past tense of "mitbringen" (not "brauchen"), and "konnte" is the past tense of "können" (not "kennen").'
+    },
+    {
+      id: 'ex-b1-k11-08',
+      type: 'wordOrder',
+      promptBn: 'শব্দগুলো সাজিয়ে বিভাজ্য অনিয়মিত ক্রিয়া („einladen -> lud ... ein“) দিয়ে নিখুঁত Präteritum বাক্য তৈরি করো:',
+      promptDe: '„কোম্পানিটি আবেদনকারীকে ব্যক্তিগতভাবে ইন্টারভিউয়ের জন্য আমন্ত্রণ জানিয়েছিল।“',
+      tokens: ['zum', 'Bewerber', 'ein.', 'persönlich', 'Firma', 'lud', 'Die', 'Gespräch', 'den'],
+      answer: 'Die Firma lud den Bewerber persönlich zum Gespräch ein.',
+      explanationBn:
+        '"Die Firma" + "lud" (Pos 2) + "den Bewerber persönlich zum Gespräch" + বিভাজ্য উপসর্গ "ein." (Ende)।',
+      explanationEn:
+        'In a main clause, the separable verb "einladen" splits in Präteritum: "lud" takes Position 2 and "ein" goes to the very end.'
+    },
+    {
+      id: 'ex-b1-k11-09',
+      type: 'wordOrder',
+      promptBn: 'শব্দগুলো সাজিয়ে „gab“ ও „half“ দিয়ে একটি ছোট গল্প/রিপোর্ট বাক্য তৈরি করো:',
+      promptDe: '„গতকাল একটি সমস্যা ছিল, কিন্তু লুকাস আমাদের সাহায্য করেছিলেন।“',
+      tokens: ['Lukas', 'es', 'Problem,', 'gab', 'aber', 'Gestern', 'uns.', 'ein', 'half'],
+      answer: 'Gestern gab es ein Problem, aber Lukas half uns.',
+      explanationBn:
+        '"Gestern" (Pos 1) -> "gab" (Pos 2) -> "es ein Problem," -> "aber Lukas half uns."।',
+      explanationEn:
+        '"Gestern" in Position 1 triggers inversion ("gab es"), followed by "aber" and the strong past verb "half".'
+    },
+    {
+      id: 'ex-b1-k11-10',
+      type: 'wordOrder',
+      promptBn: 'শব্দগুলো সাজিয়ে „als“-যুক্ত অতীতের বাক্য তৈরি করো („begann“, „blieben“):',
+      promptDe: '„যখন শীত শুরু হলো, অনেক পাখি আর এখানে থাকল না।“',
+      tokens: ['blieben', 'Als', 'hier.', 'begann,', 'Winter', 'nicht', 'der', 'viele', 'Vögel'],
+      answer: 'Als der Winter begann, blieben viele Vögel nicht hier.',
+      explanationBn:
+        '"Als der Winter begann," (Verb শেষে + কমা) -> কমার পরপরই "blieben" (Pos 2) -> "viele Vögel nicht hier."।',
+      explanationEn:
+        'The "Als" clause ends with "begann,", immediately followed by the inverted main verb "blieben" and the plural subject "viele Vögel".'
+    }
+  ]
+}
+
+
+
+export const b1Kapitel10_12: GrammarRule[] = [
+  b1Kapitel10,
+  b1Kapitel11,
+  //b1Kapitel12
+]

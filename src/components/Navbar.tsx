@@ -11,6 +11,7 @@ export type AppTab =
   | 'Sprechen'
   | 'Modelltest'
   | 'IT & Karriere'
+  | 'Satzbau-Studio'
 
 type NavbarProps = {
   lang: UiLang
@@ -21,21 +22,33 @@ type NavbarProps = {
   streak: number
 }
 
-const tabs: AppTab[] = ['Dashboard', 'Vocabulary', 'Grammar', 'Lesen', 'Hören', 'Schreiben', 'Sprechen', 'Modelltest', 'IT & Karriere']
+const tabs: AppTab[] = ['Dashboard', 'Vocabulary', 'Grammar', 'Lesen', 'Hören', 'Schreiben', 'Sprechen', 'Modelltest', 'IT & Karriere', 'Satzbau-Studio']
 
 const labels: Record<AppTab, { en: string; bn: string }> = {
-  Dashboard: { en: 'Dashboard', bn: 'ড্যাশবোর্ড' },
-  Vocabulary: { en: 'Vocabulary', bn: 'শব্দভাণ্ডার' },
+  Dashboard: { en: 'Home', bn: 'হোম' },
+  Vocabulary: { en: 'Vocab', bn: 'শব্দ' },
   Grammar: { en: 'Grammar', bn: 'ব্যাকরণ' },
   Lesen: { en: 'Lesen', bn: 'পড়া' },
   Hören: { en: 'Hören', bn: 'শোনা' },
-  Schreiben: { en: 'Schreiben', bn: 'লেখা' },
-  Sprechen: { en: 'Sprechen', bn: 'কথা বলা' },
-  Modelltest: { en: 'Modelltest', bn: 'মডেল পরীক্ষা' },
-  'IT & Karriere': { en: 'IT & Karriere', bn: 'আইটি ও ক্যারিয়ার' },
+  Schreiben: { en: 'Write', bn: 'লেখা' },
+  Sprechen: { en: 'Speak', bn: 'বলা' },
+  Modelltest: { en: 'Test', bn: 'পরীক্ষা' },
+  'IT & Karriere': { en: 'IT & Job', bn: 'IT ক্যারিয়ার' },
+  'Satzbau-Studio': { en: 'Tutor Lab', bn: 'বাক্য ল্যাব' },
 }
 
-const tabIcons = [LayoutDashboard, BookOpen, GraduationCap, BookOpen, BookOpen, BookOpen, BookOpen, GraduationCap, BriefcaseBusiness]
+const tabIcons: Record<AppTab, typeof LayoutDashboard> = {
+  Dashboard: LayoutDashboard,
+  Vocabulary: BookOpen,
+  Grammar: GraduationCap,
+  Lesen: BookOpen,
+  Hören: BookOpen,
+  Schreiben: BookOpen,
+  Sprechen: BookOpen,
+  Modelltest: GraduationCap,
+  'IT & Karriere': BriefcaseBusiness,
+  'Satzbau-Studio': Sparkles,
+}
 const studyStart = new Date(2026, 11, 7)
 const examMonth = new Date(2027, 2, 1)
 
@@ -73,10 +86,10 @@ export function Navbar({ lang, onLangChange, activeTab, onTabChange, xp, streak 
         </div>
       </div>
       <nav className="main-nav" aria-label={bilingual(lang, 'Main navigation', 'প্রধান নেভিগেশন')}>
-        {tabs.map((tab, index) => {
-          const Icon = tabIcons[index]
+        {tabs.map((tab) => {
+          const Icon = tabIcons[tab]
           return (
-            <button type="button" key={tab} onClick={() => onTabChange(tab)} className={`nav-link ${activeTab === tab ? 'active' : ''}`}>
+            <button type="button" key={tab} title={bilingual(lang, tab, tab)} onClick={() => onTabChange(tab)} className={`nav-link ${activeTab === tab ? 'active' : ''}`}>
               <Icon size={16} strokeWidth={1.9} />
               <span>{bilingual(lang, labels[tab].en, labels[tab].bn)}</span>
               {tab === 'Vocabulary' && <span className="nav-new">{lang === 'en' ? 'PRIORITY' : 'অগ্রাধিকার'}</span>}

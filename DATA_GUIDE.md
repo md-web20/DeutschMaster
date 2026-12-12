@@ -28,6 +28,9 @@ The `article` field accepts `der`, `die`, `das`, `der/die`, `die/das`, `der/das`
 - Each rule includes bilingual explanations, color-coded German examples, a fill-in question, and a word-order exercise.
 - Set its optional `chapter` to `Kapitel 1`–`Kapitel 12` to make it available in the Grammar chapter filter.
 - Keep each rule's `id` unique and ensure the `wordOrder.answer` uses every token in the intended order.
+- A1 remains modular in `src/data/grammar/a1/` and is untouched.
+- A2 is split into lightweight three-chapter modules: `src/data/grammar/a2/kapitel1_3.ts` through `src/data/grammar/a2/kapitel28_30.ts`. Paste deep chapter content into the matching file and combine it through `src/data/grammar/a2.ts`.
+- B1 is split into lightweight three-chapter modules: `src/data/grammar/b1/kapitel1_3.ts` through `src/data/grammar/b1/kapitel28_30.ts`. Paste deep chapter content into the matching file and combine it through `src/data/grammar/b1.ts`.
 
 ## Goethe exam modules
 
