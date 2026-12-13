@@ -1031,9 +1031,517 @@ const b1Kapitel11: GrammarRule = {
 }
 
 
+const b1Kapitel12: GrammarRule = {
+  id: 'b1-kap-12-futur-1',
+  level: 'B1',
+  chapter: 'Kapitel 12',
+  category: 'Verben & Tempora',
+  titleDe: 'Futur I (werden + Infinitiv): Pläne, Versprechen & Vermutungen',
+  titleBn: 'ভবিষ্যৎ কাল ও অনুমান (Futur I): পরিকল্পনা, দৃঢ় প্রতিশ্রুতি এবং বর্তমানের অনুমান',
+  titleEn: 'Future I (werden + Infinitive): Plans, Promises & Assumptions',
+  formula:
+    '১) মূল বাক্য (Hauptsatz): Subjekt + werden (konjugiert, Pos 2) + ... + Infinitiv (Ende)\n' +
+    '২) Nebensatz: ..., weil / dass + Subjekt + ... + Infinitiv + werden (konjugiert, একদম শেষে!)\n' +
+    '৩) বর্তমান অনুমান (Vermutung): Subjekt + werden (Pos 2) + wohl / bestimmt / wahrscheinlich + ... + Infinitiv (Ende)',
+  explanationBn:
+    '🧠 ব্রেনে চিরতরে সেভ করার মেমোরি হুক — "Futur I শুধু ভবিষ্যৎ নয়, এটি একটি ৩-ইন-১ মনস্তাত্ত্বিক ইঞ্জিন!":\n' +
+    'A1–A2-তে তুমি শিখেছ: "Morgen fahre ich nach Berlin" (সময় উল্লেখ থাকলে Präsens দিয়েই ভবিষ্যৎ বোঝানো যায়!)। তাহলে জার্মানরা কেন `werden + Infinitiv` ব্যবহার করে? B1-এ এর আসল ৪টি শক্তিশালী ব্যবহার আছে:\n\n' +
+    '১) দৃঢ় পরিকল্পনা ও সংকল্প (Zukunftsplan / Absicht): যখন ভবিষ্যতের সময় নির্দিষ্ট না থাকে বা তুমি তোমার সংকল্পে জোর দিতে চাও! যেমন: "আমি জার্মানিতে একটি IT-Ausbildung করব।" -> "Ich **werde** in Deutschland eine IT-Ausbildung **machen**."।\n' +
+    '২) প্রতিশ্রুতি বা সতর্কবার্তা (Versprechen / Warnung): প্রতিশ্রুতি দেওয়ার সময় `Präsens`-এর চেয়ে `Futur I` অনেক বেশি বিশ্বাসযোগ্য শোনায়: "Ich **werde** dir morgen bestimmt **helfen**!" ("আমি তোমাকে কাল অবশ্যই সাহায্য করব!")।\n' +
+    '৩) ভবিষ্যদ্বাণী (Prognose): আবহাওয়া, অর্থনীতি বা ফলাফল অনুমান করতে: "Die Preise **werden** weiter **steigen**."।\n' +
+    '৪) 💎 B1-এর সবচেয়ে গোপন ও চমকপ্রদ নিয়ম — **বর্তমান নিয়ে অনুমান (Vermutung über die Gegenwart)!**\n' +
+    'ইংরেজি "will" বা বাংলার মতোই জার্মানেও `werden + Infinitiv` প্রায়ই ভবিষ্যৎ নয়, বরং **এই মুহূর্তে কী ঘটছে তার অনুমান** বোঝায়! এর সাথে প্রায়ই `wohl`, `bestimmt`, `sicher`, `wahrscheinlich` থাকে:\n' +
+    '   • প্রশ্ন: "Wo ist Lukas?" (লুকাস এখন কোথায়?)\n' +
+    '   • উত্তর: "Er **wird wohl** noch im Büro **arbeiten**." (অর্থ: "সে সম্ভবত **এখনো** অফিসে কাজ করছে!" — এটা ভবিষ্যৎ নয়, বর্তমান অনুমান!)\n\n' +
+    '⚙️ `werden`-এর কনজুগেশন সতর্কতা (যেখানে সবাই বানান ভুল করে!):\n' +
+    '• ich **werde** | du **wirst** (ভুলেও `werdest` বা `wirdst` নয়!) | er/sie/es **wird** (ভুলেও `werdet` নয়!) | wir **werden** | ihr **werdet** | sie/Sie **werden**।\n' +
+    '• ⚠️ **Präsens "werden" বনাম Futur I**: যদি বাক্যের শেষে কোনো Infinitiv Verb না থাকে (যেমন: "Es **wird** kalt" বা "Ich **werde** Programmierer"), তবে সেটা Futur I নয়—সেটা সাধারণ বর্তমান কাল ("হওয়া / হয়ে ওঠা")!\n' +
+    '• ⚠️ **No-zu নিয়ম**: `werden`-এর সাথে কখনোই `zu` বসে না! ("Ich werde arbeiten", ভুলেও "Ich werde zu arbeiten" নয়)।\n' +
+    '• 💎 **Modalverb-এর সাথে Futur I (ডাবল ইনফিনিটিভ)**: "আমি কাল আসতে পারব না" -> "Ich **werde** morgen leider nicht **kommen können**." (`werden` Pos 2-এ, এবং মূল ক্রিয়া + মোডাল ইনফিনিটিভ একদম শেষে!)।\n\n' +
+    '🔥 A2 (সাধারণ) বনাম B1 (৯০%+ এক্সাম স্টাইল) তুলনা:\n' +
+    '• A2: "Ich mache bald eine Ausbildung. Ich helfe dir morgen."\n' +
+    '• B1 (৯০%+ Elite): "Sobald ich mein B1-Zertifikat erhalten habe, werde ich mich um eine Ausbildung bewerben. Keine Sorge, ich werde dich bestimmt unterstützen!"\n\n' +
+    '🎯 Goethe B1 পরীক্ষায় নম্বর তোলার ম্যাপ:\n' +
+    '• Lesen (Synonym-Radar): টেক্সটে থাকবে "Der Zug **wird wohl** Verspätung **haben**", আর প্রশ্নে থাকবে "**Wahrscheinlich** verspätet sich der Zug" বা "Der Sprecher **vermutet**, dass der Zug später kommt"! `werden + wohl` = `vermutlich / wahrscheinlich`!\n' +
+    '• Hören: দুটি মানুষের কথায় "Wo bleibt Maria? — Sie wird noch beim Arzt sein" — এখানে প্রশ্নটি "এখন মরিয়া কোথায়?" নিয়ে, ভবিষ্যৎ নিয়ে নয়!\n' +
+    '• Schreiben & Sprechen: আপনার প্রেজেন্টেশনের উপসংহারে বা চিঠির শেষে প্রতিশ্রুতি/পরিকল্পনা জানাতে ("In Zukunft werde ich...", "Ich bin sicher, dass das gut funktionieren wird") ব্যবহার করলে দারুণ ইমপ্রেশন তৈরি হয়!',
+  explanationEn:
+    'Futur I is formed with the conjugated auxiliary "werden" in Position 2 and the main verb in the infinitive at the very end of the clause (never with "zu"). While German often uses Präsens with a time adverb for scheduled future events, Futur I is essential at B1 for four communicative functions: (1) firm plans and intentions, (2) promises and warnings, (3) predictions, and (4) assumptions about the PRESENT—often accompanied by particles like "wohl", "bestimmt", or "wahrscheinlich" ("Er wird wohl noch arbeiten" = "He is probably still working right now"). Watch the irregular forms "du wirst" and "er/sie/es wird", and remember that "werden" without an infinitive simply means "to become" in the present tense.',
+  tables: [
+    {
+      title: '১. „werden“ পূর্ণাঙ্গ কনজুগেশন (du ও er/sie/es অনিয়মিত!)',
+      headers: ['ব্যক্তি (Person)', 'werden-এর রূপ', 'উদাহরণ (Futur I)', 'সতর্কতা'],
+      rows: [
+        ['ich', 'werde', 'Ich werde Deutsch lernen.', 'নিয়মিত'],
+        ['du', 'wirst', 'Du wirst bald gut sprechen.', '„d“ বাদ! (কখনোই wirdst নয়)'],
+        ['er / sie / es / man', 'wird', 'Er wird morgen anrufen.', '„-et“ নেই! (কখনোই werdet নয়)'],
+        ['wir', 'werden', 'Wir werden das Projekt schaffen.', 'Infinitiv-এর মতো'],
+        ['ihr', 'werdet', 'Ihr werdet viel Erfolg haben.', 'একমাত্র এখানে „werdet“ হয়!'],
+        ['sie / Sie', 'werden', 'Sie werden eine Antwort erhalten.', 'বহুবচন ও ভদ্র রূপ']
+      ]
+    },
+    {
+      title: '২. Futur I-এর ৪টি আসল অর্থ (শুধু ভবিষ্যৎ নয়!)',
+      headers: ['ব্যবহার (Funktion)', 'জার্মান উদাহরণ', 'প্রকৃত অর্থ (বাংলায়)'],
+      rows: [
+        [
+          'পরিকল্পনা / সংকল্প (Plan)',
+          'Ich werde nächstes Jahr in Berlin arbeiten.',
+          'আমি আগামী বছর বার্লিনে কাজ করব (দৃঢ় পরিকল্পনা)।'
+        ],
+        [
+          'প্রতিশ্রুতি (Versprechen)',
+          'Ich werde dir das Buch morgen zurückgeben.',
+          'আমি তোমাকে বইটি কাল অবশ্যই ফেরত দেব (কথা দিচ্ছি)।'
+        ],
+        [
+          'ভবিষ্যদ্বাণী (Prognose)',
+          'Es wird am Wochenende sicher regnen.',
+          'সপ্তাহান্তে নিশ্চয়ই বৃষ্টি হবে।'
+        ],
+        [
+          'বর্তমান অনুমান (Vermutung — wohl)',
+          'Wo ist Tim? — Er wird wohl noch schlafen.',
+          'টিম এখন কোথায়? — ও সম্ভবত এখনো ঘুমাচ্ছে! (বর্তমান সময়!)'
+        ]
+      ]
+    },
+    {
+      title: '৩. „werden“ কি Futur I নাকি সাধারণ „হওয়া“? + ডাবল ইনফিনিটিভ',
+      headers: ['বাক্য', 'ধরন', 'ব্যাখ্যা'],
+      rows: [
+        [
+          'Das Wetter wird heute schön.',
+          'Präsens (অবস্থা বদল = হওয়া)',
+          'শেষে কোনো Infinitiv Verb নেই, তাই এটি Futur I নয়!'
+        ],
+        [
+          'Das Wetter wird heute schön bleiben.',
+          'Futur I (ভবিষ্যৎ / অনুমান)',
+          'শেষে Infinitiv „bleiben“ আছে, তাই এটি Futur I!'
+        ],
+        [
+          'Ich werde morgen nicht kommen können.',
+          'Futur I + Modalverb',
+          'একদম শেষে মূল Infinitiv („kommen“) + Modal Infinitiv („können“)!'
+        ]
+      ]
+    },
+    {
+      title: '৪. ৪-ধরনের বাক্যের পজিশন চার্ট (Pos 1 | Pos 2 | Pos 3 | Ende)',
+      headers: ['বাক্যের ধরন', 'Pos 1 (Vorfeld)', 'Pos 2 (Verb)', 'Pos 3 (Mitte)', 'Ende (Infinitiv / Nebensatz)'],
+      rows: [
+        [
+          'হ্যাঁ-বোধক (পরিকল্পনা)',
+          'Nach dem B1-Kurs',
+          'werde',
+          'ich mich um eine Ausbildung',
+          'bewerben.'
+        ],
+        [
+          'হ্যাঁ-বোধক (বর্তমান অনুমান)',
+          'Lukas',
+          'wird',
+          'wohl noch in einer langen Besprechung',
+          'sitzen.'
+        ],
+        [
+          'না-বোধক (Modalverb সহ)',
+          'Wegen der Arbeit',
+          'werde',
+          'ich heute Abend leider nicht mitkommen',
+          'können.'
+        ],
+        [
+          'হ্যাঁ/না প্রশ্ন (Wirst)',
+          '∅ (Ja/Nein-Frage)',
+          'Wirst',
+          'du im Sommer nach Süddeutschland',
+          'reisen?'
+        ],
+        [
+          'W-প্রশ্ন (Wann + wird)',
+          'Wann',
+          'wird',
+          'die neue App endlich verfügbar',
+          'sein?'
+        ]
+      ]
+    }
+  ],
+  rulesBreakdownBn: [
+    '১. গোল্ডেন Satzklammer সূত্র: `werden` (কনজুগেটেড) থাকবে Pos 2-এ, আর মূল ক্রিয়ার অপরিবর্তিত `Infinitiv` রূপটি যাবে একদম বাক্যের শেষে (`... werden ... [Infinitiv]`)—বিভাজ্য ক্রিয়াও এখানে একসাথে জোড়া লেগে শেষে বসবে (`teilnehmen`, `ankommen`, `anrufen`)!',
+    '২. Nebensatz-এ `werden`-এর অবস্থান: `weil / dass / wenn`-বাক্যে কনজুগেটেড `werden` চলে যাবে মূল Infinitiv-এরও পরে একদম শেষে (`..., dass er bald kommen wird.`)।',
+    '৩. `werden` + `wohl / bestimmt` = বর্তমান অনুমান: পরীক্ষার টেক্সট বা অডিওতে `Er wird wohl krank sein` দেখলে বুঝবে বক্তা বর্তমান অবস্থার কথা অনুমান করছে ("সে সম্ভবত এখন অসুস্থ")।',
+    '৪. `wollen` vs `werden` ইংরেজি ফাঁদ: ইংরেজিতে "I will help you" মানে ইচ্ছা/প্রতিশ্রুতি, কিন্তু জার্মানে প্রশ্ন করার সময় "Willst du mir helfen?" মানে "তুমি কি আমাকে সাহায্য করতে **চাও**?" আর "Wirst du mir helfen?" মানে "তুমি কি আমাকে সাহায্য **করবে**?"—দুটো এক নয়!'
+  ],
+  examTrapsBn: [
+    'ভুলের এক্স-রে ১ (`er/sie/es`-এ „werdet“ বা `du`-তে „wirdst“ লেখা): শিক্ষার্থীরা নিয়মিত নিয়ম ভেবে লেখে: ❌ "Mein Bruder werdet bald Arzt werden." সঠিক রূপ: ✅ "Mein Bruder **wird** bald Arzt werden." (আর `ihr`-এ কেবল `werdet` হয়!)।',
+    'ভুলের এক্স-রে ২ (`werden`-এর সাথে `zu` বা `Partizip II` ব্যবহার): ❌ "Ich werde morgen nach Berlin zu fahren." অথবা ❌ "Ich werde morgen nach Berlin gefahren." কেন ভুল: Futur I-এ কখনোই `zu` বা `ge-` (Partizip II) বসে না—সবসময় পরিষ্কার Infinitiv বসে! সঠিক রূপ: ✅ "Ich werde morgen nach Berlin fahren."',
+    'ভুলের এক্স-রে ৩ (`würde` ও `wird`-এর মধ্যে তালগোল): অনেকেই `wird`-কে `würde` ভেবে বসে! মনে রাখো: `wird` = বাস্তব ভবিষ্যৎ বা বর্তমান অনুমান (Indikativ); `würde` = অবাস্তব কল্পনা বা ভদ্র অনুরোধ (Konjunktiv II)।',
+    'Goethe B1 Lesen/Hören ফাঁদ (`wohl` দিয়ে বর্তমানের অনুমান): অডিওতে শোনা গেল "Der Chef ist nicht da. Er wird wohl schon beim Kunden sein." পরীক্ষায় প্রশ্ন এল: "Wo ist der Chef wahrscheinlich gerade?" উত্তর হবে "Beim Kunden" (বর্তমানেই সেখানে আছেন!), ভবিষ্যতের কথা ভেবে বিভ্রান্ত হবে না।'
+  ],
+  examples: [
+    // ৪টি হ্যাঁ-বোধক (affirmative)
+    {
+      german: 'Nach meinem erfolgreichen B1-Abschluss werde ich mich direkt um eine Ausbildung zum Fachinformatiker bewerben.',
+      pronunciationBn: 'নাখ মাইনেম এয়ারফোলগ্রাইখেন বি-আইন্স-আবশ্লুস ভেয়ার্ডে ইখ মিখ ডিরেক্ট উম আইনে আউসবিল্ডুং সুম ফাখইনফরমাটিকার বেভ্যার্বেন।',
+      meaningEn: 'After my successful B1 graduation, I will apply directly for an apprenticeship as an IT specialist.',
+      meaningBn: 'সফলভাবে আমার বি১ পাস করার পর আমি সরাসরি ফাখইনফরমাটিকার হিসেবে একটি আউসবিল্ডুংয়ের জন্য আবেদন করব।',
+      kind: 'affirmative',
+      noteBn: 'ভবিষ্যতের দৃঢ় পরিকল্পনা! "werde" Pos 2-এ এবং মূল ক্রিয়া "bewerben" একদম শেষে বসেছে।',
+      positionGrid: {
+        pos1: 'Nach meinem erfolgreichen B1-Abschluss',
+        pos2: 'werde',
+        pos3: 'ich mich direkt um eine Ausbildung zum Fachinformatiker',
+        ende: 'bewerben.'
+      }
+    },
+    {
+      german: 'Ich verspreche dir fest, dass ich dir morgen früh sofort bei der wichtigen Präsentation helfen werde.',
+      pronunciationBn: 'ইখ ফেয়ারশ্প্রেখে ডিয়ার ফেস্ট, দাস ইখ ডিয়ার মরগেন ফ্র্যু জোফর্ট বাই ডেয়ার ভিখটিগেন প্রেজেন্টাটসিওন হেল্ফেন ভেয়ার্ডে।',
+      meaningEn: 'I firmly promise you that I will help you immediately tomorrow morning with the important presentation.',
+      meaningBn: 'আমি তোমাকে দৃঢ়ভাবে কথা দিচ্ছি যে আমি আগামীকাল সকালেই গুরুত্বপূর্ণ প্রেজেন্টেশনটিতে তোমাকে সাহায্য করব।',
+      kind: 'affirmative',
+      noteBn: 'প্রতিশ্রুতিমূলক বাক্য, আর "dass"-বাক্যে Infinitiv ("helfen")-এর পরে একদম শেষে "werde" বসেছে!',
+      positionGrid: {
+        pos1: 'Ich',
+        pos2: 'verspreche',
+        pos3: 'dir fest,',
+        ende: 'dass ich dir morgen früh ... helfen werde.'
+      }
+    },
+    {
+      german: 'Lukas antwortet nicht am Telefon; er wird wohl noch in einer langen Projektbesprechung sitzen.',
+      pronunciationBn: 'লুকাস আন্টভর্টেট নিখট আম টেলিফোন; এয়ার ভিয়ার্ড ভোল নখ ইন আইনার লাঙ্গেন প্রোইয়্যেক্টবেশ্প্রেখুং জিটসেন।',
+      meaningEn: 'Lukas is not answering the phone; he is probably still sitting in a long project meeting.',
+      meaningBn: 'লুকাস ফোনের উত্তর দিচ্ছে না; সে সম্ভবত এখনো একটি দীর্ঘ প্রজেক্ট মিটিংয়ে বসে আছে।',
+      kind: 'affirmative',
+      noteBn: '💎 বর্তমান অনুমান (Vermutung)! এখানে ভবিষ্যৎ নয়, "এই মুহূর্তে সে কী করছে" তার যুক্তিসঙ্গত অনুমান করা হয়েছে ("wird wohl ... sitzen")।',
+      positionGrid: {
+        pos1: 'Lukas antwortet ...; er',
+        pos2: 'wird',
+        pos3: 'wohl noch in einer langen Projektbesprechung',
+        ende: 'sitzen.'
+      }
+    },
+    {
+      german: 'Mit dieser neuen Lernstrategie wirst du die schwierigen Grammatikregeln viel schneller verstehen können.',
+      pronunciationBn: 'মিট ডিজার নয়েইন ল্যার্নশ্ট্রাটেগি ভিয়ার্স্ট দু ডি শ্ভিরিগেন গ্রামাটিকরেগেল্ন ফিল শ্নেলার ফেয়ারশ্টেয়েন ক্যোনেন।',
+      meaningEn: 'With this new learning strategy, you will be able to understand the difficult grammar rules much faster.',
+      meaningBn: 'এই নতুন শেখার কৌশলের মাধ্যমে তুমি কঠিন ব্যাকরণের নিয়মগুলো অনেক দ্রুত বুঝতে পারবে।',
+      kind: 'affirmative',
+      noteBn: '"du wirst" + শেষে ডাবল ইনফিনিটিভ ("verstehen können") — ভবিষ্যদ্বাণী ও সক্ষমতার চমৎকার B1 সমন্বয়!',
+      positionGrid: {
+        pos1: 'Mit dieser neuen Lernstrategie',
+        pos2: 'wirst',
+        pos3: 'du die schwierigen Grammatikregeln viel schneller',
+        ende: 'verstehen können.'
+      }
+    },
+
+    // ৪টি না-বোধক (negative)
+    {
+      german: 'Ich werde diesen ärgerlichen Flüchtigkeitsfehler bei der nächsten Prüfung bestimmt nicht noch einmal machen.',
+      pronunciationBn: 'ইখ ভেয়ার্ডে ডিজেন এয়ারগার্লিখেন ফ্ল্যুখটিখকাইটসফেলার বাই ডেয়ার নেখ্সটেন প্রুফুং বেশ্টিম্ট নিখট নখ আইনমাল মাখেন।',
+      meaningEn: 'I will definitely not make this annoying careless mistake again in the next exam.',
+      meaningBn: 'পরবর্তী পরীক্ষায় আমি এই বিরক্তিকর অসাবধানতাবশত ভুলটি নিশ্চয়ই আর কখনো করব না।',
+      kind: 'negative',
+      noteBn: 'দৃঢ় সংকল্প ("bestimmt nicht noch einmal") — মূল Infinitiv "machen"-এর আগে "nicht" বসেছে।',
+      positionGrid: {
+        pos1: 'Ich',
+        pos2: 'werde',
+        pos3: 'diesen ärgerlichen Flüchtigkeitsfehler ... bestimmt nicht noch einmal',
+        ende: 'machen.'
+      }
+    },
+    {
+      german: 'Bei diesem starken Schneesturm wird heute Nachmittag wohl kein Regionalzug pünktlich in Berlin ankommen.',
+      pronunciationBn: 'বাই ডিজেম শ্টার্কেন শ্নেশ্টুর্ম ভিয়ার্ড হয়েটে নাখমিটাগ ভোল কাইন রেগিওনালসুগ প্যুঙ্কটলিখ ইন বার্লিন আনকমেন।',
+      meaningEn: 'In this heavy snowstorm, no regional train will probably arrive on time in Berlin this afternoon.',
+      meaningBn: 'এই প্রবল তুষারঝড়ের মধ্যে আজ বিকেলে সম্ভবত কোনো আঞ্চলিক ট্রেনই সময়মতো বার্লিনে পৌঁছাবে না।',
+      kind: 'negative',
+      noteBn: 'বিভাজ্য ক্রিয়া "ankommen" Futur I-এ ভেঙে যায় না—পুরোটা একসাথে শেষে বসে!',
+      positionGrid: {
+        pos1: 'Bei diesem starken Schneesturm',
+        pos2: 'wird',
+        pos3: 'heute Nachmittag wohl kein Regionalzug pünktlich in Berlin',
+        ende: 'ankommen.'
+      }
+    },
+    {
+      german: 'Wir verschieben den Start der Webseite auf Montag, weil der Techniker das Problem heute nicht mehr lösen wird.',
+      pronunciationBn: 'ভিয়ার ফেয়ারশিবেন ডেন শ্টার্ট ডেয়ার ওয়েবজাইটে আউফ মোন্টাগ, ভাইল ডেয়ার টেকনিকার দাস প্রবলেম হয়েটে নিখট মেয়ার ল্যোজেন ভিয়ার্ড।',
+      meaningEn: 'We are postponing the launch of the website until Monday because the technician will no longer solve the problem today.',
+      meaningBn: 'আমরা ওয়েবসাইটের উদ্বোধন সোমবার পর্যন্ত পিছিয়ে দিচ্ছি, কারণ টেকনিশিয়ান আজ আর সমস্যাটি সমাধান করবেন না।',
+      kind: 'negative',
+      noteBn: '"weil"-অংশে Futur I থাকায় কনজুগেটেড "wird" বসেছে Infinitiv "lösen"-এরও পরে একদম শেষে!',
+      positionGrid: {
+        pos1: 'Wir',
+        pos2: 'verschieben',
+        pos3: 'den Start der Webseite auf Montag,',
+        ende: 'weil der Techniker das Problem heute nicht mehr lösen wird.'
+      }
+    },
+    {
+      german: 'Wegen der vielen Überstunden im Büro werde ich heute Abend leider nicht mit euch ins Restaurant gehen können.',
+      pronunciationBn: 'ভেগেন ডেয়ার ফিলেন উবারশ্টুন্ডেন ইম ব্যুরো ভেয়ার্ডে ইখ হয়েটে আবেন্ট লাইডার নিখট মিট অয়খ ইন্স রেস্টুরান্ট গেয়েন ক্যোনেন।',
+      meaningEn: 'Because of the many overtime hours at the office, I will unfortunately not be able to go to the restaurant with you tonight.',
+      meaningBn: 'অফিসে অনেক ওভারটাইমের কারণে আজ সন্ধ্যায় দুর্ভাগ্যবশত আমি তোমাদের সাথে রেস্টুরেন্টে যেতে পারব না।',
+      kind: 'negative',
+      noteBn: 'ভদ্রভাবে দাওয়াত প্রত্যাখ্যান করার দারুণ B1 বাক্য ("werde ... nicht ... gehen können")!',
+      positionGrid: {
+        pos1: 'Wegen der vielen Überstunden im Büro',
+        pos2: 'werde',
+        pos3: 'ich heute Abend leider nicht mit euch ins Restaurant',
+        ende: 'gehen können.'
+      }
+    },
+
+    // ৪টি হ্যাঁ-না প্রশ্ন (yesNoQuestion)
+    {
+      german: 'Wirst du im nächsten Sommer endlich deine lang geplante Zugreise durch Süddeutschland machen?',
+      pronunciationBn: 'ভিয়ার্স্ট দু ইম নেখ্সটেন জমার এন্ডলিখ ডাইনে লাং গেপ্লান্টে সুগরাইজে ডুর্খ জ্যুডডয়েশলান্ড মাখেন?',
+      meaningEn: 'Will you finally take your long-planned train trip through southern Germany next summer?',
+      meaningBn: 'আগামী গ্রীষ্মে তুমি কি অবশেষে দক্ষিণ জার্মানি জুড়ে তোমার দীর্ঘ পরিকল্পিত ট্রেন ভ্রমণটি করবে?',
+      kind: 'yesNoQuestion',
+      noteBn: 'হ্যাঁ/না প্রশ্নে "Wirst" (du-রূপ, `d` ছাড়া!) একদম শুরুতে এবং "machen" শেষে বসেছে।',
+      positionGrid: {
+        pos1: '∅ (Ja/Nein-Frage)',
+        pos2: 'Wirst',
+        pos3: 'du im nächsten Sommer endlich deine lang geplante Zugreise durch Süddeutschland',
+        ende: 'machen?'
+      }
+    },
+    {
+      german: 'Werden die Wohnungsmieten in den deutschen Großstädten auch in den nächsten Jahren noch weiter steigen?',
+      pronunciationBn: 'ভেয়ার্ডেন ডি ভোনুংসমিটেন ইন ডেন ডয়েশেন গ্রোসশ্টেটেন আউখ ইন ডেন নেখ্সটেন ইয়ারেন নখ ভাইটার শ্টাইগেন?',
+      meaningEn: 'Will apartment rents in major German cities continue to rise even more in the coming years?',
+      meaningBn: 'জার্মানির বড় শহরগুলোতে বাসাভাড়া কি আগামী বছরগুলোতেও আরও বাড়তে থাকবে?',
+      kind: 'yesNoQuestion',
+      noteBn: 'Plural Subject ("die Wohnungsmieten") -> "Werden ... steigen?"।',
+      positionGrid: {
+        pos1: '∅ (Ja/Nein-Frage)',
+        pos2: 'Werden',
+        pos3: 'die Wohnungsmieten in den deutschen Großstädten ... noch weiter',
+        ende: 'steigen?'
+      }
+    },
+    {
+      german: 'Wird unsere Teamleiterin um diese späte Uhrzeit wohl immer noch konzentriert im Büro arbeiten?',
+      pronunciationBn: 'ভিয়ার্ড উনজেরে টিমলাইটেরিন উম ডিজে শ্পেটে উরসাইট ভোল ইমার নখ কনসেন্ট্রিয়ার্ট ইম ব্যুরো আরবাইটেন?',
+      meaningEn: 'Could our team leader probably still be working with focus in the office at this late hour?',
+      meaningBn: 'এত রাতেও কি আমাদের টিম লিডার সম্ভবত এখনো মনোযোগ দিয়ে অফিসে কাজ করছেন?',
+      kind: 'yesNoQuestion',
+      noteBn: 'বর্তমান পরিস্থিতি নিয়ে অনুমানমূলক হ্যাঁ/না প্রশ্ন ("Wird ... wohl immer noch ... arbeiten?")!',
+      positionGrid: {
+        pos1: '∅ (Ja/Nein-Frage)',
+        pos2: 'Wird',
+        pos3: 'unsere Teamleiterin um diese späte Uhrzeit wohl immer noch konzentriert im Büro',
+        ende: 'arbeiten?'
+      }
+    },
+    {
+      german: 'Werdet ihr am Wochenende gemeinsam in der Bibliothek für die mündliche Prüfung am Montag üben?',
+      pronunciationBn: 'ভেয়ার্ডেট ইয়ার আম ভোখেনএন্ডে গেমাইনজাম ইন ডেয়ার বিব্লিওটেক ফ্যুয়ার ডি ম্যুন্ডলিখে প্রুফুং আম মোন্টাগ উবেন?',
+      meaningEn: 'Will you all practice together in the library on the weekend for the oral exam on Monday?',
+      meaningBn: 'সোমবারের মৌখিক পরীক্ষার জন্য তোমরা কি সপ্তাহান্তে লাইব্রেরিতে একসাথে অনুশীলন করবে?',
+      kind: 'yesNoQuestion',
+      noteBn: 'খেয়াল করো: এখানে Subject "ihr", তাই "Werdet" বসেছে ("er/sie/es"-এ নয়!)।',
+      positionGrid: {
+        pos1: '∅ (Ja/Nein-Frage)',
+        pos2: 'Werdet',
+        pos3: 'ihr am Wochenende gemeinsam in der Bibliothek für die Prüfung',
+        ende: 'üben?'
+      }
+    },
+
+    // ৩টি W-প্রশ্ন (wQuestion)
+    {
+      german: 'Wann wird die neue Version unserer Lern-App endlich für alle Teilnehmer kostenlos verfügbar sein?',
+      pronunciationBn: 'ভান ভিয়ার্ড ডি নয়ে ভেয়ারজিওন উনজেরার ল্যার্ন-অ্যাপ এন্ডলিখ ফ্যুয়ার আলে টাইলনেমার কস্টেনলোস ফেয়ারফ্যুগবার জাইন?',
+      meaningEn: 'When will the new version of our learning app finally be available free of charge for all participants?',
+      meaningBn: 'আমাদের লার্নিং অ্যাপের নতুন সংস্করণটি অবশেষে কবে সব শিক্ষার্থীর জন্য বিনামূল্যে পাওয়া যাবে?',
+      kind: 'wQuestion',
+      noteBn: '"Wann" (Pos 1) + "wird" (Pos 2) + শেষে "sein?" (Futur I of sein)!',
+      positionGrid: {
+        pos1: 'Wann',
+        pos2: 'wird',
+        pos3: 'die neue Version unserer Lern-App endlich für alle Teilnehmer kostenlos verfügbar',
+        ende: 'sein?'
+      }
+    },
+    {
+      german: 'Wie wirst du deinen Alltag neu organisieren, sobald deine Ausbildung im September in München beginnt?',
+      pronunciationBn: 'ভি ভিয়ার্স্ট দু ডাইনেন আল্টাগ নয় অর্গানিজিরেন, জোবাল্ড ডাইনে আউসবিল্ডুং ইম জেপ্টেম্বার ইন ম্যুনশেন বেগিন্ট?',
+      meaningEn: 'How will you reorganize your daily routine as soon as your apprenticeship begins in Munich in September?',
+      meaningBn: 'সেপ্টেম্বরে মিউনিখে তোমার আউসবিল্ডুং শুরু হওয়ামাত্রই তুমি কীভাবে তোমার দৈনন্দিন রুটিন নতুন করে সাজাবে?',
+      kind: 'wQuestion',
+      noteBn: 'Futur I ("wirst ... organisieren") + সময়ের বাক্য "sobald ... beginnt" (Kap 9)-এর চমৎকার সংযোগ!',
+      positionGrid: {
+        pos1: 'Wie',
+        pos2: 'wirst',
+        pos3: 'du deinen Alltag neu',
+        ende: 'organisieren, sobald deine Ausbildung ... beginnt?'
+      }
+    },
+    {
+      german: 'Welche neuen Aufgaben werden in der IT-Abteilung ab dem nächsten Monat auf mich zukommen?',
+      pronunciationBn: 'ভেল্খে নয়েইন আউফগাবেন ভেয়ার্ডেন ইন ডেয়ার আই-টি-আবটাইলুং আব ডেম নেখ্সটেন মোনাট আউফ মিখ সুকমেন?',
+      meaningEn: 'Which new tasks will come my way in the IT department starting next month?',
+      meaningBn: 'আগামী মাস থেকে আইটি বিভাগে আমার সামনে কী কী নতুন দায়িত্ব আসবে?',
+      kind: 'wQuestion',
+      noteBn: 'বাগধারা "auf jemanden zukommen" (কারও সামনে আসা)—ভবিষ্যতের প্রশ্ন হিসেবে বিভাজ্য ক্রিয়া একসাথে শেষে বসেছে!',
+      positionGrid: {
+        pos1: 'Welche neuen Aufgaben',
+        pos2: 'werden',
+        pos3: 'in der IT-Abteilung ab dem nächsten Monat auf mich',
+        ende: 'zukommen?'
+      }
+    }
+  ],
+  exercises: [
+    {
+      id: 'ex-b1-k12-01',
+      type: 'fillBlank',
+      promptBn: '„werden“-এর সঠিক ৩য় পুরুষ Singular রূপটি বেছে নাও (বানান সতর্কতা!):',
+      promptDe: 'Mein Freund Lukas ___ im nächsten Herbst in Berlin Informatik studieren.',
+      choices: ['wird', 'werdet', 'wirst', 'werde'],
+      answer: 'wird',
+      explanationBn:
+        '"Mein Freund Lukas" হলো ৩য় পুরুষ singular (`er`), আর `er/sie/es`-এ `werden`-এর রূপ হলো "wird" (`werdet` হয় কেবল `ihr`-এ!)।',
+      explanationEn:
+        '"Mein Freund Lukas" is third-person singular ("er"), which takes the irregular form "wird" (never "werdet").'
+    },
+    {
+      id: 'ex-b1-k12-02',
+      type: 'fillBlank',
+      promptBn: '„du“-এর সাথে „werden“-এর সঠিক রূপটি বসাও:',
+      promptDe: 'Mit deiner konsequenten täglichen Übung ___ du die B1-Prüfung bestimmt problemlos bestehen.',
+      choices: ['wirst', 'wirdst', 'werdest', 'wird'],
+      answer: 'wirst',
+      explanationBn:
+        '"du"-এর সাথে `werden` বদলে হয়ে যায় "wirst" (`d` থাকে না!)।',
+      explanationEn:
+        'The second-person singular ("du") form of "werden" is "wirst" (dropping the "d").'
+    },
+    {
+      id: 'ex-b1-k12-03',
+      type: 'fillBlank',
+      promptBn: 'Nebensatz („weil“) ও Subject „ich“ দেখে শূন্যস্থানে সঠিক রূপটি বেছে নাও:',
+      promptDe: 'Ich spare jetzt jeden Monat Geld, weil ich nächstes Jahr eine große Reise machen ___.',
+      choices: ['werde', 'wird', 'werden', 'würde'],
+      answer: 'werde',
+      explanationBn:
+        '"weil"-অংশের Subject হলো "ich", তাই শেষে Infinitiv "machen"-এর পর বসবে "werde"। (`würde` হলো কল্পনা, এখানে বাস্তব পরিকল্পনা বোঝাচ্ছে)।',
+      explanationEn:
+        'The subject of the "weil" clause is "ich", so the matching future auxiliary at the very end is "werde".'
+    },
+    {
+      id: 'ex-b1-k12-04',
+      type: 'fillBlank',
+      promptBn: 'বর্তমান অনুমান (Vermutung mit „wohl“) প্রকাশ করতে সঠিক Verb রূপ বেছে নাও:',
+      promptDe: 'Wo bleibt denn unser Teamleiter? — Er ___ wohl noch im Stau stehen.',
+      choices: ['wird', 'werdet', 'hat', 'ist'],
+      answer: 'wird',
+      explanationBn:
+        'শেষে Infinitiv "stehen" আছে ("hat/ist" নয়!) এবং বর্তমান পরিস্থিতি নিয়ে অনুমান করা হচ্ছে—তাই Futur I ("wird wohl ... stehen") সঠিক!',
+      explanationEn:
+        'With the infinitive "stehen" at the end and "wohl" signaling an assumption about the present, Futur I ("wird") is required.'
+    },
+    {
+      id: 'ex-b1-k12-05',
+      type: 'transform',
+      promptBn: 'Präsens থেকে Futur I রূপান্তর (বিভাজ্য ক্রিয়া „teilnehmen“ খেয়াল করো!):',
+      promptDe: 'Präsens: „Im nächsten Monat nehme ich an einem intensiven B1-Kurs teil.“',
+      choices: [
+        'Im nächsten Monat werde ich an einem intensiven B1-Kurs teilnehmen.',
+        'Im nächsten Monat werde ich an einem intensiven B1-Kurs nehme teil.',
+        'Im nächsten Monat ich werde an einem intensiven B1-Kurs teilnehmen.',
+        'Im nächsten Monat würde ich an einem intensiven B1-Kurs teilnehmen.'
+      ],
+      answer: 'Im nächsten Monat werde ich an einem intensiven B1-Kurs teilnehmen.',
+      explanationBn:
+        'Futur I-এ "werde" বসে Pos 2-এ (Inversion: `werde ich`), আর বিভাজ্য ক্রিয়াটি আর ভেঙে থাকে না—একসাথে "teilnehmen" হয়ে একদম শেষে বসে!',
+      explanationEn:
+        'In Futur I, "werde" takes Position 2 ("werde ich") and the separable verb reunites as an infinitive ("teilnehmen") at the very end.'
+    },
+    {
+      id: 'ex-b1-k12-06',
+      type: 'transform',
+      promptBn: 'Error X-Ray (৩টি সাধারণ ভুল একসাথে ধরো!): নিচের ভুল বাক্যটির সঠিক Futur I রূপ কোনটি?',
+      promptDe: 'ভুল বাক্য: „Mein Kollege werdet morgen leider nicht ins Büro zu kommen.“',
+      choices: [
+        'Mein Kollege wird morgen leider nicht ins Büro kommen.',
+        'Mein Kollege werdet morgen leider nicht ins Büro kommen.',
+        'Mein Kollege wird morgen leider nicht ins Büro zu kommen.',
+        'Mein Kollege wird morgen leider nicht ins Büro gekommen.'
+      ],
+      answer: 'Mein Kollege wird morgen leider nicht ins Büro kommen.',
+      explanationBn:
+        'এখানে ২টি ভুল ছিল: ১) "Mein Kollege" (er) নেবে "wird" (`werdet` নয়!), ২) `werden`-এর সাথে কখনোই `zu` বা Partizip II (`gekommen`) বসে না—সরাসরি `kommen` বসবে!',
+      explanationEn:
+        'Option 1 corrects the third-person singular verb to "wird" and removes "zu", leaving the bare infinitive "kommen" at the end.'
+    },
+    {
+      id: 'ex-b1-k12-07',
+      type: 'transform',
+      promptBn: 'Goethe B1 Lesen/Hören অনুমান-ফাঁদ: নিচের Futur I বাক্যটির আসল অর্থ কী?',
+      promptDe: '„Die Ärztin ruft noch nicht zurück; sie wird wohl gerade einen Patienten untersuchen.“',
+      choices: [
+        'Ich vermute, dass die Ärztin genau jetzt einen Patienten untersucht.',
+        'Die Ärztin wird erst nächste Woche einen Patienten untersuchen.',
+        'Die Ärztin hat gestern den ganzen Tag Patienten untersucht.',
+        'Die Ärztin möchte keinen Patienten mehr untersuchen.'
+      ],
+      answer: 'Ich vermute, dass die Ärztin genau jetzt einen Patienten untersucht.',
+      explanationBn:
+        '`wird + wohl + gerade + Infinitiv` এখানে ভবিষ্যৎ নয়, বরং বর্তমান মুহূর্ত নিয়ে অনুমান ("তিনি সম্ভবত ঠিক এখনই একজন রোগীকে দেখছেন") প্রকাশ করছে!',
+      explanationEn:
+        'Futur I combined with "wohl" and "gerade" expresses a likely assumption about what is happening right now, not the future.'
+    },
+    {
+      id: 'ex-b1-k12-08',
+      type: 'wordOrder',
+      promptBn: 'শব্দগুলো সাজিয়ে Inversion-সহ ভবিষ্যৎ পরিকল্পনার Futur I বাক্য গড়ো:',
+      promptDe: '„আগামী বছর আমি জার্মানিতে একটি আউসবিল্ডুং শুরু করব।“',
+      tokens: ['in', 'ich', 'Ausbildung', 'Nächstes', 'beginnen.', 'werde', 'eine', 'Deutschland', 'Jahr'],
+      answer: 'Nächstes Jahr werde ich eine Ausbildung in Deutschland beginnen.',
+      explanationBn:
+        '"Nächstes Jahr" (Pos 1) -> "werde" (Pos 2) -> "ich" (Pos 3) -> "eine Ausbildung in Deutschland beginnen." (Infinitiv শেষে)।',
+      explanationEn:
+        '"Nächstes Jahr" in Position 1 triggers inversion ("werde ich"), with the infinitive "beginnen" at the end.'
+    },
+    {
+      id: 'ex-b1-k12-09',
+      type: 'wordOrder',
+      promptBn: 'শব্দগুলো সাজিয়ে „wohl“ দিয়ে অনুমানমূলক Futur I বাক্য তৈরি করো:',
+      promptDe: '„আবহাওয়ার কারণে আমাদের ট্রেনটি সম্ভবত দেরি করবে।“',
+      tokens: ['haben.', 'wird', 'Wetters', 'Unser', 'des', 'Verspätung', 'wohl', 'Zug', 'wegen'],
+      answer: 'Unser Zug wird wegen des Wetters wohl Verspätung haben.',
+      explanationBn:
+        '"Unser Zug" + "wird" + "wegen des Wetters wohl Verspätung" + "haben."।',
+      explanationEn:
+        '"Unser Zug" takes Position 1, "wird" takes Position 2, and the infinitive "haben" closes the sentence.'
+    },
+    {
+      id: 'ex-b1-k12-10',
+      type: 'wordOrder',
+      promptBn: 'শব্দগুলো সাজিয়ে „dass“-Nebensatz-এর ভেতর Futur I বাক্য তৈরি করো („wird“ কোথায় বসবে?):',
+      promptDe: '„আমি আশা করি যে আমার টিম এই প্রজেক্টটি শিগগিরই শেষ করবে।“',
+      tokens: ['wird.', 'dass', 'hoffe,', 'dieses', 'Team', 'bald', 'Ich', 'Projekt', 'mein', 'beenden'],
+      answer: 'Ich hoffe, dass mein Team dieses Projekt bald beenden wird.',
+      explanationBn:
+        '"Ich hoffe," + "dass mein Team dieses Projekt bald beenden wird." (Nebensatz-এ `wird` বসবে Infinitiv "beenden"-এরও পরে একদম শেষে!)।',
+      explanationEn:
+        'Inside the "dass" subordinate clause, the conjugated auxiliary "wird" moves to the very end after the infinitive "beenden".'
+    }
+  ]
+}
+
 
 export const b1Kapitel10_12: GrammarRule[] = [
   b1Kapitel10,
   b1Kapitel11,
-  //b1Kapitel12
+  b1Kapitel12
 ]

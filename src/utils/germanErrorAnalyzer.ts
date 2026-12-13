@@ -333,16 +333,13 @@ function runWordOrderRules(input: string, issues: GermanTeacherFeedback[]): void
     'Am Montag', 'Am Dienstag', 'Am Mittwoch', 'Am Donnerstag', 'Am Freitag', 'Am Samstag', 'Am Sonntag',
     'Am Wochenende', 'Heute Morgen', 'Heute', 'Morgen', 'Gestern', 'Danach', 'Deshalb', 'Deswegen',
     'Trotzdem', 'Dann', 'Außerdem', 'Leider', 'Vielleicht', 'Meiner Meinung nach', 'In Berlin', 'Zu Hause',
-  ]
+  ].sort((left, right) => right.length - left.length)
   const subjectAlternation = regexAlternation(subjectForms)
   for (const adverbial of adverbials) {
-    const pattern = new RegExp(`(^|[.!?]\\s+)(${escapeRegExp(adverbial)})\\s+(${subjectAlternation})\\b`, 'giu')
+    const pattern = new RegExp(`(^|[.!?]\\s+)(${escapeRegExp(adverbial)})\\s+(${subjectAlternation})((?:\\s+[\\p{L}\\p{M}-]+){0,4})\\s+(${regexAlternation(finiteVerbList)})\\b`, 'giu')
     for (const match of input.matchAll(pattern)) {
-      const [whole, boundary, start, subject] = match
-      const body = input.slice((match.index ?? 0) + whole.length)
-      const finiteMatch = body.match(new RegExp(`\\b(${regexAlternation(finiteVerbList)})\\b`, 'iu'))
-      if (!finiteMatch) continue
-      const corrected = replaceMatchedClause(input, match, `${boundary}${start} ${finiteMatch[1]} ${subject}`)
+      const [whole, boundary, start, subject, middle, verb] = match
+      const corrected = replaceMatchedClause(input, match, `${boundary}${start} ${verb} ${subject}${middle}`)
       addFeedback(issues, 'verb-second', whole.trim(), corrected)
     }
   }

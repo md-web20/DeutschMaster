@@ -1,8 +1,8 @@
 import { useState } from 'react'
-import { ArrowRight, BookOpen, Check, Diamond, ScanSearch } from 'lucide-react'
+import { ArrowRight, BookOpen, Check, Diamond, Pencil, ScanSearch } from 'lucide-react'
 import type { UiLang, UserProgress, VocabItem } from '../types/app'
 import { lesenExercises } from '../data/modules/lesen'
-import type { ModuleQuestion, ReadingExercise } from '../types/modules'
+import type { LearningLevel, ModuleQuestion, ReadingExercise } from '../types/modules'
 import { ClickableGermanText } from './ClickableGermanText'
 import { learningText, uiText } from '../utils/language'
 import { LevelTabs } from './LevelTabs'
@@ -18,22 +18,99 @@ function bilingual(lang: UiLang, en: string, bn: string): string {
   return uiText(lang, en, bn)
 }
 
-const officialReadingParts = [
-  { part: 1, title: 'Blog / E-Mail', format: 'Richtig / Falsch' },
-  { part: 2, title: 'Presseartikel', format: 'a / b / c' },
-  { part: 3, title: 'Situationen → Anzeigen a–j', format: 'a–j / 0 · passt nicht' },
-  { part: 4, title: 'Leserbriefe · Meinungen', format: 'Ja / Nein' },
-  { part: 5, title: 'Regeln / Hausordnung', format: 'a / b / c' },
-]
+function displayAnswer(lang: UiLang, answer: string): string {
+  if (lang !== 'en') return answer
+  if (answer === 'Richtig') return 'True'
+  if (answer === 'Falsch') return 'False'
+  return answer
+}
+
+type OfficialReadingPart = { part: number; title: string; titleEn: string; format: string; formatEn: string }
+type ReadingLessonGroup = { key: string; level: LearningLevel; number: number; exercises: ReadingExercise[] }
+
+const officialReadingOverview: Record<LearningLevel, { duration: number; items: number; parts: OfficialReadingPart[] }> = {
+  A1: {
+    duration: 25,
+    items: 15,
+    parts: [
+      { part: 1, title: 'E-Mail / Brief', titleEn: 'Email / letter', format: 'Richtig / Falsch', formatEn: 'True / False' },
+      { part: 2, title: 'Webseiten / Anzeigen', titleEn: 'Websites / ads', format: 'a / b', formatEn: 'a / b' },
+      { part: 3, title: 'Schilder / Aushänge', titleEn: 'Signs / notices', format: 'Richtig / Falsch', formatEn: 'True / False' },
+    ],
+  },
+  A2: {
+    duration: 30,
+    items: 20,
+    parts: [
+      { part: 1, title: 'E-Mail / Nachricht', titleEn: 'Email / message', format: 'Richtig / Falsch', formatEn: 'True / False' },
+      { part: 2, title: 'Webseiten / Anzeigen', titleEn: 'Websites / ads', format: 'a / b', formatEn: 'a / b' },
+      { part: 3, title: 'Kurze Texte', titleEn: 'Short texts', format: 'Richtig / Falsch', formatEn: 'True / False' },
+      { part: 4, title: 'Informationen', titleEn: 'Information', format: 'a / b / c', formatEn: 'a / b / c' },
+    ],
+  },
+  B1: {
+    duration: 65,
+    items: 30,
+    parts: [
+      { part: 1, title: 'Blog / E-Mail', titleEn: 'Blog / email', format: 'Richtig / Falsch', formatEn: 'True / False' },
+      { part: 2, title: 'Presseartikel', titleEn: 'Newspaper article', format: 'a / b / c', formatEn: 'a / b / c' },
+      { part: 3, title: 'Situationen → Anzeigen a–j', titleEn: 'Situations → ads a–j', format: 'a–j / 0 · passt nicht', formatEn: 'a–j / 0 · no match' },
+      { part: 4, title: 'Leserbriefe · Meinungen', titleEn: 'Letters to the editor · opinions', format: 'Ja / Nein', formatEn: 'Yes / No' },
+      { part: 5, title: 'Regeln / Hausordnung', titleEn: 'Rules / house regulations', format: 'a / b / c', formatEn: 'a / b / c' },
+    ],
+  },
+}
+
+const lessonPartLabels: Record<LearningLevel, Record<number, string>> = {
+  A1: { 1: 'E-Mail', 2: 'Webseiten', 3: 'Schilder' },
+  A2: { 1: 'Texte', 2: 'Anzeigen', 3: 'E-Mail', 4: 'Informationen' },
+  B1: { 1: 'Blog', 2: 'Presse', 3: 'Anzeigen', 4: 'Meinungen', 5: 'Regeln' },
+}
+
+function lessonNumber(exercise: ReadingExercise): number {
+  const titleMatch = exercise.title.match(/\bLektion\s+0*(\d+)/i)
+  const idMatch = exercise.id.match(/(?:^|-)l0*(\d+)(?:-|$)/i)
+  return Number(titleMatch?.[1] ?? idMatch?.[1] ?? 1)
+}
+
+function lessonKey(exercise: ReadingExercise): string {
+  return `${exercise.level}-${lessonNumber(exercise)}`
+}
+
+function groupByLesson(exercises: ReadingExercise[]): ReadingLessonGroup[] {
+  const groups = new Map<string, ReadingLessonGroup>()
+  exercises.forEach((exercise) => {
+    const number = lessonNumber(exercise)
+    const key = lessonKey(exercise)
+    const group = groups.get(key) ?? { key, level: exercise.level, number, exercises: [] }
+    group.exercises.push(exercise)
+    groups.set(key, group)
+  })
+  return [...groups.values()]
+}
+
+const readingDistractorTrap = {
+  en: 'A familiar keyword can appear in a false statement. Check the full claim: who did what, where, and when?',
+  bn: 'ভুল বক্তব্যেও পরিচিত শব্দ থাকতে পারে। পুরো দাবিটি মিলিয়ে দেখুন—কে কী করেছে, কোথায় ও কখন?',
+}
 
 export function LesenSection({ lang, progress, onProgressChange }: LesenSectionProps) {
   const [activeId, setActiveId] = useState(lesenExercises.find((item) => item.level === 'B1')?.id ?? lesenExercises[0].id)
+  const [activeLessonKey, setActiveLessonKey] = useState('B1-1')
   const [level, setLevel] = useState<LevelFilter>('All')
   const [answers, setAnswers] = useState<Record<string, string>>({})
   const [submitted, setSubmitted] = useState(false)
   const [results, setResults] = useState<Record<string, boolean>>({})
+  const [pencilMode, setPencilMode] = useState(false)
+  const [clearMarksKey, setClearMarksKey] = useState(0)
+  const [focusedEvidence, setFocusedEvidence] = useState('')
   const filteredExercises = lesenExercises.filter((item) => level === 'All' || item.level === level)
-  const exercise = filteredExercises.find((item) => item.id === activeId) ?? filteredExercises[0]
+  const lessonGroups = groupByLesson(filteredExercises)
+  const activeLesson = lessonGroups.find((group) => group.key === activeLessonKey)
+    ?? lessonGroups.find((group) => group.exercises.some((item) => item.id === activeId))
+    ?? lessonGroups[0]
+  const exercise = activeLesson.exercises.find((item) => item.id === activeId) ?? activeLesson.exercises[0]
+  const activeOverview = officialReadingOverview[exercise.level]
   const levelCounts: Record<LevelFilter, number> = {
     All: lesenExercises.length,
     A1: lesenExercises.filter((item) => item.level === 'A1').length,
@@ -42,12 +119,26 @@ export function LesenSection({ lang, progress, onProgressChange }: LesenSectionP
   }
   const correctCount = exercise.questions.filter((question) => answers[question.id] === question.answer).length
   const savedWordIds = new Set(progress.customSavedWords.map((item) => item.id))
-  const highlightedEvidence = submitted ? exercise.questions.map((question) => question.evidence) : []
+  const highlightedEvidence = focusedEvidence ? [focusedEvidence] : []
+  const strategyTip = exercise.strategyTip ?? {
+    en: 'Match the meaning, not just an identical word. Check the surrounding sentence for proof.',
+    bn: 'শুধু একই শব্দ নয়, অর্থের মিল খুঁজুন। প্রমাণের জন্য আশপাশের বাক্য পড়ুন।',
+  }
 
   function chooseExercise(item: ReadingExercise) {
     setActiveId(item.id)
+    setActiveLessonKey(lessonKey(item))
     setAnswers({})
     setSubmitted(false)
+    setFocusedEvidence('')
+  }
+
+  function chooseLesson(group: ReadingLessonGroup) {
+    setActiveLessonKey(group.key)
+    setActiveId(group.exercises[0].id)
+    setAnswers({})
+    setSubmitted(false)
+    setFocusedEvidence('')
   }
 
   function saveWord(item: VocabItem) {
@@ -80,51 +171,84 @@ export function LesenSection({ lang, progress, onProgressChange }: LesenSectionP
       <section className="module-heading">
         <div>
           <div className="eyebrow"><span className="eyebrow-dot" />{bilingual(lang, 'LESEN X-RAY LAB', 'Lesen এক্স-রে ল্যাব')}</div>
-          <h1>{bilingual(lang, 'Leseverstehen', 'পড়ার দক্ষতা')}<span className="heading-period">.</span></h1>
+          <h1>{bilingual(lang, 'Reading Comprehension', 'পড়ার দক্ষতা')}<span className="heading-period">.</span></h1>
           <p>{bilingual(lang, 'Read for meaning, click any word, and uncover the evidence behind every answer.', 'অর্থ বুঝে পড়ুন, যেকোনো শব্দে চাপ দিন, উত্তরের প্রমাণ খুঁজে নিন।')}</p>
         </div>
         <div className="module-count-card xray-count"><ScanSearch size={17} /><strong>{lesenExercises.length}</strong><span>{bilingual(lang, 'exam-style sets', 'টি পরীক্ষাভিত্তিক অনুশীলন')}</span></div>
       </section>
 
       <section className="official-exam-overview">
-        <div className="exam-info-line"><strong>Goethe-Zertifikat B1 · Lesen</strong><span>65 min</span><span>30 items</span><span>Pass mark: 60 / 100</span></div>
-        <div className="official-part-grid">{officialReadingParts.map((item) => <div className="official-part-card" key={item.part}><strong>Teil {item.part}</strong><span>{item.title}</span><small>{item.format}</small></div>)}</div>
+        <div className="exam-info-line"><strong>Goethe-Zertifikat {exercise.level} · {bilingual(lang, 'Reading', 'Lesen')} ({activeOverview.duration} min | {activeOverview.items} items | Pass: 60%)</strong></div>
+        <div className="official-part-grid">{activeOverview.parts.map((item) => <div className="official-part-card" key={item.part}><strong>{bilingual(lang, `Part ${item.part}`, `অংশ ${item.part}`)}</strong><span>{lang === 'en' ? item.titleEn : item.title}</span><small>{lang === 'en' ? item.formatEn : item.format}</small></div>)}</div>
       </section>
 
       <LevelTabs lang={lang} value={level} counts={levelCounts} onChange={(nextLevel) => {
         const nextExercises = lesenExercises.filter((item) => nextLevel === 'All' || item.level === nextLevel)
         setLevel(nextLevel)
-        setActiveId(nextExercises[0]?.id ?? '')
+        if (nextExercises[0]) {
+          setActiveId(nextExercises[0].id)
+          setActiveLessonKey(lessonKey(nextExercises[0]))
+        }
         setAnswers({})
         setSubmitted(false)
+        setFocusedEvidence('')
       }} />
-      <nav className="exercise-selector" aria-label={bilingual(lang, 'Reading exercises', 'পড়ার অনুশীলন')}>
-        {filteredExercises.map((item) => (
-          <button type="button" className={`exercise-select-card ${item.id === activeId ? 'active' : ''}`} key={item.id} onClick={() => chooseExercise(item)}>
-            <span className="exercise-part">TEIL {item.part} <i /> {item.level}</span>
-            <strong>{bilingual(lang, item.title.replace(/^Teil \d+ · /, ''), item.titleBn.replace(/^Teil \d+ · /, ''))}</strong>
-          </button>
-        ))}
-      </nav>
+      <section className="module-lesson-navigation" aria-label={bilingual(lang, 'Reading lesson navigation', 'পড়ার পাঠ নির্বাচন')}>
+        <nav className="module-lesson-pills" aria-label={bilingual(lang, 'Lessons', 'পাঠ')}>
+          {lessonGroups.map((group) => {
+            const questions = group.exercises.flatMap((item) => item.questions)
+            const completedCount = questions.filter((question) => Object.prototype.hasOwnProperty.call(results, question.id)).length
+            const completed = questions.length > 0 && completedCount === questions.length
+            const label = `${level === 'All' ? `${group.level} · ` : ''}${bilingual(lang, 'Lesson', 'পাঠ')} ${String(group.number).padStart(2, '0')}`
+            return (
+              <button type="button" className={`module-lesson-pill ${group.key === activeLesson.key ? 'active' : ''}`} key={group.key} onClick={() => chooseLesson(group)} aria-pressed={group.key === activeLesson.key}>
+                <span>{label}</span>
+                <small className={completed ? 'complete' : ''}>{completed && <Check size={12} />}{completedCount}/{questions.length}</small>
+              </button>
+            )
+          })}
+        </nav>
+        <nav className="module-part-tabs" aria-label={bilingual(lang, 'Parts in selected lesson', 'নির্বাচিত পাঠের অংশ')}>
+          {activeLesson.exercises.map((item) => {
+            const title = lessonPartLabels[item.level][item.part] ?? `Teil ${item.part}`
+            const completed = item.questions.length > 0 && item.questions.every((question) => Object.prototype.hasOwnProperty.call(results, question.id))
+            return (
+              <button type="button" className={`module-part-tab part-${item.part} ${item.id === exercise.id ? 'active' : ''}`} key={item.id} onClick={() => chooseExercise(item)} aria-pressed={item.id === exercise.id}>
+                <span>{bilingual(lang, `Part ${item.part}`, `অংশ ${item.part}`)} · {title}</span>
+                {completed && <Check size={13} aria-label={bilingual(lang, 'Completed', 'সম্পন্ন')} />}
+              </button>
+            )
+          })}
+        </nav>
+      </section>
 
       <section className="lesen-grid">
         <article className="reading-card card">
           <div className="reading-card-heading">
-            <div><span className="section-kicker">TEIL {exercise.part} · {exercise.level}</span><h2>{bilingual(lang, exercise.title.replace(/^Teil \d+ · /, ''), exercise.titleBn.replace(/^Teil \d+ · /, ''))}</h2></div>
+            <div><span className="section-kicker">{bilingual(lang, `PART ${exercise.part}`, `অংশ ${exercise.part}`)} · {exercise.level}</span><h2>{bilingual(lang, exercise.title.replace(/^Teil \d+ · /, ''), exercise.titleBn.replace(/^Teil \d+ · /, ''))}</h2></div>
             <span className="reading-bookmark"><BookOpen size={17} /></span>
           </div>
+          <div className="reading-tools">
+            <button type="button" className={!pencilMode ? 'active' : ''} onClick={() => setPencilMode(false)}><BookOpen size={14} />{bilingual(lang, '📖 Dictionary', '📖 শব্দের অর্থ')}</button>
+            <button type="button" className={pencilMode ? 'active' : ''} onClick={() => setPencilMode(true)}><Pencil size={14} />{bilingual(lang, '✏️ Highlight', '✏️ পেন্সিল দাগান')}</button>
+            <button type="button" onClick={() => setClearMarksKey((key) => key + 1)}>{bilingual(lang, 'Clear Marks', 'দাগ মুছুন')}</button>
+          </div>
           <p className="reading-instruction">{learningText(lang, exercise.instruction.en, exercise.instruction.bn)}</p>
+          <aside className="reading-strategy-tip"><strong>{bilingual(lang, '🎯 Strategy tip', '🎯 কৌশল')}</strong><span>{learningText(lang, strategyTip.en, strategyTip.bn)}</span></aside>
           <div className="reading-text-wrap">
             <ClickableGermanText
               text={exercise.passage}
               glossary={exercise.glossary}
               lang={lang}
               highlightSentences={highlightedEvidence}
+              focusSnippet={focusedEvidence}
+              pencilMode={pencilMode}
+              clearMarksKey={clearMarksKey}
               onSaveWord={saveWord}
               savedWordIds={savedWordIds}
             />
           </div>
-          {submitted && <div className="evidence-legend"><span className="evidence-swatch" />{bilingual(lang, 'Text evidence for the correct answers', 'সঠিক উত্তরের পাঠ্যপ্রমাণ')}</div>}
+          {focusedEvidence && <div className="evidence-legend"><span className="evidence-swatch" />{bilingual(lang, 'Selected evidence is highlighted', 'নির্বাচিত প্রমাণটি দাগানো হয়েছে')}</div>}
         </article>
 
         <aside className="reading-questions">
@@ -148,7 +272,7 @@ export function LesenSection({ lang, progress, onProgressChange }: LesenSectionP
                       className={`reading-answer ${answers[question.id] === choice ? 'selected' : ''} ${submitted && choice === question.answer ? 'correct-answer' : ''}`}
                       onClick={() => setAnswers((current) => ({ ...current, [question.id]: choice }))}
                     >
-                      <span className="answer-radio">{submitted && choice === question.answer ? <Check size={12} /> : null}</span>{choice}
+                      <span className="answer-radio">{submitted && choice === question.answer ? <Check size={12} /> : null}</span>{displayAnswer(lang, choice)}
                     </button>
                   ))}
                 </div>
@@ -156,7 +280,9 @@ export function LesenSection({ lang, progress, onProgressChange }: LesenSectionP
                   <div className="xray-title"><Diamond size={13} /> {lang === 'en' ? 'SYNONYM X-RAY' : 'সমার্থক শব্দ এক্স-রে'}</div>
                   <div className="synonym-pair"><span>{question.keyword}</span><ArrowRight size={13} /><strong>{question.synonym}</strong></div>
                   <p>{learningText(lang, question.xrayEn, question.xrayBn)}</p>
-                  <span className="question-result">{correct ? bilingual(lang, 'Correct', 'সঠিক') : `${bilingual(lang, 'Correct answer', 'সঠিক উত্তর')}: ${question.answer}`}</span>
+                  <p className="distractor-trap"><strong>{bilingual(lang, 'Distractor trap', 'ভুল বিকল্পের ফাঁদ')}:</strong> {learningText(lang, (question.distractorTrap ?? readingDistractorTrap).en, (question.distractorTrap ?? readingDistractorTrap).bn)}</p>
+                  <button type="button" className="evidence-jump-button" onClick={() => setFocusedEvidence(question.evidenceSnippet ?? question.evidence)}>{bilingual(lang, '🔍 Show proof in passage', '🔍 গল্পে প্রমাণ দেখুন')}</button>
+                  <span className="question-result">{correct ? bilingual(lang, 'Correct', 'সঠিক') : `${bilingual(lang, 'Correct answer', 'সঠিক উত্তর')}: ${displayAnswer(lang, question.answer)}`}</span>
                 </div>}
               </article>
             )

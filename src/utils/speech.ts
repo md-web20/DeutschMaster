@@ -37,6 +37,7 @@ type SpeechStep = {
   text: string
   lang: string
   rate: number
+  pitch?: number
   voice?: SpeechSynthesisVoice
   audioUrl?: string
 }
@@ -130,6 +131,7 @@ function startSequence(
     const utterance = new SpeechSynthesisUtterance(step.text)
     utterance.lang = step.lang
     utterance.rate = step.rate
+    if (step.pitch !== undefined) utterance.pitch = step.pitch
     if (step.voice) utterance.voice = step.voice
     utterance.onend = () => {
       if (sequenceId !== activeSequence) return
@@ -208,6 +210,17 @@ export function speakMultilingual(
   }, pauseMs)
 }
 
-export function speakDialogue(lines: string[], speed: SpeechSpeed = 'normal', onComplete?: () => void): void {
-  startSequence(lines.map((text) => ({ text, lang: 'de-DE', rate: speechRate(speed) })), onComplete)
+export type DialogueLine = { speaker: string; text: string }
+
+export function speakDialogue(lines: Array<string | DialogueLine>, speed: SpeechSpeed = 'normal', onComplete?: () => void): void {
+  const speakerPitch: Record<string, number> = { a: 0.95, b: 1.12, moderator: 1, gast: 1.12 }
+  startSequence(lines.map((line) => {
+    if (typeof line === 'string') return { text: line, lang: 'de-DE', rate: speechRate(speed), pitch: 1 }
+    return {
+      text: line.text,
+      lang: 'de-DE',
+      rate: speechRate(speed),
+      pitch: speakerPitch[line.speaker.toLocaleLowerCase()] ?? 1,
+    }
+  }), onComplete)
 }

@@ -28,12 +28,12 @@ const labels: Record<AppTab, { en: string; bn: string }> = {
   Dashboard: { en: 'Home', bn: 'হোম' },
   Vocabulary: { en: 'Vocab', bn: 'শব্দ' },
   Grammar: { en: 'Grammar', bn: 'ব্যাকরণ' },
-  Lesen: { en: 'Lesen', bn: 'পড়া' },
-  Hören: { en: 'Hören', bn: 'শোনা' },
-  Schreiben: { en: 'Write', bn: 'লেখা' },
-  Sprechen: { en: 'Speak', bn: 'বলা' },
-  Modelltest: { en: 'Test', bn: 'পরীক্ষা' },
-  'IT & Karriere': { en: 'IT & Job', bn: 'IT ক্যারিয়ার' },
+  Lesen: { en: 'Reading', bn: 'পড়া' },
+  Hören: { en: 'Listening', bn: 'শোনা' },
+  Schreiben: { en: 'Writing', bn: 'লেখা' },
+  Sprechen: { en: 'Speaking', bn: 'বলা' },
+  Modelltest: { en: 'Mock Test', bn: 'পরীক্ষা' },
+  'IT & Karriere': { en: 'IT & Career', bn: 'IT ক্যারিয়ার' },
   'Satzbau-Studio': { en: 'Tutor Lab', bn: 'বাক্য ল্যাব' },
 }
 
@@ -66,7 +66,7 @@ export function Navbar({ lang, onLangChange, activeTab, onTabChange, xp, streak 
       <div className="topbar-main">
         <button className="brand" type="button" onClick={() => onTabChange('Dashboard')} aria-label={bilingual(lang, 'DeutschMaster dashboard', 'DeutschMaster ড্যাশবোর্ড')}>
           <span className="brand-mark"><span>DE</span></span>
-          <span className="brand-copy"><strong>deutsch<span>master</span></strong><small>DEIN WEG ZUM B1</small></span>
+          <span className="brand-copy"><strong>deutsch<span>master</span></strong><small>{lang === 'en' ? 'YOUR PATH TO B1' : 'DEIN WEG ZUM B1'}</small></span>
         </button>
         <div className="countdown-group">
           <div className="countdown-pill"><span className="countdown-icon">✦</span><span>{bilingual(lang, 'B1 starts', 'B1 শুরু')} <strong>{daysUntil(studyStart)}d</strong></span></div>
@@ -89,7 +89,7 @@ export function Navbar({ lang, onLangChange, activeTab, onTabChange, xp, streak 
         {tabs.map((tab) => {
           const Icon = tabIcons[tab]
           return (
-            <button type="button" key={tab} title={bilingual(lang, tab, tab)} onClick={() => onTabChange(tab)} className={`nav-link ${activeTab === tab ? 'active' : ''}`}>
+            <button type="button" key={tab} title={bilingual(lang, labels[tab].en, labels[tab].bn)} onClick={() => onTabChange(tab)} className={`nav-link ${activeTab === tab ? 'active' : ''}`}>
               <Icon size={16} strokeWidth={1.9} />
               <span>{bilingual(lang, labels[tab].en, labels[tab].bn)}</span>
               {tab === 'Vocabulary' && <span className="nav-new">{lang === 'en' ? 'PRIORITY' : 'অগ্রাধিকার'}</span>}

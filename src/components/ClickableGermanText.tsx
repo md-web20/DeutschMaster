@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { BookmarkPlus, Check, Volume2, X } from 'lucide-react'
 import type { UiLang, VocabItem } from '../types/app'
 import type { GlossaryEntry } from '../types/modules'
@@ -11,6 +11,9 @@ type ClickableGermanTextProps = {
   glossary: Record<string, GlossaryEntry>
   lang: UiLang
   highlightSentences?: string[]
+  focusSnippet?: string
+  pencilMode?: boolean
+  clearMarksKey?: number
   onSaveWord?: (item: VocabItem) => void
   savedWordIds?: ReadonlySet<string>
 }
@@ -63,13 +66,23 @@ export function ClickableGermanText({
   glossary,
   lang,
   highlightSentences = [],
+  focusSnippet,
+  pencilMode = false,
+  clearMarksKey = 0,
   onSaveWord,
   savedWordIds,
 }: ClickableGermanTextProps) {
   const [selected, setSelected] = useState<{ word: string; entry: GlossaryEntry } | null>(null)
+  const [markState, setMarkState] = useState<{ clearKey: number; words: Set<number> }>(() => ({ clearKey: clearMarksKey, words: new Set() }))
+  const passageRef = useRef<HTMLDivElement>(null)
+  const markedWords = markState.clearKey === clearMarksKey ? markState.words : new Set<number>()
+
+  useEffect(() => {
+    if (focusSnippet) passageRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+  }, [focusSnippet])
 
   const tokens = useMemo(() => {
-    const ranges = highlightSentences
+    const ranges = [...highlightSentences, ...(focusSnippet ? [focusSnippet] : [])]
       .map((sentence) => {
         const start = text.indexOf(sentence)
         return start < 0 ? null : { start, end: start + sentence.length }
@@ -85,7 +98,7 @@ export function ClickableGermanText({
       const isHighlighted = ranges.some((range) => start < range.end && end > range.start)
       return { piece, index, start, isWord, isHighlighted }
     })
-  }, [highlightSentences, text])
+  }, [focusSnippet, highlightSentences, text])
 
   function selectWord(word: string) {
     const key = normalizeWord(word)
@@ -99,17 +112,23 @@ export function ClickableGermanText({
 
   const selectedItem = selected ? savedItem(selected.word, selected.entry, text) : null
   const alreadySaved = selectedItem ? savedWordIds?.has(selectedItem.id) ?? false : false
+  function toggleMark(index: number) {
+    const next = new Set(markedWords)
+    if (next.has(index)) next.delete(index)
+    else next.add(index)
+    setMarkState({ clearKey: clearMarksKey, words: next })
+  }
 
   return (
     <div className="clickable-reading">
-      <div className="clickable-passage" aria-label={bilingual(lang, 'German passage', 'জার্মান অনুচ্ছেদ')}>
+      <div ref={passageRef} className="clickable-passage" aria-label={bilingual(lang, 'German passage', 'জার্মান অনুচ্ছেদ')}>
         {tokens.map(({ piece, index, isWord, isHighlighted }) => isWord ? (
           <button
             type="button"
             key={`${index}-${piece}`}
-            className={`passage-word ${isHighlighted ? 'evidence-highlight' : ''}`}
-            onClick={() => selectWord(piece)}
-            aria-label={`Look up ${piece}`}
+            className={`passage-word ${isHighlighted ? 'evidence-highlight' : ''} ${markedWords.has(index) ? 'bg-amber-200 rounded px-0.5' : ''}`}
+            onClick={() => pencilMode ? toggleMark(index) : selectWord(piece)}
+            aria-label={pencilMode ? `Highlight ${piece}` : `Look up ${piece}`}
           >
             {piece}
           </button>

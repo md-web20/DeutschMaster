@@ -755,12 +755,1142 @@ const chapterSeventeen: GrammarRule = {
   ],
 }
 
+const chapterEighteen: GrammarRule = {
+  id: 'a1-kapitel-18-trennbare-verben',
+  level: 'A1',
+  chapter: 'Kapitel 18',
+  category: 'Verben & Tempora',
+  titleDe: 'Trennbare Verben (Präsens)',
+  titleBn: 'অধ্যায় ১৮: বিচ্ছেদ্য ক্রিয়া (Trennbare Verben: an-, auf-, aus-, ein-, mit- ইত্যাদি)',
+  titleEn: 'Separable Prefix Verbs in the Present Tense',
+  formula:
+    'Aussage / W-Frage: Stammverb (Pos 2, konjugiert) + Mitte + Präfix (Ende)! | Mit Modalverb: Modalverb (Pos 2) + Mitte + trennbares Verb (Ende, Infinitiv)',
+  explanationBn: `জার্মান ভাষায় অনেক ক্রিয়ার শুরুতে একটি উপসর্গ বা প্রেফিক্স (Präfix) যুক্ত থাকে। এদের মধ্যে যে ক্রিয়াগুলোর প্রেফিক্স মূল ক্রিয়া থেকে আলাদা হয়ে বাক্যের শেষে চলে যায়, তাদের **Trennbare Verben (বিচ্ছেদ্য ক্রিয়া)** বলা হয়।
+
+**১) বাক্য গঠনের মূল নিয়ম (Satzklammer):**
+• সাধারণ হ্যাঁ-বোধক, না-বোধক এবং W-প্রশ্নে মূল ক্রিয়াটি (Stammverb) স্বাভাবিক নিয়মে কর্তা অনুযায়ী পরিবর্তিত হয়ে **Position 2**-এ বসে।
+• আর শুরুতে থাকা প্রেফিক্সটি (Präfix) পুরোপুরি বিচ্ছিন্ন হয়ে বাক্যের **একদম শেষ শব্দ (Ende)** হিসেবে বসে!
+  – উদাহরণ: aufstehen (ঘুম থেকে ওঠা) → Paul **steht** jeden Morgen um 6 Uhr **auf**.
+• Ja/Nein-প্রশ্নে সমাপিকা মূল ক্রিয়া Position 1-এ এলেও প্রেফিক্সটি কিন্তু বাক্যের **একদম শেষেই** থাকে: **Stehst** du morgen früh **auf**?
+
+**২) সবচেয়ে গুরুত্বপূর্ণ A1 প্রেফিক্সসমূহ ও তাদের অর্থ:**
+• **an-** (শুরু বা সংযোগ): anfangen (শুরু করা), anrufen (ফোন করা), ankommen (পৌঁছানো)।
+• **auf-** (ওপরে ওঠা বা খোলা): aufstehen (ঘুম থেকে ওঠা), aufmachen (খোলা), aufhören (থামানো)।
+• **aus-** (বাইরে যাওয়া বা বন্ধ করা): aussteigen (যানবাহন থেকে নামা), ausmachen (বন্ধ করা), aussehen (দেখতে কেমন লাগা)।
+• **ein-** (ভেতরে ঢোকা বা কেনা): einkaufen (কেনাকাটা করা), einsteigen (যানবাহনে ওঠা), einladen (দাওয়াত দেওয়া)।
+• **mit-** (সাথে থাকা): mitkommen (সাথে আসা), mitbringen (সাথে নিয়ে আসা), mitmachen (অংশগ্রহণ করা)।
+• **ab-** (প্রস্থান করা): abfahren (গাড়ি/ট্রেন ছেড়ে যাওয়া), abholen (কাউকে তুলে নেওয়া বা আনতে যাওয়া)।
+• **fern-** (দূরে): fernsehen (টিভি দেখা)।
+• **zu-** (বন্ধ করা বা শোনা): zumachen (বন্ধ করা), zuhören (মনোযোগ দিয়ে শোনা)।
+
+**৩) উচ্চারণের জাদু-নিয়ম (Betonung):**
+বিচ্ছেদ্য ক্রিয়া চেনার সবচেয়ে বড় কৌশল হলো—কথা বলার সময় **সবসময় Präfix-এর ওপর জোর (Stress/Betonung)** পড়ে: **án**rufen, **éin**kaufen, **aúf**stehen, **mít**kommen।
+
+**৪) মোডাল ভার্ব এলে কী হয়? (কখনো আলাদা হয় না!):**
+যদি বাক্যে কোনো মোডাল ভার্ব (können, müssen, wollen, möchten ইত্যাদি) থাকে, তবে মোডাল ভার্বটি Position 2-এ বসে—আর বিচ্ছেদ্য ক্রিয়াটি **একদমই আলাদা না হয়ে সম্পূর্ণ অক্ষত অবস্থায় (Infinitiv রূপে)** বাক্যের শেষে চলে যায়!
+• ভুল: Paul will früh auf stehen. (ভুল!)
+• সঠিক: Paul will früh **aufstehen**.`,
+  explanationEn:
+    'Separable verbs (trennbare Verben) consist of a stressed prefix and a base verb. In standard main clauses (statements, W-questions, and yes/no questions), the base verb conjugates according to the subject in Position 2 (or Position 1 in yes/no questions), while the prefix separates and moves to the very end of the clause, forming a sentence bracket. Common A1 prefixes include an-, auf-, aus-, ein-, mit-, ab-, fern-, and zu-. Spoken separable verbs always stress the prefix. However, when a modal verb occupies Position 2, the separable verb does not split; it stays intact as a full infinitive at the very end of the sentence (e.g., Ich muss morgen früh aufstehen).',
+  tables: [
+    {
+      title: 'A1-এর প্রধান বিচ্ছেদ্য প্রেফিক্স ও ক্রিয়াসমূহ',
+      headers: ['Präfix', 'সাধারণ ভাব / অর্থ', 'গুরুত্বপূর্ণ A1 ক্রিয়া', 'উদাহরণ বাক্য'],
+      rows: [
+        ['an-', 'শুরু, সংযোগ, যোগাযোগ', 'anrufen, anfangen, ankommen', 'Er ruft seine Mutter an.'],
+        ['auf-', 'ওপরে ওঠা, খোলা', 'aufstehen, aufmachen, aufhören', 'Ich stehe um 7 Uhr auf.'],
+        ['aus-', 'বের হওয়া, বন্ধ করা', 'aussteigen, ausmachen, aussehen', 'Er steigt am Bahnhof aus.'],
+        ['ein-', 'ভেতরে প্রবেশ, কেনা, দাওয়াত', 'einkaufen, einsteigen, einladen', 'Wir kaufen im Supermarkt ein.'],
+        ['mit-', 'সাথে থাকা বা নেওয়া', 'mitkommen, mitbringen, mitmachen', 'Kommst du heute mit?'],
+        ['ab-', 'রওনা হওয়া, তুলে নেওয়া', 'abfahren, abholen', 'Der Zug fährt um 9 Uhr ab.'],
+        ['fern-', 'দূরদর্শন', 'fernsehen (e→ie)', 'Die Familie sieht heute fern.'],
+        ['zu-', 'বন্ধ করা, শোনা', 'zumachen, zuhören', 'Mach bitte die Tür zu!'],
+      ],
+    },
+    {
+      title: 'সাধারণ বাক্য বনাম মোডাল ভার্বযুক্ত বাক্যের তুলনা',
+      headers: ['বাক্যের ধরন', 'Pos 1', 'Pos 2 (Verb)', 'Mitte', 'Ende (Präfix / Infinitiv)'],
+      rows: [
+        ['সাধারণ প্রেজেন্স (আলাদা হয়)', 'Ich', 'stehe', 'jeden Tag um 6 Uhr', 'auf.'],
+        ['মোডাল ভার্বসহ (আলাদা হয় না!)', 'Ich', 'muss', 'jeden Tag um 6 Uhr', 'aufstehen.'],
+        ['সাধারণ প্রশ্ন (আলাদা হয়)', 'Kaufst', 'du', 'heute nach der Arbeit', 'ein?'],
+        ['মোডাল ভার্বসহ প্রশ্ন (অক্ষত)', 'Kannst', 'du', 'heute nach der Arbeit', 'einkaufen?'],
+      ],
+    },
+    {
+      title: 'চার ধরনের বাক্যে পজিশন চার্ট',
+      headers: ['Satztyp', 'Pos 1', 'Pos 2', 'Pos 3 / Mitte', 'Ende'],
+      rows: [
+        ['হ্যাঁ-বোধক', 'Der Zug', 'kommt', 'um 14 Uhr in Berlin', 'an.'],
+        ['না-বোধক', 'Paul', 'ruft', 'seine Eltern heute leider nicht', 'an.'],
+        ['হ্যাঁ-না প্রশ্ন', 'Stehst', 'du', 'morgen auch so früh', 'auf?'],
+        ['W-প্রশ্ন', 'Wann', 'fängt', 'der Deutschkurs heute', 'an?'],
+      ],
+    },
+  ],
+  rulesBreakdownBn: [
+    'শেষের চৌকিদার: বাক্যের শেষ শব্দ হিসেবে Präfix বসে। বাক্যে সময়, স্থান বা অবজেক্ট যতই থাকুক, প্রেফিক্সকে টপকে কোনো শব্দ শেষে যেতে পারবে না (Ich kaufe heute im Supermarkt ein)।',
+    'উচ্চারণে জোর পরীক্ষা: কোনো ক্রিয়া শুনলে যদি দেখেন প্রথম অংশে টান পড়ছে (ánrufen, éinkaufen), তবে সেটি নিশ্চিতভাবেই বিচ্ছেদ্য ক্রিয়া।',
+    'মোডাল ভার্ব হলো জোড়া লাগানোর আঠা: বাক্যে können, müssen, wollen, möchten এলেই বিচ্ছেদ্য ক্রিয়া আর আলাদা হতে পারে না—জোড়া লেগে পূর্ণ Infinitiv হয়ে শেষে বসে।',
+    'স্বরবর্ণ পরিবর্তনের নিয়ম বহাল থাকে: anfangen (er fängt an), fernsehen (er sieht fern), einladen (er lädt ein)—এদের du ও er-এ স্বাভাবিক নিয়মেই স্বরবর্ণ বদলায়।',
+  ],
+  examTrapsBn: [
+    'Goethe Hören ও Lesen-এর সবচেয়ে বড় ফাঁদ: বাক্যের শেষে প্রেফিক্সটি না শুনলে পুরো অর্থই উল্টে যায়! যেমন: hören মানে শোনা, কিন্তু aufhören মানে কাজ বন্ধ করা/থামানো; fangen মানে ধরা, কিন্তু anfangen মানে শুরু করা। বাক্যের একদম শেষের শব্দটি অবশ্যই শুনবেন!',
+    'প্রেফিক্স মাঝপথে ফেলে দেওয়া: অনেকেই লেখে "Ich stehe auf um 7 Uhr." (ভুল!)। সঠিক: "Ich stehe um 7 Uhr auf." (auf একদম শেষে)।',
+    'মোডাল ভার্ব থাকা সত্ত্বেও প্রেফিক্স আলাদা করা: ভুল: "Ich will um 7 Uhr auf stehen." বা "Ich will stehe um 7 Uhr auf."। সঠিক: "Ich will um 7 Uhr aufstehen."।',
+    'fernsehen-এর কনজুগেশন ভুল: du ও er-এর ক্ষেত্রে e বদলে ie হয়। ভুল: "Er fernsieht" বা "Er seht fern"। সঠিক: "Er sieht fern."।',
+  ],
+  examples: [
+    makeExample(
+      'affirmative',
+      'Der Zug kommt um 14 Uhr in Berlin an.',
+      'ডেয়ার ৎসুগ কমট উম ফিয়েরৎসেন উয়ার ইন বেরলিন আন।',
+      'The train arrives in Berlin at 2 pm.',
+      'ট্রেনটি দুপুর দুইটায় বার্লিনে পৌঁছায়।',
+      'Der Zug',
+      'kommt',
+      'um 14 Uhr in Berlin',
+      'an.',
+    ),
+    makeExample(
+      'affirmative',
+      'Am Samstag kauft Maria im Supermarkt ein.',
+      'আম জামসটাগ কাউফট মারিয়া ইম জুপারমার্কট আইন।',
+      'On Saturday Maria shops at the supermarket.',
+      'শনিবার মারিয়া সুপারমার্কেটে কেনাকাটা করে।',
+      'Am Samstag',
+      'kauft',
+      'Maria im Supermarkt',
+      'ein.',
+    ),
+    makeExample(
+      'affirmative',
+      'Mein Vater steht jeden Morgen um sechs Uhr auf.',
+      'মাইন ফাটার শ্টেট ইয়েডেন মর্গেন উম জেক্স উয়ার আউফ।',
+      'My father gets up at six o clock every morning.',
+      'আমার বাবা প্রতিদিন সকাল ছয়টায় ঘুম থেকে ওঠেন।',
+      'Mein Vater',
+      'steht',
+      'jeden Morgen um sechs Uhr',
+      'auf.',
+    ),
+    makeExample(
+      'affirmative',
+      'Ich lade meine Freunde zur Geburtstagsparty ein.',
+      'ইখ লাডে মাইনে ফ্রয়ন্ডে ৎসুর গেবুর্টসটাগসপDisplay আইন।',
+      'I invite my friends to the birthday party.',
+      'আমি আমার বন্ধুদের জন্মদিনের পার্টিতে দাওয়াত দিচ্ছি।',
+      'Ich',
+      'lade',
+      'meine Freunde zur Geburtstagsparty',
+      'ein.',
+    ),
+    makeExample(
+      'negative',
+      'Paul ruft seine Eltern heute leider nicht an.',
+      'পাউল রুফট জাইনে এল্টার্ন হয়টে লাইডার নিখট আন।',
+      'Unfortunately Paul does not call his parents today.',
+      'দুঃখিত, পল আজ তার বাবা-মাকে ফোন করছে না।',
+      'Paul',
+      'ruft',
+      'seine Eltern heute leider nicht',
+      'an.',
+    ),
+    makeExample(
+      'negative',
+      'Der Film fängt heute nicht um zwanzig Uhr an.',
+      'ডেয়ার ফিল্ম ফেংট হয়টে নিখট উম ৎসভানৎসিখ উয়ার আন।',
+      'The movie does not start at eight tonight.',
+      'মুভিটি আজ রাত আটটায় শুরু হচ্ছে না।',
+      'Der Film',
+      'fängt',
+      'heute nicht um zwanzig Uhr',
+      'an.',
+    ),
+    makeExample(
+      'negative',
+      'Wir sehen am Abend nicht so oft fern.',
+      'ভিয়ার জেহেন আম আবেন্ট নিখট জো অফট ফের্ন।',
+      'We do not watch television so often in the evening.',
+      'আমরা সন্ধ্যায় খুব বেশি টিভি দেখি না।',
+      'Wir',
+      'sehen',
+      'am Abend nicht so oft',
+      'fern.',
+    ),
+    makeExample(
+      'negative',
+      'Sie macht das Fenster im Zimmer nicht auf.',
+      'জি মাখট দাস ফেনস্টার ইম ৎসিমার নিখট আউফ।',
+      'She does not open the window in the room.',
+      'সে ঘরের জানালাটি খুলছে না।',
+      'Sie',
+      'macht',
+      'das Fenster im Zimmer nicht',
+      'auf.',
+    ),
+    makeExample(
+      'yesNoQuestion',
+      'Stehst du morgen auch so früh auf?',
+      'শ্টেশ্ট দু মর্গেন আউখ জো ফ্র্যু আউফ?',
+      'Are you getting up so early tomorrow as well?',
+      'তুমিও কি আগামীকাল এত ভোরে ঘুম থেকে উঠছো?',
+      'Stehst',
+      'du',
+      'morgen auch so früh',
+      'auf?',
+    ),
+    makeExample(
+      'yesNoQuestion',
+      'Kaufst du heute nach der Arbeit ein?',
+      'কাউফস্ট দু হয়টে নাখ ডেয়ার আরবাইট আইন?',
+      'Are you shopping today after work?',
+      'তুমি কি আজ কাজ শেষে কেনাকাটা করছো?',
+      'Kaufst',
+      'du',
+      'heute nach der Arbeit',
+      'ein?',
+    ),
+    makeExample(
+      'yesNoQuestion',
+      'Nimmst du deinen Regenschirm heute mit?',
+      'নিমস্ট দু ডাইনেন রেগেনশির্ম হয়টে মিট?',
+      'Are you taking your umbrella along today?',
+      'তুমি কি আজ তোমার ছাতাটি সাথে নিচ্ছো?',
+      'Nimmst',
+      'du',
+      'deinen Regenschirm heute',
+      'mit?',
+    ),
+    makeExample(
+      'yesNoQuestion',
+      'Fährt der Bus um zehn Uhr ab?',
+      'ফেয়ার্ট ডেয়ার বুস উম ৎসেন উয়ার আব?',
+      'Does the bus depart at ten o clock?',
+      'বাসটি কি দশটায় ছেড়ে যাচ্ছে?',
+      'Fährt',
+      'der Bus',
+      'um zehn Uhr',
+      'ab?',
+    ),
+    makeExample(
+      'wQuestion',
+      'Wann fängt der Deutschkurs heute an?',
+      'ভান ফেংট ডেয়ার ডয়চকুর্স হয়টে আন?',
+      'When does the German course begin today?',
+      'আজ জার্মান কোর্সটি কখন শুরু হবে?',
+      'Wann',
+      'fängt',
+      'der Deutschkurs heute',
+      'an?',
+    ),
+    makeExample(
+      'wQuestion',
+      'Wen rufst du jetzt eigentlich an?',
+      'ভেন রুফস্ট দু ইয়েটস্ট আইগেন্টলিখ আন?',
+      'Whom are you actually calling now?',
+      'তুমি আসলে এখন কাকে ফোন করছো?',
+      'Wen',
+      'rufst',
+      'du jetzt eigentlich',
+      'an?',
+    ),
+    makeExample(
+      'wQuestion',
+      'Um wie viel Uhr stehst du sonntags auf?',
+      'উম ভি ফিল উয়ার শ্টেশ্ট দু জনটাগস আউফ?',
+      'At what time do you get up on Sundays?',
+      'রবিবারগুলোতে তুমি কয়টার সময় ঘুম থেকে ওঠো?',
+      'Um wie viel Uhr',
+      'stehst',
+      'du sonntags',
+      'auf?',
+    ),
+  ],
+  exercises: [
+    makeExercise(
+      'trenn-01',
+      'fillBlank',
+      'বাক্যের শেষে সঠিক বিচ্ছেদ্য প্রেফিক্সটি বসান (aufstehen)।',
+      'Mein Bruder steht jeden Morgen um sechs Uhr ___.',
+      'auf',
+      'aufstehen ক্রিয়াটির প্রেফিক্স auf আলাদা হয়ে বাক্যের একদম শেষে বসে।',
+      'The prefix auf of the separable verb aufstehen moves to the end of the clause.',
+      { choices: ['auf', 'an', 'aus'] },
+    ),
+    makeExercise(
+      'trenn-02',
+      'fillBlank',
+      'anfangen ক্রিয়ার du-রূপ দিয়ে শূন্যস্থান পূরণ করুন (a→ä)।',
+      'Wann ___ du mit der Arbeit an? (anfangen)',
+      'fängst',
+      'anfangen ক্রিয়ার a বদলে ä হয় এবং du-এর সাথে fängst রূপ বসে।',
+      'Anfangen changes stem vowel a to ä with du, becoming fängst.',
+      { choices: ['fängst', 'fangst', 'fanget'] },
+    ),
+    makeExercise(
+      'trenn-03',
+      'fillBlank',
+      'মোডাল ভার্বযুক্ত বাক্যে বিচ্ছেদ্য ক্রিয়ার সঠিক রূপ বেছে নিন।',
+      'Ich muss heute im Supermarkt ___. (einkaufen)',
+      'einkaufen',
+      'মোডাল ভার্ব (muss) থাকলে বিচ্ছেদ্য ক্রিয়াটি আলাদা না হয়ে অক্ষত Infinitiv রূপে শেষে বসে।',
+      'With the modal verb muss in position 2, einkaufen stays intact at the end as an infinitive.',
+      { choices: ['einkaufen', 'kaufe ein', 'kaufen ein'] },
+    ),
+    makeExercise(
+      'trenn-04',
+      'fillBlank',
+      'aussteigen ক্রিয়ার সঠিক Präfix বেছে নিন।',
+      'Die Fahrgäste steigen am Hauptbahnhof ___.',
+      'aus',
+      'যানবাহন থেকে নামা অর্থে aussteigen ক্রিয়ার প্রেফিক্স aus শেষে বসে।',
+      'The prefix aus separates from aussteigen and takes the final position.',
+      { choices: ['aus', 'ein', 'ab'] },
+    ),
+    makeExercise(
+      'trenn-05',
+      'transform',
+      'বিচ্ছেদ্য ক্রিয়া (anrufen) দিয়ে সঠিক বাক্য তৈরি করুন।',
+      'Ich / anrufen / heute / meine Mutter. → Satz bilden',
+      'Ich rufe heute meine Mutter an.',
+      'rufe বসবে Position 2-এ এবং an চলে যাবে বাক্যের একদম শেষে।',
+      'Conjugate rufe in position 2 and place the prefix an at the very end.',
+      {
+        choices: [
+          'Ich rufe heute meine Mutter an.',
+          'Ich anrufe heute meine Mutter.',
+          'Ich rufe an heute meine Mutter.',
+        ],
+      },
+    ),
+    makeExercise(
+      'trenn-06',
+      'transform',
+      'বাক্যটিকে মোডাল ভার্ব "müssen" যোগ করে রূপান্তর করুন।',
+      'Er steht um 6 Uhr auf. → mit müssen',
+      'Er muss um 6 Uhr aufstehen.',
+      'muss বসবে Position 2-এ এবং aufstehen জোড়া লেগে মূল রূপ হিসেবে একদম শেষে চলে যাবে।',
+      'Place muss in position 2 and combine aufstehen as a full infinitive at the end.',
+      {
+        choices: [
+          'Er muss um 6 Uhr aufstehen.',
+          'Er muss um 6 Uhr auf stehen.',
+          'Er muss steht um 6 Uhr auf.',
+        ],
+      },
+    ),
+    makeExercise(
+      'trenn-07',
+      'transform',
+      'বাক্যটিকে হ্যাঁ-না প্রশ্নে (Ja/Nein-Frage) রূপান্তর করুন।',
+      'Du nimmst deinen Freund mit. → Ja/Nein-Frage',
+      'Nimmst du deinen Freund mit?',
+      'প্রশ্নে Nimmst Position 1-এ যাবে এবং প্রেফিক্স mit বাক্যের শেষে থাকবে।',
+      'Move Nimmst to position 1 and keep the prefix mit at the end.',
+      {
+        choices: [
+          'Nimmst du deinen Freund mit?',
+          'Mitnimmst du deinen Freund?',
+          'Du nimmst deinen Freund mit?',
+        ],
+      },
+    ),
+    makeExercise(
+      'trenn-08',
+      'wordOrder',
+      'শব্দগুলো সাজিয়ে বিচ্ছেদ্য ক্রিয়াযুক্ত সঠিক বাক্য তৈরি করুন।',
+      'Build a sentence with einkaufen.',
+      'Wir kaufen heute im Supermarkt ein.',
+      'Wir (Pos 1) → kaufen (Pos 2) → heute im Supermarkt (Pos 3) → ein. (Ende)।',
+      'Place Wir first, kaufen second, heute im Supermarkt in the middle, and ein. at the end.',
+      { tokens: ['ein.', 'heute', 'kaufen', 'Wir', 'im Supermarkt'] },
+    ),
+    makeExercise(
+      'trenn-09',
+      'wordOrder',
+      'শব্দগুলো সাজিয়ে Inversion সহ একটি বাক্য তৈরি করুন।',
+      'Build a sentence starting with Morgen.',
+      'Morgen fährt der Zug um acht Uhr ab.',
+      'Morgen (Pos 1) → fährt (Pos 2) → der Zug um acht Uhr (Pos 3) → ab. (Ende)।',
+      'Keep fährt in position 2 after Morgen, followed by der Zug um acht Uhr, and ab. at the end.',
+      { tokens: ['fährt', 'ab.', 'Morgen', 'der Zug um acht Uhr'] },
+    ),
+    makeExercise(
+      'trenn-10',
+      'wordOrder',
+      'শব্দগুলো সাজিয়ে বিচ্ছেদ্য ক্রিয়াযুক্ত একটি W-প্রশ্ন তৈরি করুন।',
+      'Build a W-question with anfangen.',
+      'Wann fängt das Konzert heute an?',
+      'Wann (Pos 1) → fängt (Pos 2) → das Konzert heute (Pos 3) → an? (Ende)।',
+      'Put Wann first, fängt second, das Konzert heute in the middle, and an? at the end.',
+      { tokens: ['das Konzert heute', 'fängt', 'Wann', 'an?'] },
+    ),
+  ],
+}
+
+
+const chapterNineteen: GrammarRule = {
+  id: 'a1-kapitel-19-untrennbare-verben',
+  level: 'A1',
+  chapter: 'Kapitel 19',
+  category: 'Verben & Tempora',
+  titleDe: 'Untrennbare Verben (be-, emp-, ent-, er-, ge-, miss-, ver-, zer-)',
+  titleBn: 'অধ্যায় ১৯: অবিচ্ছেদ্য ক্রিয়া (Untrennbare Verben: be-, emp-, ent-, er-, ge-, miss-, ver-, zer-)',
+  titleEn: 'Inseparable Prefix Verbs (be-, emp-, ent-, er-, ge-, miss-, ver-, zer-)',
+  formula:
+    'Präfix (be-, ver-, er- ইত্যাদি) + Stammverb = ১০০% অবিচ্ছেদ্য! Präsens-এ কখনো আলাদা হয় না (Verb bleibt ganz in Pos 2)',
+  explanationBn: `১৮ অধ্যায়ে আমরা শিখেছিলাম বিচ্ছেদ্য ক্রিয়া (Trennbare Verben), যার প্রেফিক্স বাক্যের শেষে উড়ে যায়। এই অধ্যায়ে আমরা তার ঠিক বিপরীত দল শিখব: **Untrennbare Verben (অবিচ্ছেদ্য ক্রিয়া)**।
+
+এই ক্রিয়াগুলোর সামনে এমন কিছু শক্তিশালী প্রেফিক্স থাকে যা আঠার মতো মূল ক্রিয়ার সাথে লেগে থাকে—এরা বর্তমান কাল (Präsens), অতীত কাল (Perfekt) বা আদেশ (Imperativ), কোনো অবস্থাতেই **কখনোই আলাদা হয় না**!
+
+**১) ৮টি অবিচ্ছেদ্য প্রেফিক্স মুখস্থ করার ছন্দ-কবিতা:**
+জার্মান ব্যাকরণের বিখ্যাত ছন্দ:
+"**be-, emp-, ent-, er-, ge-, miss-, ver-, zer-**
+zerreißen nie, trennen sich nicht mehr!"
+(অর্থাৎ এই ৮টি প্রেফিক্স কখনো ছিঁড়ে না, কখনো আলাদা হয় না!)
+
+**২) বহুল ব্যবহৃত A1 অবিচ্ছেদ্য ক্রিয়াসমূহ:**
+• **be-**: bekommen (পাওয়া), besuchen (দেখা করতে যাওয়া), bezahlen (বিল দেওয়া), bestellen (অর্ডার করা), beantworten (উত্তর দেওয়া)।
+• **emp-**: empfehlen (সুপারিশ করা - du empfiehlst / er empfiehlt)।
+• **ent-**: entschuldigen (ক্ষমা করা), entdecken (আবিষ্কার করা)।
+• **er-**: erklären (ব্যাখ্যা করা), erzählen (গল্প বলা), erreichen (পৌঁছানো)।
+• **ge-**: gefallen (ভালো লাগা), gehören (মালিকানায় থাকা), gewinnen (জেতা)।
+• **miss-**: missverstehen (ভুল বোঝা)।
+• **ver-**: verstehen (বোঝা), vergessen (ভুলে যাওয়া - du vergisst / er vergisst), verkaufen (বিক্রি করা), verlieren (হারানো)।
+• **zer-**: zerstören (ধ্বংস করা)।
+
+**৩) উচ্চারণের অমূল্য নিয়ম (Unbetontes Präfix):**
+বিচ্ছেদ্য ক্রিয়ায় প্রেফিক্সের ওপর জোর পড়েছিল (ÁN-rufen), কিন্তু অবিচ্ছেদ্য ক্রিয়ায় **প্রেফিক্সটি থাকে পুরোপুরি জোরহীন (unbetont)**—আসল জোর পড়ে মূল ক্রিয়ার ওপর:
+ver-**STÉHEN**, be-**KÓMMEN**, er-**KLÄ́REN**, be-**ZÁHLEN**!
+
+**৪) Perfekt-এর আগাম পূর্বাভাস (কোনো "ge-" বসে না!):**
+অবিচ্ছেদ্য ক্রিয়ার আরেকটি জাদুকরী নিয়ম হলো: Perfekt তৈরির সময় এদের শুরুতে কখনো বাড়তি "ge-" যুক্ত হয় না!
+• verstehen → hat verstanden (কখনোই "ge-verstanden" নয়!)
+• besuchen → hat besucht (কখনোই "ge-besucht" নয়!)`,
+  explanationEn:
+    'Unlike separable verbs, inseparable verbs (untrennbare Verben) have prefixes that never detach from the base verb in any tense, mood, or word order. They remain permanently glued together in Position 2. The eight core inseparable prefixes are be-, emp-, ent-, er-, ge-, miss-, ver-, and zer- (often memorized as the rhyme "be-emp-ent-er, ge-miss-ver-zer"). In spoken German, these prefixes are always unstressed (unbetont), with the primary stress falling on the verb stem (ver-STÉHEN, be-KÓMMEN). In addition, these verbs never take the ge- prefix in the past participle (Partizip II: verstanden, besucht, bezahlt).',
+  tables: [
+    {
+      title: 'Die 8 untrennbaren Präfixe — অর্থ ও প্রধান A1 ক্রিয়া',
+      headers: ['Präfix', 'বাংলা অর্থ ও প্রভাব', 'প্রধান A1 ক্রিয়াসমূহ', 'উদাহরণ বাক্য'],
+      rows: [
+        ['be-', 'সরাসরি কর্ম (Akkusativ) তৈরি করে', 'bekommen, besuchen, bezahlen, bestellen', 'Ich bezahle die Rechnung.'],
+        ['emp-', 'পরামর্শ বা গ্রহণ করা', 'empfehlen (e→ie)', 'Er empfiehlt diesen Film.'],
+        ['ent-', 'দূর হওয়া, মুক্ত হওয়া', 'entschuldigen, entdecken', 'Entschuldigen Sie bitte!'],
+        ['er-', 'কোনো ফলাফলে পৌঁছানো', 'erklären, erzählen, erreichen', 'Die Lehrerin erklärt die Regel.'],
+        ['ge-', 'স্থায়ী অবস্থা বা সমাপ্তি', 'gehören, gefallen, gewinnen', 'Das Buch gehört mir.'],
+        ['miss-', 'ভুল বা নেতিবাচক ভাব', 'missverstehen', 'Wir missverstehen die Frage.'],
+        ['ver-', 'পরিবর্তন, ভুল বা ক্ষতি', 'verstehen, vergessen (e→i), verkaufen', 'Er vergisst oft seinen Schlüssel.'],
+        ['zer-', 'ভেঙে টুকরো বা ধ্বংস হওয়া', 'zerstören', 'Der Sturm zerstört das Haus.'],
+      ],
+    },
+    {
+      title: 'বিচ্ছেদ্য (Trennbar) বনাম অবিচ্ছেদ্য (Untrennbar) তুলনামূলক চার্ট',
+      headers: ['বৈশিষ্ট্য', 'Trennbare Verben (যেমন: anrufen)', 'Untrennbare Verben (যেমন: bezahlen)'],
+      rows: [
+        ['বাক্যে আলাদা হয়?', 'হ্যাঁ, প্রেফিক্স বাক্যের শেষে যায় (Er ruft an.)', 'কখনোই না! একসাথে Pos 2-এ থাকে (Er bezahlt.)'],
+        ['উচ্চারণে জোর', 'প্রেফিক্সের ওপর (ÁN-rufen, ÉIN-kaufen)', 'মূল ক্রিয়ার ওপর (be-ZÁHLEN, ver-STÉHEN)'],
+        ['Perfekt-এ ge- রূপ', 'মাঝখানে ge- বসে (angerufen, eingekauft)', 'কোনো ge- বসে না! (bezahlt, verstanden)'],
+        ['উদাহরণ', 'Ich kaufe heute im Supermarkt ein.', 'Ich bezahle heute die ganze Rechnung.'],
+      ],
+    },
+    {
+      title: 'চার ধরনের বাক্যে পজিশন চার্ট',
+      headers: ['Satztyp', 'Pos 1', 'Pos 2 (Verb bleibt ganz!)', 'Pos 3 / Mitte', 'Ende'],
+      rows: [
+        ['হ্যাঁ-বোধক', 'Wir', 'bestellen', 'heute eine große Pizza', 'im Restaurant.'],
+        ['না-বোধক', 'Er', 'bezahlt', 'die Rechnung heute leider', 'nicht.'],
+        ['হ্যাঁ-না প্রশ্ন', 'Verstehst', 'du', 'diesen schweren Satz', 'auf Deutsch?'],
+        ['W-প্রশ্ন', 'Wann', 'bezahlst', 'du', 'die Miete für diesen Monat?'],
+      ],
+    },
+  ],
+  rulesBreakdownBn: [
+    'কখনো ভাঙবেন না: "be-, emp-, ent-, er-, ge-, miss-, ver-, zer-" যুক্ত কোনো ক্রিয়া দেখলে ভুলেও প্রেফিক্স আলাদা করবেন না—ক্রিয়াটি সম্পূর্ণ অক্ষত অবস্থায় Position 2-এ বসবে।',
+    'স্বরবর্ণ পরিবর্তন কিন্তু বজায় থাকে: প্রেফিক্স আলাদা না হলেও ভেতরের মূল ক্রিয়াটি যদি অনিয়মিত হয়, তবে du ও er/sie/es-এ স্বরবর্ণ বদলাবে—যেমন: vergessen (du vergisst, er vergisst), empfehlen (du empfiehlst, er empfiehlt)।',
+    'উচ্চারণ দিয়ে আলাদা করুন: কানে শুনেই বুঝতে পারবেন—যদি শোনেন শুরুতে জোর (Ábholen) তবে trennbar; আর শুরুতে নরম ও ভেতরে জোর (Erklä́ren) হলে untrennbar।',
+    'bekommen মানে "পাওয়া" (to get / to receive): ইংরেজির "become" (হওয়া)-এর সাথে গুলিয়ে ফেলবেন না! "Ich bekomme ein Geschenk" মানে "আমি একটি উপহার পাই"। জার্মান ভাষায় "হওয়া" হলো "werden"।',
+  ],
+  examTrapsBn: [
+    'Goethe পরীক্ষায় প্রেফিক্স আলাদা করে ফেলার মারাত্মক ভুল: অনেক শিক্ষার্থী অভ্যাসবশত লিখে ফেলে: "Ich stehe den Satz ver." (ভুল!) বা "Er zahlt das Geld be." (ভুল!)। সঠিক: "Ich **verstehe** den Satz.", "Er **bezahlt** das Geld."।',
+    'bekommen বনাম become (False Friend): "Ich will Lehrer bekommen." সম্পূর্ণ ভুল! অর্থ হয়ে যাবে "আমি শিক্ষক উপহার পেতে চাই"! সঠিক: "Ich will Lehrer **werden**."।',
+    'vergessen-এর কনজুগেশন ভুল: du এবং er-এর ক্ষেত্রে e বদলে i হয় এবং ss থাকায় বাড়তি s বসে না: "du vergisst", "er vergisst" (কখনোই "du vergesst" নয়)।',
+    'Perfekt-এ ভুল করে "ge-" যোগ করা: Schreiben বা Sprechen পরীক্ষায় অনেকেই লেখে "Ich habe gebezahlt" বা "Ich habe geverstanden"—মনে রাখবেন, অবিচ্ছেদ্য ক্রিয়ায় কখনোই "ge-" বসে না (bezahlt, verstanden, besucht)।',
+  ],
+  examples: [
+    makeExample(
+      'affirmative',
+      'Ich verstehe die Grammatik jetzt sehr gut.',
+      'ইখ ফেয়ারশ্টেহে ডি গ্রামাটিক ইয়েটস্ট জেয়ার গুট।',
+      'I understand the grammar very well now.',
+      'আমি ব্যাকরণটি এখন খুব ভালোভাবে বুঝতে পারছি।',
+      'Ich',
+      'verstehe',
+      'die Grammatik jetzt',
+      'sehr gut.',
+    ),
+    makeExample(
+      'affirmative',
+      'Paul besucht seine Großeltern am Wochenende.',
+      'পাউল বেজুখট জাইনে গ্রোসএল্টার্ন আম ভখেনএন্ডে।',
+      'Paul visits his grandparents on the weekend.',
+      'পল সপ্তাহান্তে তার দাদা-দাদির সাথে দেখা করতে যায়।',
+      'Paul',
+      'besucht',
+      'seine Großeltern',
+      'am Wochenende.',
+    ),
+    makeExample(
+      'affirmative',
+      'Wir bestellen heute eine große Pizza im Restaurant.',
+      'ভিয়ার বেশ্টেলেন হয়টে আইনে গ্রোসে পিৎসা ইম রেস্টুরেন্ট।',
+      'We are ordering a large pizza in the restaurant today.',
+      'আমরা আজ রেস্তোরাঁয় একটি বড় পিৎজা অর্ডার করছি।',
+      'Wir',
+      'bestellen',
+      'heute eine große Pizza',
+      'im Restaurant.',
+    ),
+    makeExample(
+      'affirmative',
+      'Der Kellner empfiehlt heute den frischen Fisch.',
+      'ডেয়ার কেলনার এম্পফিলট হয়টে ডেন ফ্রিশেন ফিশ।',
+      'The waiter recommends the fresh fish today.',
+      'ওয়েটার আজ তাজা মাছটির সুপারিশ করছেন।',
+      'Der Kellner',
+      'empfiehlt',
+      'heute',
+      'den frischen Fisch.',
+    ),
+    makeExample(
+      'negative',
+      'Er bezahlt die Rechnung heute leider nicht.',
+      'এয়ার বেৎসালট ডি রেখনুং হয়টে লাইডার নিখট।',
+      'Unfortunately he is not paying the bill today.',
+      'দুঃখিত, সে আজ বিলটি পরিশোধ করছে না।',
+      'Er',
+      'bezahlt',
+      'die Rechnung heute leider',
+      'nicht.',
+    ),
+    makeExample(
+      'negative',
+      'Ich vergesse deine Telefonnummer bestimmt nicht.',
+      'ইখ ফেয়ারগেসে ডাইনে টেলিফোননুমার বেশ্টিমট নিখট।',
+      'I will definitely not forget your telephone number.',
+      'আমি নিশ্চয়ই তোমার ফোন নম্বর ভুলে যাব না।',
+      'Ich',
+      'vergesse',
+      'deine Telefonnummer bestimmt',
+      'nicht.',
+    ),
+    makeExample(
+      'negative',
+      'Meine Schwester bekommt diesen Monat kein Stipendium.',
+      'মাইনে শ্ভেস্টার বেকমট ডিজেন মোনাট কাইন শ্টিপেনডিয়াম।',
+      'My sister does not receive a scholarship this month.',
+      'আমার বোন এই মাসে কোনো বৃত্তি পাচ্ছে না।',
+      'Meine Schwester',
+      'bekommt',
+      'diesen Monat',
+      'kein Stipendium.',
+    ),
+    makeExample(
+      'negative',
+      'Wir zerstören die Umwelt leider jeden Tag.',
+      'ভিয়ার ৎসেরশ্ট্যোরেন ডি উমভেল্ট লাইডার ইয়েডেন টাগ।',
+      'Unfortunately we damage the environment every day.',
+      'দুঃখজনকভাবে আমরা প্রতিদিন পরিবেশ ধ্বংস করছি।',
+      'Wir',
+      'zerstören',
+      'die Umwelt leider',
+      'jeden Tag.',
+    ),
+    makeExample(
+      'yesNoQuestion',
+      'Verstehst du diesen schweren Satz auf Deutsch?',
+      'ফেয়ারশ্টেশ্ট দু ডিজেন শ্ভেরেন জাৎস আউফ ডয়চ?',
+      'Do you understand this difficult sentence in German?',
+      'তুমি কি জার্মান ভাষায় এই কঠিন বাক্যটি বুঝতে পারছো?',
+      'Verstehst',
+      'du',
+      'diesen schweren Satz',
+      'auf Deutsch?',
+    ),
+    makeExample(
+      'yesNoQuestion',
+      'Besuchst du deine Tante am Samstag in Köln?',
+      'বেজুখস্ট দু ডাইনে টান্টে আম জামসটাগ ইন ক্যোল্ন?',
+      'Are you visiting your aunt on Saturday in Cologne?',
+      'তুমি কি শনিবার কোলনে তোমার খালার সাথে দেখা করছো?',
+      'Besuchst',
+      'du',
+      'deine Tante am Samstag',
+      'in Köln?',
+    ),
+    makeExample(
+      'yesNoQuestion',
+      'Bezahlst du die Getränke mit Karte?',
+      'বেৎসালস্ট দু ডি গেট্রেঙ্কে মিট কার্টে?',
+      'Are you paying for the drinks by card?',
+      'তুমি কি পানীয়গুলোর বিল কার্ড দিয়ে দিচ্ছো?',
+      'Bezahlst',
+      'du',
+      'die Getränke',
+      'mit Karte?',
+    ),
+    makeExample(
+      'yesNoQuestion',
+      'Vergisst er manchmal seinen Hausschlüssel?',
+      'ফেয়ারগিস্ট এয়ার মাঞ্চমাল জাইনেন হাউসশ্ল্যুসেল?',
+      'Does he sometimes forget his house key?',
+      'সে কি কখনো কখনো বাসার চাবি ভুলে রেখে যায়?',
+      'Vergisst',
+      'er',
+      'manchmal',
+      'seinen Hausschlüssel?',
+    ),
+    makeExample(
+      'wQuestion',
+      'Wann bezahlst du die Miete für diesen Monat?',
+      'ভান বেৎসালস্ট দু ডি মিটে ফ্যুআর ডিজেন মোনাট?',
+      'When are you paying the rent for this month?',
+      'তুমি এই মাসের বাড়িভাড়া কখন দিচ্ছো?',
+      'Wann',
+      'bezahlst',
+      'du',
+      'die Miete für diesen Monat?',
+    ),
+    makeExample(
+      'wQuestion',
+      'Wen besuchen die Studenten heute Nachmittag?',
+      'ভেন বেজুখেন ডি শ্টুডেন্টেন হয়টে নাখমিটাগ?',
+      'Whom are the students visiting this afternoon?',
+      'ছাত্রছাত্রীরা আজ বিকেলে কার সাথে দেখা করতে যাচ্ছে?',
+      'Wen',
+      'besuchen',
+      'die Studenten',
+      'heute Nachmittag?',
+    ),
+    makeExample(
+      'wQuestion',
+      'Was empfiehlt der Arzt gegen die Erkältung?',
+      'ভাস এম্পফিলট ডেয়ার আর্টসট গেগেন ডি এরকেলটুং?',
+      'What does the doctor recommend for the cold?',
+      'সর্দির জন্য ডাক্তার কী খাওয়ার পরামর্শ দিচ্ছেন?',
+      'Was',
+      'empfiehlt',
+      'der Arzt',
+      'gegen die Erkältung?',
+    ),
+  ],
+  exercises: [
+    makeExercise(
+      'untrenn-01',
+      'fillBlank',
+      'verstehen ক্রিয়াটি অবিচ্ছেদ্য কি না তা বিবেচনা করে শূন্যস্থান পূরণ করুন।',
+      'Ich ___ den Lehrer sehr gut. (verstehen)',
+      'verstehe',
+      'verstehen একটি অবিচ্ছেদ্য ক্রিয়া (ver-), তাই এটি আলাদা না হয়ে সম্পূর্ণ একসাথে verstehe হিসেবে বসে।',
+      'Verstehen has the inseparable prefix ver-, so it remains together in position 2 as verstehe.',
+      { choices: ['verstehe', 'stehe ver', 'versteht'] },
+    ),
+    makeExercise(
+      'untrenn-02',
+      'fillBlank',
+      'vergessen ক্রিয়ার ৩য় পুরুষ একবচন রূপটি (e→i) বেছে নিন।',
+      'Er ___ leider oft seine Hausaufgaben. (vergessen)',
+      'vergisst',
+      'vergessen অবিচ্ছেদ্য কিন্তু অনিয়মিত; er-এর ক্ষেত্রে e বদলে i হয়: vergisst।',
+      'Vergessen changes stem vowel e to i with er, becoming vergisst.',
+      { choices: ['vergisst', 'vergesst', 'gisst ver'] },
+    ),
+    makeExercise(
+      'untrenn-03',
+      'fillBlank',
+      'bekommen ক্রিয়ার সঠিক অর্থ অনুযায়ী শূন্যস্থান পূরণ করুন।',
+      'Ich ___ jeden Monat mein Gehalt. (bekommen = to receive)',
+      'bekomme',
+      'bekommen একটি অবিচ্ছেদ্য ক্রিয়া এবং এর অর্থ "পাওয়া" (to receive/get)। ich-এর সাথে bekomme বসে।',
+      'Bekommen means to receive/get and stays inseparable: ich bekomme.',
+      { choices: ['bekomme', 'komme be', 'bekommt'] },
+    ),
+    makeExercise(
+      'untrenn-04',
+      'fillBlank',
+      'নিচের কোন ক্রিয়াটি অবিচ্ছেদ্য (Untrennbar)?',
+      'Welches Verb ist untrennbar?',
+      'bestellen',
+      'be- একটি অবিচ্ছেদ্য প্রেফিক্স, তাই bestellen কখনো আলাদা হয় না (anrufen ও einkaufen বিচ্ছেদ্য)।',
+      'Prefix be- is inseparable, making bestellen an untrennbares Verb.',
+      { choices: ['bestellen', 'anrufen', 'einkaufen'] },
+    ),
+    makeExercise(
+      'untrenn-05',
+      'transform',
+      'শব্দগুলো দিয়ে অবিচ্ছেদ্য ক্রিয়ার সঠিক বাক্য তৈরি করুন।',
+      'Wir / bezahlen / heute / die Rechnung. → Satz bilden',
+      'Wir bezahlen heute die Rechnung.',
+      'bezahlen অবিচ্ছেদ্য ক্রিয়া, তাই bezahlen পুরোটা Position 2-এ অক্ষত থাকবে।',
+      'Because bezahlen is inseparable, it remains whole in position 2: Wir bezahlen heute die Rechnung.',
+      {
+        choices: [
+          'Wir bezahlen heute die Rechnung.',
+          'Wir zahlen heute die Rechnung be.',
+          'Wir bezahlen die Rechnung be.',
+        ],
+      },
+    ),
+    makeExercise(
+      'untrenn-06',
+      'transform',
+      'বাক্যটিকে "du" দিয়ে হ্যাঁ-না প্রশ্নে (Ja/Nein-Frage) রূপান্তর করুন।',
+      'Du besuchst deine Eltern. → Ja/Nein-Frage',
+      'Besuchst du deine Eltern?',
+      'Ja/Nein প্রশ্নে Besuchst পুরোটা Position 1-এ যাবে (be- কখনোই আলাদা হবে না)।',
+      'In a yes/no question, the whole verb Besuchst moves to position 1 without splitting.',
+      {
+        choices: [
+          'Besuchst du deine Eltern?',
+          'Suchst du deine Eltern be?',
+          'Du besuchst deine Eltern?',
+        ],
+      },
+    ),
+    makeExercise(
+      'untrenn-07',
+      'transform',
+      'বাক্যটিকে "nicht" ব্যবহার করে না-বোধক করুন।',
+      'Er erklärt die Grammatik. → negativ',
+      'Er erklärt die Grammatik nicht.',
+      'erklärt পুরোটা Position 2-এ থাকবে এবং পুরো বাক্যকে না করতে nicht শেষে বসবে।',
+      'Keep erklärt in position 2 and place nicht at the end to negate the clause.',
+      {
+        choices: [
+          'Er erklärt die Grammatik nicht.',
+          'Er klärt die Grammatik nicht er.',
+          'Er nicht erklärt die Grammatik.',
+        ],
+      },
+    ),
+    makeExercise(
+      'untrenn-08',
+      'wordOrder',
+      'শব্দগুলো সাজিয়ে একটি সঠিক বিবৃতিমূলক বাক্য তৈরি করুন।',
+      'Build a sentence with bestellen.',
+      'Wir bestellen heute zwei Pizzen.',
+      'Wir (Pos 1) → bestellen (Pos 2, ganz) → heute zwei Pizzen. (Ende)।',
+      'Place Wir first, the inseparable verb bestellen second, and heute zwei Pizzen at the end.',
+      { tokens: ['zwei Pizzen.', 'Wir', 'heute', 'bestellen'] },
+    ),
+    makeExercise(
+      'untrenn-09',
+      'wordOrder',
+      'শব্দগুলো সাজিয়ে Inversion সহ একটি বাক্য তৈরি করুন।',
+      'Build a sentence starting with Morgen.',
+      'Morgen besucht Lisa ihre Tante.',
+      'Morgen (Pos 1) → besucht (Pos 2, ganz) → Lisa (Pos 3) → ihre Tante. (Ende)।',
+      'Keep besucht intact in position 2 after Morgen, followed by Lisa and ihre Tante.',
+      { tokens: ['besucht', 'Morgen', 'ihre Tante.', 'Lisa'] },
+    ),
+    makeExercise(
+      'untrenn-10',
+      'wordOrder',
+      'শব্দগুলো সাজিয়ে অবিচ্ছেদ্য ক্রিয়াযুক্ত একটি W-প্রশ্ন তৈরি করুন।',
+      'Build a W-question with verstehen.',
+      'Warum verstehst du mich nicht?',
+      'Warum (Pos 1) → verstehst (Pos 2, ganz) → du mich nicht? (Ende)।',
+      'Put Warum first, verstehst intact in position 2, followed by du mich nicht?.',
+      { tokens: ['du', 'Warum', 'nicht?', 'verstehst', 'mich'] },
+    ),
+  ],
+}
+
+
+const chapterTwenty: GrammarRule = {
+  id: 'a1-kapitel-20-negation-nicht-kein',
+  level: 'A1',
+  chapter: 'Kapitel 20',
+  category: 'Satzbau & Syntax',
+  titleDe: 'Negation: nicht vs. kein',
+  titleBn: 'অধ্যায় ২০: না-বোধক বাক্য — nicht বনাম kein-এর সম্পূর্ণ ব্যবহার',
+  titleEn: 'Negation in German: nicht vs. kein',
+  formula:
+    'ein / Nullartikel (আর্টিকেলহীন Noun) → kein(e/en/em/er) | বাকি সব (Verb, Adjektiv, Name, Pronomen, der/das/die, mein, Präposition) → nicht',
+  explanationBn: `জার্মান ভাষায় কোনো বাক্য বা তথ্যকে না-বোধক (Negative) করার দুটি প্রধান হাতিয়ার রয়েছে: **kein** এবং **nicht**। শিক্ষার্থীরা প্রায়ই গুলিয়ে ফেলেন কখন কোনটি ব্যবহার করতে হবে। এর সিদ্ধান্ত নেওয়ার নিয়মটি খুবই নির্দিষ্ট ও গাণিতিক:
+
+**১) কখন "kein" বসে? (শুধুমাত্র Noun-এর ক্ষেত্রে — ein ও Nullartikel):**
+• যে বিশেষ্যের (Noun) আগে ইতিবাচক বাক্যে অনির্দিষ্ট আর্টিকেল (**ein / eine / einen**) বসে, তাকে না করতে **kein / keine / keinen** বসে:
+  – Das ist **ein** Problem. → Das ist **kein** Problem.
+  – Ich habe **eine** Schwester. → Ich habe **keine** Schwester.
+  – Er kauft **einen** Tisch. → Er kauft **keinen** Tisch.
+• যে বিশেষ্যের আগে কোনো আর্টিকেলই বসে না (**Nullartikel**—যেমন: অগণনীয় বিশেষ্য Zeit, Geld, Milch, Hunger, Lust, কিংবা অনির্দিষ্ট বহুবচন Bücher, Freunde), তাদের না করতেও **kein** বসে:
+  – Ich habe Zeit. → Ich habe **keine** Zeit.
+  – Wir haben Geld. → Wir haben **kein** Geld.
+  – Das sind Fehler. → Das sind **keine** Fehler.
+• **ডেক্লিনেশন:** kein দেখতে এবং রূপান্তরে হুবহু **ein / mein**-এর মতো (Maskulin Akkusativ-এ **keinen**, Dativ-এ **keinem / keiner / keinen + n**)।
+
+**২) কখন "nicht" বসে? (বাকি সমস্ত ক্ষেত্রে!):**
+বিশেষ্য ছাড়া অন্য যেকোনো কিছু কিংবা নির্দিষ্ট বিশেষ্যকে না করতে চোখ বন্ধ করে **nicht** বসবে:
+• **সমগ্র কাজ বা ক্রিয়া (Verb):** Er schläft **nicht**. / Wir arbeiten heute **nicht**.
+• **বিশেষণ ও ক্রিয়াবিশেষণ (Adjektiv & Adverb):** Das Auto ist **nicht** schnell. / Ich koche **nicht** gern.
+• **নির্দিষ্ট আর্টিকেলযুক্ত Noun (der / die / das):** Das ist **nicht** der Chef. / Ich suche **nicht** das Handy.
+• **মালিকানাসূচক শব্দযুক্ত Noun (mein, dein, sein):** Das ist **nicht** meine Tasche.
+• **ব্যক্তির নাম বা সর্বনাম (Name & Pronomen):** Das ist **nicht** Anna. / Ich meine **nicht** dich.
+• **স্থান ও প্রিপোজিশন (Präpositionalphrase):** Wir wohnen **nicht** in Berlin. / Der Zug fährt **nicht** nach Köln.
+
+**৩) বাক্যে "nicht"-এর অবস্থান (Position von nicht):**
+• পুরো বাক্যকে না করতে সমাপিকা ক্রিয়ার পরে বাক্যের **একদম শেষে** nicht বসে: Er kommt heute **nicht**.
+• কিন্তু যদি বাক্যে কোনো **Adjektiv**, **Präpositionalphrase**, **বিচ্ছেদ্য Präfix**, অথবা **২য় Verb (Infinitiv/Partizip II)** থাকে—তবে nicht সবসময় **ঠিক তাদের আগে** গিয়ে বসে!
+  – Das Buch ist **nicht teuer**. (Adjektiv-এর আগে)
+  – Paul fährt **nicht nach Hause**. (Präposition-এর আগে)
+  – Der Zug kommt heute **nicht an**. (Präfix-এর আগে)
+  – Ich kann heute **nicht kommen**. (Infinitiv-এর আগে)`,
+  explanationEn:
+    'German negation uses either kein or nicht based on strict grammatical rules. Use kein (which declines identically to ein/mein) exclusively to negate nouns preceded by an indefinite article (ein/eine) or nouns with no article at all (Nullartikel, such as uncountable substances or plural nouns: keine Zeit, kein Geld, keine Freunde). Use nicht for every other element: verbs, adjectives, adverbs, proper names, pronouns, prepositional phrases, and nouns preceded by definite articles (der/die/das) or possessive articles (mein/dein). Regarding position, nicht stands at the end of simple main clauses (Er kommt heute nicht), but directly precedes adjectives (nicht teuer), prepositional phrases (nicht nach Berlin), separable prefixes (nicht an), and infinitive/participial verb brackets (nicht kommen).',
+  tables: [
+    {
+      title: 'kein বনাম nicht — কখন কোনটি ব্যবহার করবেন?',
+      headers: ['কী না-বোধক হচ্ছে?', 'কোন শব্দটি বসবে?', 'ইতিবাচক উদাহরণ', 'না-বোধক উদাহরণ'],
+      rows: [
+        ['Noun mit ein / eine', 'kein / keine', 'Das ist ein Tisch.', 'Das ist kein Tisch.'],
+        ['Noun ohne Artikel (Nullartikel)', 'kein / keine', 'Ich habe Hunger und Geld.', 'Ich habe keinen Hunger und kein Geld.'],
+        ['Noun mit Plural (ohne Artikel)', 'keine', 'Wir haben Fragen.', 'Wir haben keine Fragen.'],
+        ['Noun mit der / die / das', 'nicht', 'Das ist der Schlüssel von Paul.', 'Das ist nicht der Schlüssel von Paul.'],
+        ['Noun mit mein / dein (Possessiv)', 'nicht', 'Das ist meine Tasche.', 'Das ist nicht meine Tasche.'],
+        ['Verb (সমগ্র ক্রিয়া/কাজ)', 'nicht (Ende)', 'Er schläft heute.', 'Er schläft heute nicht.'],
+        ['Adjektiv / Adverb', 'nicht (davor)', 'Die Prüfung ist einfach.', 'Die Prüfung ist nicht einfach.'],
+        ['Präpositionalphrase (স্থান/দিক)', 'nicht (davor)', 'Sie wohnt in Berlin.', 'Sie wohnt nicht in Berlin.'],
+      ],
+    },
+    {
+      title: 'kein-এর ডেক্লিনেশন ছক (ein/mein-এর মতো)',
+      headers: ['Kasus', 'Maskulin (der)', 'Feminin (die)', 'Neutrum (das)', 'Plural (die)'],
+      rows: [
+        ['Nominativ', 'kein Mann', 'keine Frau', 'kein Kind', 'keine Kinder'],
+        ['Akkusativ', 'keinen Mann', 'keine Frau', 'kein Kind', 'keine Kinder'],
+        ['Dativ', 'keinem Mann', 'keiner Frau', 'keinem Kind', 'keinen Kindern (+ -n)'],
+      ],
+    },
+    {
+      title: 'চার ধরনের বাক্যে পজিশন চার্ট',
+      headers: ['Satztyp', 'Pos 1', 'Pos 2', 'Pos 3 / Mitte', 'Ende'],
+      rows: [
+        ['হ্যাঁ-বোধক', 'Paul', 'trinkt', 'jeden Morgen', 'ein Glas Milch.'],
+        ['না-বোধক (keine Zeit)', 'Ich', 'habe', 'heute leider', 'keine Zeit.'],
+        ['হ্যাঁ-না প্রশ্ন (nicht vor Adj)', 'Ist', 'das Hotel dort', 'wirklich nicht', 'teuer?'],
+        ['W-প্রশ্ন (keinen Akk)', 'Warum', 'kaufst', 'du heute', 'keinen Kaffee?'],
+      ],
+    },
+  ],
+  rulesBreakdownBn: [
+    '১-সেকেন্ডের ফিল্টার টেস্ট: যে শব্দটি না করতে চান তার দিকে তাকান। সেটি কি সাধারণ কোনো Noun যার আগে "ein" ছিল বা কোনো আর্টিকেল ছিল না? উত্তর "হ্যাঁ" হলে বসবে kein; অন্য যেকোনো কিছু হলে বসবে nicht!',
+    'der ও mein থাকলে ভুলেও kein নয়: "Das ist kein mein Auto" বা "Das ist kein der Lehrer" মারাত্মক ভুল! der বা mein থাকলেই চোখ বন্ধ করে "nicht" বসাবেন (nicht mein Auto, nicht der Lehrer)।',
+    'চৌকিদারের আগে nicht: বাক্যের শেষে যদি কোনো বিচ্ছেদ্য Präfix (auf, an, ab) বা মোডাল ভার্বের ২য় Infinitiv ক্রিয়া থাকে, তবে nicht তাদের ঠিক আগে বসবে—কখনোই শেষে নয় (nicht aufstehen, nicht anrufen, nicht essen)।',
+    'ডাবল নেগেটিভ নিষিদ্ধ: বাংলায় আমরা বলি "আমি কাউকেই কিছু বলি না", কিন্তু জার্মানে "Ich sage niemandem nichts nicht" বলা যাবে না—একটি বাক্যে একটিই না-বোধক শব্দ বসবে।',
+  ],
+  examTrapsBn: [
+    'Goethe A1-এর সবচেয়ে কমন ভুল: "Ich habe nicht Zeit." বা "Ich habe nicht Geld."—এটি একদম ভুল! Zeit ও Geld অগণনীয় বিশেষ্য (Nullartikel), তাই এদের না করতে অবশ্যই kein বসবে: "Ich habe **keine** Zeit.", "Ich habe **kein** Geld."।',
+    'nicht-এর ভুল পজিশন (Satzklammer ভেঙে ফেলা): "Ich kann schwimmen nicht." সম্পূর্ণ ভুল! মোডাল বাক্যে মূল ক্রিয়া একদম শেষে থাকে এবং nicht তার আগে বসে: "Ich kann **nicht schwimmen**."।',
+    'Akkusativ Maskulin-এ -en ভুলে যাওয়া: ভুল: "Ich trinke kein Kaffee." বা "Er hat kein Schlüssel."। der Kaffee এবং der Schlüssel পুংলিঙ্গ Akkusativ হওয়ায় সঠিক হলো: "Ich trinke **keinen** Kaffee.", "Er hat **keinen** Schlüssel."।',
+    'Ja / Nein / Doch-এর সাথে সংযোগ: মনে রাখবেন, প্রশ্নের ভেতরে nicht বা kein থাকলেই সেটি নেগেটিভ প্রশ্ন—যার উত্তরে হ্যাঁ বলতে হলে Ja নয়, **Doch** বলতে হয়!',
+  ],
+  examples: [
+    makeExample(
+      'affirmative',
+      'Paul trinkt jeden Morgen ein Glas Milch.',
+      'পাউল ট্রিঙ্কট ইয়েডেন মর্গেন আইন গ্লাস মিলখ।',
+      'Paul drinks a glass of milk every morning.',
+      'পল প্রতিদিন সকালে এক গ্লাস দুধ পান করে।',
+      'Paul',
+      'trinkt',
+      'jeden Morgen',
+      'ein Glas Milch.',
+    ),
+    makeExample(
+      'affirmative',
+      'Das neue Auto von Thomas ist sehr modern.',
+      'দাস নয় অটো ফন টমাস ইস্ট জেয়ার মোডের্ন।',
+      'Thomas new car is very modern.',
+      'টমাসের নতুন গাড়িটি খুব আধুনিক।',
+      'Das neue Auto von Thomas',
+      'ist',
+      '',
+      'sehr modern.',
+    ),
+    makeExample(
+      'affirmative',
+      'Wir wohnen seit zwei Jahren in Berlin.',
+      'ভিয়ার ভোনেন জাইট ৎসভায় ইয়াহরেন ইন বেরলিন।',
+      'We have been living in Berlin for two years.',
+      'আমরা দুই বছর ধরে বার্লিনে বসবাস করছি।',
+      'Wir',
+      'wohnen',
+      'seit zwei Jahren',
+      'in Berlin.',
+    ),
+    makeExample(
+      'affirmative',
+      'Ich habe heute genug Zeit für einen Spaziergang.',
+      'ইখ হাবে হয়টে গেনুগ ৎসাইট ফ্যুআর আইনেন শ্পাৎসিরগাং।',
+      'I have enough time for a walk today.',
+      'আজ আমার হাঁটার জন্য যথেষ্ট সময় আছে।',
+      'Ich',
+      'habe',
+      'heute genug Zeit',
+      'für einen Spaziergang.',
+    ),
+    makeExample(
+      'negative',
+      'Ich habe heute leider gar keine Zeit für dich.',
+      'ইখ হাবে হয়টে লাইডার গার কাইনে ৎসাইট ফ্যুআর দিখ।',
+      'Unfortunately I have no time at all for you today.',
+      'দুঃখিত, আজ তোমার জন্য আমার একেবারেই সময় নেই।',
+      'Ich',
+      'habe',
+      'heute leider gar keine Zeit',
+      'für dich.',
+    ),
+    makeExample(
+      'negative',
+      'Dieses alte Buch ist überhaupt nicht interessant.',
+      'ডিজেস আল্টে বুখ ইস্ট উ্যবারহাউপট নিখট ইন্টারেসান্ট।',
+      'This old book is not interesting at all.',
+      'এই পুরোনো বইটি মোটেও আকর্ষণীয় নয়।',
+      'Dieses alte Buch',
+      'ist',
+      'überhaupt nicht',
+      'interessant.',
+    ),
+    makeExample(
+      'negative',
+      'Das ist nicht mein Autoschlüssel auf dem Tisch.',
+      'দাস ইস্ট নিখট মাইন আউটোশ্ল্যুসেল আউফ ডেম টিশ।',
+      'That is not my car key on the table.',
+      'টেবিলের ওপর রাখা চাবিটি আমার গাড়ির চাবি নয়।',
+      'Das',
+      'ist',
+      'nicht mein Autoschlüssel',
+      'auf dem Tisch.',
+    ),
+    makeExample(
+      'negative',
+      'Der Deutschkurs findet heute Abend leider nicht statt.',
+      'ডেয়ার ডয়চকুর্স ফিন্ডেট হয়টে আবেন্ট লাইডার নিখট শ্টাট।',
+      'Unfortunately the German course is not taking place tonight.',
+      'দুঃখিত, আজ সন্ধ্যায় জার্মান কোর্সটি অনুষ্ঠিত হচ্ছে না।',
+      'Der Deutschkurs',
+      'findet',
+      'heute Abend leider nicht',
+      'statt.',
+    ),
+    makeExample(
+      'yesNoQuestion',
+      'Hast du heute gar kein Geld dabei?',
+      'হাস্ট দু হয়টে গার কাইন গেল্ট ডাবাই?',
+      'Do you have no money with you at all today?',
+      'তোমার সাথে কি আজ একেবারেই কোনো টাকা নেই?',
+      'Hast',
+      'du',
+      'heute gar kein Geld',
+      'dabei?',
+    ),
+    makeExample(
+      'yesNoQuestion',
+      'Kommst du heute Abend wirklich nicht zur Party?',
+      'কমস্ট দু হয়টে আবেন্ট ভির্ক্লিখ নিখট ৎসুর পার্টি?',
+      'Are you really not coming to the party tonight?',
+      'তুমি কি আজ সন্ধ্যায় সত্যিই পার্টিতে আসছো না?',
+      'Kommst',
+      'du',
+      'heute Abend wirklich nicht',
+      'zur Party?',
+    ),
+    makeExample(
+      'yesNoQuestion',
+      'Ist das Hotel dort im Zentrum wirklich nicht teuer?',
+      'ইস্ট দাস হোটেল ডর্ট ইম ৎসেন্ট্রুম ভির্ক্লিখ নিখট টয়ার?',
+      'Is the hotel there in the city center really not expensive?',
+      'শহরের কেন্দ্রের ওই হোটেলটি কি সত্যিই দামি নয়?',
+      'Ist',
+      'das Hotel dort im Zentrum',
+      'wirklich nicht',
+      'teuer?',
+    ),
+    makeExample(
+      'yesNoQuestion',
+      'Schmeckt dem Kind die Gemüsesuppe nicht?',
+      'শ্মেকট ডেম কিন্ট ডি গেম্যউজেজুপে নিখট?',
+      'Does the child not like the vegetable soup?',
+      'সবজির স্যুপটি কি শিশুটির কাছে সুস্বাদু লাগছে না?',
+      'Schmeckt',
+      'dem Kind',
+      'die Gemüsesuppe',
+      'nicht?',
+    ),
+    makeExample(
+      'wQuestion',
+      'Warum kaufst du heute keinen frischen Kaffee?',
+      'ভারুম কাউফস্ট দু হয়টে কাইনেন ফ্রিশেন কাফে?',
+      'Why are you not buying fresh coffee today?',
+      'তুমি আজ তাজা কফি কিনছো না কেন?',
+      'Warum',
+      'kaufst',
+      'du heute',
+      'keinen frischen Kaffee?',
+    ),
+    makeExample(
+      'wQuestion',
+      'Warum antwortet der Student dem Lehrer heute nicht?',
+      'ভারুম আন্টভোর্টেট ডেয়ার শ্টুডেন্ট ডেম লেয়ারার হয়টে নিখট?',
+      'Why does the student not answer the teacher today?',
+      'ছাত্রটি আজ শিক্ষককে উত্তর দিচ্ছে না কেন?',
+      'Warum',
+      'antwortet',
+      'der Student dem Lehrer heute',
+      'nicht?',
+    ),
+    makeExample(
+      'wQuestion',
+      'Wo wohnst du eigentlich nicht so gern?',
+      'ভো ভোন্টস দু আইগেন্টলিখ নিখট জো গের্ন?',
+      'Where do you actually not like living so much?',
+      'আসলে কোথায় তোমার থাকতে তেমন ভালো লাগে না?',
+      'Wo',
+      'wohnst',
+      'du eigentlich',
+      'nicht so gern?',
+    ),
+  ],
+  exercises: [
+    makeExercise(
+      'neg-01',
+      'fillBlank',
+      'অগণনীয় বিশেষ্য (Zeit - Nullartikel)-কে না করতে সঠিক শব্দটি বসান।',
+      'Ich habe heute leider ___ Zeit für dich.',
+      'keine',
+      'Zeit হলো স্ত্রীলিঙ্গ অগণনীয় বিশেষ্য (die Zeit), তাই আর্টিকেল ছাড়া বসায় না করতে keine বসে।',
+      'Zeit is an uncountable feminine noun without an article, negated with keine.',
+      { choices: ['keine', 'nicht', 'kein'] },
+    ),
+    makeExercise(
+      'neg-02',
+      'fillBlank',
+      'বিশেষণকে (teuer) না করতে সঠিক শব্দটি বেছে নিন।',
+      'Die neue Tasche ist ___ teuer.',
+      'nicht',
+      'যেকোনো বিশেষণ (Adjektiv)-কে না-বোধক করতে সবসময় nicht বসে (কখনোই kein নয়)।',
+      'Adjectives are negated with nicht, never kein: nicht teuer.',
+      { choices: ['nicht', 'kein', 'keine'] },
+    ),
+    makeExercise(
+      'neg-03',
+      'fillBlank',
+      'Maskulin Akkusativ বিশেষ্যকে না করতে সঠিক রূপটি বেছে নিন।',
+      'Ich möchte heute ___ Apfel essen. (der Apfel)',
+      'keinen',
+      'der Apfel হলো পুংলিঙ্গ Akkusativ कर्म, তাই kein বদলে keinen Apfel হবে।',
+      'Der Apfel is masculine Accusative, requiring keinen Apfel.',
+      { choices: ['keinen', 'kein', 'nicht'] },
+    ),
+    makeExercise(
+      'neg-04',
+      'fillBlank',
+      'স্থানবাচক প্রিপোজিশনাল ফ্রেজকে (in Berlin) না করতে কী বসবে?',
+      'Mein Bruder wohnt ___ in Berlin, sondern in München.',
+      'nicht',
+      'প্রিপোজিশনাল ফ্রেজের (in Berlin) আগে সবসময় nicht বসে।',
+      'Prepositional phrases indicating location are negated with nicht placed directly before them.',
+      { choices: ['nicht', 'kein', 'keine'] },
+    ),
+    makeExercise(
+      'neg-05',
+      'transform',
+      'অনির্দিষ্ট আর্টিকেলযুক্ত বাক্যটিকে না-বোধক করুন।',
+      'Das ist ein Problem. → negativ',
+      'Das ist kein Problem.',
+      'ein Problem-এর না-বোধক রূপ হলো kein Problem।',
+      'Negate ein Problem with kein Problem.',
+      {
+        choices: [
+          'Das ist kein Problem.',
+          'Das ist nicht ein Problem.',
+          'Das ist nicht Problem.',
+        ],
+      },
+    ),
+    makeExercise(
+      'neg-06',
+      'transform',
+      'মালিকানাসূচক শব্দযুক্ত (meine Tasche) বাক্যটিকে না-বোধক করুন।',
+      'Das ist meine Tasche. → negativ',
+      'Das ist nicht meine Tasche.',
+      'Possessivartikel (meine)-এর আগে কখনোই kein বসে না; সবসময় nicht meine Tasche বসে।',
+      'Possessive articles are negated by placing nicht directly in front: nicht meine Tasche.',
+      {
+        choices: [
+          'Das ist nicht meine Tasche.',
+          'Das ist keine meine Tasche.',
+          'Das ist kein meine Tasche.',
+        ],
+      },
+    ),
+    makeExercise(
+      'neg-07',
+      'transform',
+      'সাধারণ সমাপিকা ক্রিয়াযুক্ত বাক্যটিকে না-বোধক করুন।',
+      'Er kommt heute zum Kurs. → negativ',
+      'Er kommt heute nicht zum Kurs.',
+      'স্থান/প্রিপোজিশনাল ফ্রেজের (zum Kurs) ঠিক আগে nicht বসে।',
+      'Place nicht right before the prepositional direction phrase zum Kurs.',
+      {
+        choices: [
+          'Er kommt heute nicht zum Kurs.',
+          'Er kommt heute zum Kurs nicht.',
+          'Er nicht kommt heute zum Kurs.',
+        ],
+      },
+    ),
+    makeExercise(
+      'neg-08',
+      'wordOrder',
+      'শব্দগুলো সাজিয়ে kein-যুক্ত একটি সঠিক বাক্য তৈরি করুন।',
+      'Build a negative sentence with kein.',
+      'Paul hat heute leider kein Geld.',
+      'Paul (Pos 1) → hat (Pos 2) → heute leider kein (Pos 3) → Geld. (Ende)।',
+      'Place Paul first, hat second, heute leider kein in the middle, and Geld. at the end.',
+      { tokens: ['kein', 'hat', 'Paul', 'heute leider', 'Geld.'] },
+    ),
+    makeExercise(
+      'neg-09',
+      'wordOrder',
+      'শব্দগুলো সাজিয়ে nicht-যুক্ত সঠিক বাক্য তৈরি করুন।',
+      'Build a sentence negating an adjective.',
+      'Das Handy ist leider nicht neu.',
+      'Das Handy (Pos 1) → ist (Pos 2) → leider nicht (Pos 3) → neu. (Ende)।',
+      'Keep ist in position 2, followed by leider nicht and the predicate adjective neu.',
+      { tokens: ['nicht', 'Das Handy', 'neu.', 'ist', 'leider'] },
+    ),
+    makeExercise(
+      'neg-10',
+      'wordOrder',
+      'শব্দগুলো সাজিয়ে একটি না-বোধক W-প্রশ্ন তৈরি করুন।',
+      'Build a negative W-question.',
+      'Warum fährst du heute nicht mit dem Zug?',
+      'Warum (Pos 1) → fährst (Pos 2) → du heute nicht (Pos 3) → mit dem Zug? (Ende)।',
+      'Put Warum first, fährst second, du heute nicht in the middle, and mit dem Zug? at the end.',
+      { tokens: ['fährst', 'nicht', 'Warum', 'du heute', 'mit dem Zug?'] },
+    ),
+  ],
+}
+
 export const kapitel16_20Grammar: GrammarRule[] = [
     chapterSixteen,
     chapterSeventeen,
-    //chapterEighteen,
-    //chapterNineteen,
-    //chapterTwenty
+    chapterEighteen,
+    chapterNineteen,
+    chapterTwenty
 
 
 ]

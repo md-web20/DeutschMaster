@@ -6,9 +6,8 @@ const UI_LANG_USER_CHOICE_KEY = 'deutschmaster.uiLang.userChoice.v1'
 
 export function loadUiLang(): UiLang {
   const saved = window.localStorage.getItem(UI_LANG_STORAGE_KEY)
-  if (saved === 'en' && window.localStorage.getItem(UI_LANG_USER_CHOICE_KEY) !== 'true') return 'both'
   if (saved === 'bn' || saved === 'en' || saved === 'both') return saved
-  return 'both'
+  return 'en'
 }
 
 export function saveUiLang(lang: UiLang): void {

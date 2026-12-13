@@ -13,10 +13,10 @@ type DashboardProps = {
 const modules = [
   { key: 'vocab', en: 'Vocabulary', bn: 'শব্দভাণ্ডার', icon: BookOpen, color: 'violet', tab: 'Vocabulary' as const },
   { key: 'grammar', en: 'Grammar', bn: 'ব্যাকরণ', icon: CircleHelp, color: 'blue', tab: 'Grammar' as const },
-  { key: 'lesen', en: 'Lesen', bn: 'পড়া', icon: BookOpen, color: 'green', tab: 'Lesen' as const },
-  { key: 'hoeren', en: 'Hören', bn: 'শোনা', icon: Headphones, color: 'amber', tab: 'Hören' as const },
-  { key: 'schreiben', en: 'Schreiben', bn: 'লেখা', icon: PenLine, color: 'rose', tab: 'Schreiben' as const },
-  { key: 'sprechen', en: 'Sprechen', bn: 'কথা বলা', icon: Mic2, color: 'teal', tab: 'Sprechen' as const },
+  { key: 'lesen', en: 'Reading', bn: 'পড়া', icon: BookOpen, color: 'green', tab: 'Lesen' as const },
+  { key: 'hoeren', en: 'Listening', bn: 'শোনা', icon: Headphones, color: 'amber', tab: 'Hören' as const },
+  { key: 'schreiben', en: 'Writing', bn: 'লেখা', icon: PenLine, color: 'rose', tab: 'Schreiben' as const },
+  { key: 'sprechen', en: 'Speaking', bn: 'কথা বলা', icon: Mic2, color: 'teal', tab: 'Sprechen' as const },
 ]
 
 function copy(lang: UiLang, en: string, bn: string): string {
@@ -43,7 +43,7 @@ export function Dashboard({ lang, progress, vocabulary, onNavigate }: DashboardP
       <section className="welcome-row">
         <div>
           <div className="eyebrow"><span className="eyebrow-dot" />{copy(lang, 'YOUR PERSONAL GERMAN STUDY SPACE', 'আপনার ব্যক্তিগত জার্মান শেখার জায়গা')}</div>
-          <h1>{copy(lang, 'Guten Tag, learner', 'শুভদিন, শিক্ষার্থী')} <span>✦</span></h1>
+          <h1>{copy(lang, 'Hello, learner', 'শুভদিন, শিক্ষার্থী')} <span>✦</span></h1>
           <p className="welcome-subtitle">{copy(lang, 'Small steps every day. One confident B1 at a time.', 'প্রতিদিন একটু করে। আত্মবিশ্বাসী B1-এর পথে।')}</p>
         </div>
         <div className="study-date-card"><span className="date-icon">◷</span><div><small>{copy(lang, 'YOUR B1 JOURNEY', 'আপনার B1 যাত্রা')}</small><strong>07 <span>DEC</span> 2026</strong><em>{copy(lang, 'Study start date', 'শেখা শুরুর তারিখ')}</em></div></div>
@@ -82,18 +82,18 @@ export function Dashboard({ lang, progress, vocabulary, onNavigate }: DashboardP
 
       <section className="modelltest-dashboard card">
         <div className="modelltest-dashboard-heading">
-          <div><span className="section-kicker">{copy(lang, 'FINAL EXAM PRACTICE', 'চূড়ান্ত পরীক্ষার অনুশীলন')}</span><h2>{copy(lang, 'Modelltest History', 'মডেল পরীক্ষার ইতিহাস')}</h2></div>
+          <div><span className="section-kicker">{copy(lang, 'FINAL EXAM PRACTICE', 'চূড়ান্ত পরীক্ষার অনুশীলন')}</span><h2>{copy(lang, 'Mock Test History', 'মডেল পরীক্ষার ইতিহাস')}</h2></div>
           <button type="button" className="quiet-button" onClick={() => onNavigate('Modelltest')}>{copy(lang, 'Open simulator', 'সিমুলেটর খুলুন')} <ArrowRight size={14} /></button>
         </div>
         {progress.modelltestHistory.length === 0 ? (
-          <p className="modelltest-dashboard-empty">{copy(lang, 'No attempts yet. Complete a timed Modelltest to save your result here.', 'এখনো কোনো চেষ্টা নেই। সময় ধরে মডেল পরীক্ষা শেষ করলে ফল এখানে সংরক্ষিত হবে।')}</p>
+          <p className="modelltest-dashboard-empty">{copy(lang, 'No attempts yet. Complete a timed mock test to save your result here.', 'এখনো কোনো চেষ্টা নেই। সময় ধরে মডেল পরীক্ষা শেষ করলে ফল এখানে সংরক্ষিত হবে।')}</p>
         ) : (
           <div className="modelltest-history-list">
             {[...progress.modelltestHistory].reverse().map((attempt) => (
               <article className="modelltest-history-item" key={attempt.id}>
                 <div><strong>{attempt.title}</strong><span>{new Date(attempt.completedAt).toLocaleDateString()}</span></div>
-                <span className={attempt.passed ? 'modelltest-pass' : 'modelltest-fail'}>{attempt.score} / 100 · {attempt.passed ? copy(lang, 'Bestanden ✅', 'পাস ✅') : copy(lang, 'Nicht bestanden ❌', 'পাস হয়নি ❌')}</span>
-                <small>Lesen {attempt.moduleScores.lesen}/25 · Hören {attempt.moduleScores.hoeren}/25 · Schreiben {attempt.moduleScores.schreiben}/25 · Sprechen {attempt.moduleScores.sprechen}/25</small>
+                <span className={attempt.passed ? 'modelltest-pass' : 'modelltest-fail'}>{attempt.score} / 100 · {attempt.passed ? copy(lang, 'Passed ✅', 'পাস ✅') : copy(lang, 'Not passed ❌', 'পাস হয়নি ❌')}</span>
+                <small>{copy(lang, 'Reading', 'পড়া')} {attempt.moduleScores.lesen}/25 · {copy(lang, 'Listening', 'শোনা')} {attempt.moduleScores.hoeren}/25 · {copy(lang, 'Writing', 'লেখা')} {attempt.moduleScores.schreiben}/25 · {copy(lang, 'Speaking', 'কথা বলা')} {attempt.moduleScores.sprechen}/25</small>
               </article>
             ))}
           </div>

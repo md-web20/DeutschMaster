@@ -25,10 +25,13 @@ export type ModuleQuestion = {
   synonym: string
   xrayEn: string
   xrayBn: string
+  distractorTrap?: BilingualText
+  evidenceSnippet?: string
 }
 
 export type ReadingExercise = {
   id: string
+  lessonNumber?: number
   part: 1 | 2 | 3 | 4 | 5
   level: LearningLevel
   title: string
@@ -37,6 +40,7 @@ export type ReadingExercise = {
   passage: string
   questions: ModuleQuestion[]
   glossary: Record<string, GlossaryEntry>
+  strategyTip?: BilingualText
 }
 
 export type ListeningLine = {
@@ -50,6 +54,7 @@ export type ListeningQuestion = ModuleQuestion & {
 
 export type ListeningExercise = {
   id: string
+  lessonNumber?: number
   part: 1 | 2 | 3 | 4
   level: LearningLevel
   title: string
@@ -59,6 +64,20 @@ export type ListeningExercise = {
   dialogue: ListeningLine[]
   questions: ListeningQuestion[]
   glossary: Record<string, GlossaryEntry>
+  strategyTip?: BilingualText
+}
+
+export type TaskGuideStep = {
+  stepTitle: BilingualText
+  instruction: BilingualText
+  starterPhrase?: string
+}
+
+export type SpeakingTask = {
+  lessonNumber?: number
+  stepByStepGuide?: TaskGuideStep[]
+  mustInclude?: BilingualText[]
+  avoidMistakes?: BilingualText[]
 }
 
 export type WritingPhrase = {
@@ -71,6 +90,7 @@ export type WritingPhrase = {
 
 export type WritingTask = {
   id: string
+  lessonNumber?: number
   part: 1 | 2 | 3
   level: LearningLevel
   title: string
@@ -83,6 +103,9 @@ export type WritingTask = {
   maxWords: number
   modelAnswer: string
   modelTranslation: BilingualText
+  stepByStepGuide?: TaskGuideStep[]
+  mustInclude?: BilingualText[]
+  avoidMistakes?: BilingualText[]
 }
 
 export type SpeakingPhrase = {
@@ -107,7 +130,7 @@ export type PlanningStep = {
   }[]
 }
 
-export type PlanningTask = {
+export type PlanningTask = SpeakingTask & {
   id: string
   level: LearningLevel
   title: string
@@ -127,7 +150,7 @@ export type PresentationSlide = {
   }[]
 }
 
-export type PresentationTopic = {
+export type PresentationTopic = SpeakingTask & {
   id: string
   level: LearningLevel
   title: string
@@ -135,9 +158,14 @@ export type PresentationTopic = {
   slides: PresentationSlide[]
 }
 
-export type DiscussionPrompt = {
+export type DiscussionPrompt = SpeakingTask & {
   id: string
   level: LearningLevel
   prompt: BilingualText
   sampleAnswer: SpeakingPhrase
 }
+
+export type SpeakingTaskItem =
+  | { kind: 'planning'; lessonNumber: number; task: PlanningTask }
+  | { kind: 'presentation'; lessonNumber: number; task: PresentationTopic }
+  | { kind: 'discussion'; lessonNumber: number; task: DiscussionPrompt }

@@ -93,6 +93,15 @@ function chapterNumber(chapter: string): number {
   return Number(chapter.match(/\d+/)?.[0] ?? 0)
 }
 
+function chapterLabel(lang: UiLang, chapter: string): string {
+  return lang === 'en' ? chapter.replace(/^Kapitel\b/, 'Chapter') : chapter
+}
+
+function tableContainsBengali(table: NonNullable<GrammarRule['tables']>[number]): boolean {
+  const content = [table.title, ...table.headers, ...table.rows.flat()]
+  return content.some((value) => /[\u0980-\u09FF]/.test(value))
+}
+
 export function GrammarSection({ lang, progress, onProgressChange }: GrammarSectionProps) {
   const [activeId, setActiveId] = useState(grammarRules[0]?.id ?? '')
   const [chapter, setChapter] = useState('All')
@@ -133,6 +142,8 @@ export function GrammarSection({ lang, progress, onProgressChange }: GrammarSect
     && normalizedAnswer(exerciseResponse(exercise, quizAnswers, quizTokenOrders)) === normalizedAnswer(exercise.answer)
   )).length
   const visibleExamples = activeRule?.examples.filter((example) => exampleFilter === 'all' || example.kind === exampleFilter) ?? []
+  const visibleTables = activeRule?.tables?.filter((table) => lang !== 'en' || !tableContainsBengali(table)) ?? []
+  const hiddenBengaliTables = (activeRule?.tables?.length ?? 0) - visibleTables.length
 
   function resetQuiz() {
     setQuizIndex(0)
@@ -244,7 +255,7 @@ export function GrammarSection({ lang, progress, onProgressChange }: GrammarSect
       <section className="module-heading">
         <div>
           <div className="eyebrow"><span className="eyebrow-dot" />{bilingual(lang, 'THE GRAMMAR LAB', 'ব্যাকরণ অনুশীলনাগার')}</div>
-          <h1>{bilingual(lang, 'Grammatik', 'ব্যাকরণ')}<span className="heading-period">.</span></h1>
+          <h1>{bilingual(lang, 'Grammar', 'ব্যাকরণ')}<span className="heading-period">.</span></h1>
           <p>{bilingual(lang, 'Clear rules, useful examples, and practice that sticks.', 'সহজ নিয়ম, দরকারি উদাহরণ ও মনে রাখার মতো অনুশীলন।')}</p>
         </div>
         <div className="module-count-card"><CircleHelp size={17} /><strong>{grammarRules.length}</strong><span>{bilingual(lang, 'core topics', 'টি মূল বিষয়')}</span></div>
@@ -260,7 +271,7 @@ export function GrammarSection({ lang, progress, onProgressChange }: GrammarSect
           {chapterOptions.map((item) => {
             const completion = chapterCompletion(item)
             const badge = completion.total ? ` · ✓ ${completion.done}/${completion.total}` : ''
-            return <option value={item} key={item}>{item}{badge}</option>
+            return <option value={item} key={item}>{chapterLabel(lang, item)}{badge}</option>
           })}
         </select>
       </label>
@@ -269,7 +280,7 @@ export function GrammarSection({ lang, progress, onProgressChange }: GrammarSect
         {filteredRules.map((rule) => (
           <button type="button" key={rule.id} className={`grammar-topic ${activeRule?.id === rule.id ? 'active' : ''}`} onClick={() => selectRule(rule)}>
             <span className="grammar-topic-level">{rule.level}</span>
-            {rule.chapter && <span className="grammar-topic-level">{rule.chapter}</span>}
+            {rule.chapter && <span className="grammar-topic-level">{chapterLabel(lang, rule.chapter)}</span>}
             <span>{bilingual(lang, rule.titleEn, rule.titleBn)}</span>
             {progress.completedGrammarRules?.[rule.id] && <span className="grammar-completion-badge">✓</span>}
           </button>
@@ -282,7 +293,7 @@ export function GrammarSection({ lang, progress, onProgressChange }: GrammarSect
           <section className="grammar-lesson card">
             <div className="grammar-lesson-header">
               <div><span className="section-kicker">{activeRule.level} · {bilingual(lang, 'GRAMMAR NOTE', 'ব্যাকরণ নোট')}</span><h2>{learningText(lang, activeRule.titleEn, activeRule.titleBn)}</h2></div>
-              <span className="grammar-level-pill">{activeRule.level} · {activeRule.chapter}</span>
+              <span className="grammar-level-pill">{activeRule.level} · {chapterLabel(lang, activeRule.chapter)}</span>
             </div>
 
             <section className="grammar-content-section">
@@ -292,9 +303,9 @@ export function GrammarSection({ lang, progress, onProgressChange }: GrammarSect
                 {lang !== 'bn' && <p lang="en">{activeRule.explanationEn}</p>}
                 {lang !== 'en' && <p lang="bn">{activeRule.explanationBn}</p>}
               </div>
-              {activeRule.tables && activeRule.tables.length > 0 && (
+              {visibleTables.length > 0 && (
                 <div className="grammar-tables">
-                  {activeRule.tables.map((table, tableIndex) => (
+                  {visibleTables.map((table, tableIndex) => (
                     <section className="grammar-table-card" key={`${activeRule.id}-table-${tableIndex}`}>
                       <h3>{table.title}</h3>
                       <div className="grammar-table-scroll">
@@ -309,13 +320,14 @@ export function GrammarSection({ lang, progress, onProgressChange }: GrammarSect
                   ))}
                 </div>
               )}
-              {activeRule.rulesBreakdownBn.length > 0 && (
+              {hiddenBengaliTables > 0 && <p className="chapter-empty-note">{bilingual(lang, `${hiddenBengaliTables} reference table(s) are available in Bengali only.`, `${hiddenBengaliTables}টি রেফারেন্স টেবিল শুধু বাংলায় পাওয়া যায়।`)}</p>}
+              {lang !== 'en' && activeRule.rulesBreakdownBn.length > 0 && (
                 <section className="grammar-breakdown" lang="bn">
                   <h3>{bilingual(lang, 'Rule breakdown', 'নিয়মের বিস্তারিত')}</h3>
                   <ul>{activeRule.rulesBreakdownBn.map((rule, index) => <li key={`${index}-${rule}`}><Check size={16} aria-hidden="true" /><span>{rule}</span></li>)}</ul>
                 </section>
               )}
-              {activeRule.examTrapsBn.length > 0 && (
+              {lang !== 'en' && activeRule.examTrapsBn.length > 0 && (
                 <aside className="grammar-exam-alert" lang="bn">
                   <h3><span aria-hidden="true">⚠️</span>{bilingual(lang, 'Goethe Exam Alert', 'গ্যোটে পরীক্ষার সতর্কতা')}</h3>
                   <ul>{activeRule.examTrapsBn.map((trap, index) => <li key={`${index}-${trap}`}>{trap}</li>)}</ul>
@@ -344,12 +356,12 @@ export function GrammarSection({ lang, progress, onProgressChange }: GrammarSect
                       <p lang="de">{example.german}</p>
                       <button type="button" className="grammar-audio" onClick={() => speakGerman(example.german)} aria-label={bilingual(lang, `Listen to ${example.german}`, `${example.german} শুনুন`)}><Volume2 size={15} /></button>
                     </div>
-                    <span className="pronunciation-pill" lang="bn">🗣️ {bilingual(lang, 'Pronunciation', 'উচ্চারণ')}: {example.pronunciationBn}</span>
+                    {lang !== 'en' && <span className="pronunciation-pill" lang="bn">🗣️ {bilingual(lang, 'Pronunciation', 'উচ্চারণ')}: {example.pronunciationBn}</span>}
                     <div className="grammar-example-meanings">
                       <span lang="en"><b>{bilingual(lang, 'English meaning', 'ইংরেজি অর্থ')}:</b> {example.meaningEn}</span>
-                      <span lang="bn"><b>{bilingual(lang, 'Bangla meaning', 'বাংলা অর্থ')}:</b> {example.meaningBn}</span>
+                      {lang !== 'en' && <span lang="bn"><b>{bilingual(lang, 'Bangla meaning', 'বাংলা অর্থ')}:</b> {example.meaningBn}</span>}
                     </div>
-                    {example.noteBn && <p className="grammar-example-note" lang="bn">{example.noteBn}</p>}
+                    {lang !== 'en' && example.noteBn && <p className="grammar-example-note" lang="bn">{example.noteBn}</p>}
                     {positionChartEnabled && (example.positionGrid ? (
                       <div className="grammar-position-grid" aria-label={bilingual(lang, 'Four sentence positions', 'চারটি বাক্য পজিশন')}>
                         {([
