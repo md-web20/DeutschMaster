@@ -1940,8 +1940,8 @@ const chapterTwentyFive: GrammarRule = {
 export const kapitel21_25Grammar: GrammarRule[] = [
      
     chapterTwentyOne,
-    chapterTwentyTwo
-    //chapterTwentyThree,
-    //chapterTwentyFour,
-    //chapterTwentyFive
+    chapterTwentyTwo,
+    chapterTwentyThree,
+    chapterTwentyFour,
+    chapterTwentyFive
 ]

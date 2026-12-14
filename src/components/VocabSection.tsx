@@ -15,6 +15,7 @@ type VocabSectionProps = {
 
 type StudyMode = 'browse' | 'flashcards' | 'typing' | 'quick-revision'
 
+const vocabularyPageSize = 60
 const categories: VocabCategory[] = VOCAB_CATEGORY_META.map(({ id }) => id)
 const categoryGroups = (['themen', 'grundlagen'] as const).map((group) => ({
   id: group,
@@ -104,6 +105,7 @@ export function VocabSection({ lang, progress, vocabulary, onProgressChange }: V
   const [coreOnly, setCoreOnly] = useState(false)
   const [importanceFilter, setImportanceFilter] = useState<'all' | 'high' | 'medium' | 'basic'>('all')
   const [srsFilter, setSrsFilter] = useState<'all' | 'new' | 'learning' | 'mastered'>('all')
+  const [visibleItemCount, setVisibleItemCount] = useState(vocabularyPageSize)
   const [flashIndex, setFlashIndex] = useState(0)
   const [flipped, setFlipped] = useState(false)
   const [typingIndex, setTypingIndex] = useState(0)
@@ -133,6 +135,7 @@ export function VocabSection({ lang, progress, vocabulary, onProgressChange }: V
       && (importanceFilter === 'all' || importanceOf(item) === importanceFilter)
       && (srsFilter === 'all' || status === srsFilter)
   }), [category, chapter, coreOnly, importanceFilter, level, progress.srs, search, srsFilter, vocabulary])
+  const visibleFiltered = useMemo(() => filtered.slice(0, visibleItemCount), [filtered, visibleItemCount])
 
   const flashcards = useMemo(() => filtered.filter((item) => (progress.srs[item.id] ?? 'new') !== 'mastered'), [filtered, progress.srs])
   const flashItem = flashcards.length ? flashcards[flashIndex % flashcards.length] : undefined
@@ -172,6 +175,7 @@ export function VocabSection({ lang, progress, vocabulary, onProgressChange }: V
 
   function resetStudy() {
     if (quickReviewing) stopQuickRevision()
+    setVisibleItemCount(vocabularyPageSize)
     setFlashIndex(0)
     setFlipped(false)
     setTypingIndex(0)
@@ -316,6 +320,7 @@ export function VocabSection({ lang, progress, vocabulary, onProgressChange }: V
         return
       }
       index += 1
+      setVisibleItemCount((count) => Math.max(count, index + vocabularyPageSize))
       setQuickActiveWordId(item.id)
       speakWordWithMode(item, 'normal', playNext, reviewVoiceMode, 1500)
     }
@@ -412,7 +417,7 @@ export function VocabSection({ lang, progress, vocabulary, onProgressChange }: V
           <div className="browse-meta"><div className="srs-filters">{(['all', 'new', 'learning', 'mastered'] as const).map((filter) => <button key={filter} type="button" className={srsFilter === filter ? 'active' : ''} onClick={() => { resetStudy(); setSrsFilter(filter) }}>{filter === 'all' ? copy(lang, 'All', 'সব') : filter === 'new' ? copy(lang, 'New', 'নতুন') : filter === 'learning' ? copy(lang, 'Learning', 'শিখছি') : copy(lang, 'Mastered', 'আয়ত্ত')}</button>)}</div><span className="result-count">{filtered.length} {copy(lang, 'words', 'টি শব্দ')}</span><div className="auto-listen-actions">{autoListening ? <button type="button" className="secondary-button" onClick={stopAutoListen}><Square size={13} />{copy(lang, 'Stop auto-listen', 'শোনা থামান')}</button> : <button type="button" className="primary-button" onClick={playAllFiltered} disabled={filtered.length === 0}><Play size={13} fill="currentColor" />{copy(lang, 'Play all filtered (Auto-Listen)', 'ফিল্টার করা সব শব্দ শুনুন (স্বয়ংক্রিয়ভাবে)')}</button>}</div></div>
           {speechNotice && <p className="speech-notice" role="status">{speechNotice}</p>}
           <div className="word-list">
-            {filtered.map((item) => {
+            {visibleFiltered.map((item) => {
               const importance = importanceOf(item)
               const importanceLabel = importance === 'high'
                 ? (lang === 'en' ? '💎 Essential' : '💎 অতি জরুরি')
@@ -427,6 +432,7 @@ export function VocabSection({ lang, progress, vocabulary, onProgressChange }: V
             })}
             {filtered.length === 0 && <div className="empty-state"><Search size={22} /><strong>{copy(lang, 'No words found', 'কোনো শব্দ পাওয়া যায়নি')}</strong><span>{copy(lang, 'Try another search or clear a filter.', 'অন্য শব্দ খুঁজুন অথবা ফিল্টার সরান।')}</span></div>}
           </div>
+          {visibleFiltered.length < filtered.length && <div className="vocab-load-more"><span>{copy(lang, `Showing ${visibleFiltered.length} of ${filtered.length} words`, `${filtered.length}টির মধ্যে ${visibleFiltered.length}টি শব্দ দেখানো হচ্ছে`)}</span><button type="button" className="secondary-button" onClick={() => setVisibleItemCount((count) => count + vocabularyPageSize)}>{copy(lang, 'Show 60 more', 'আরও ৬০টি দেখান')} <ChevronRight size={15} /></button></div>}
           <div className="legend-row"><span><i className="legend-dot der-dot" />der</span><span><i className="legend-dot die-dot" />die</span><span><i className="legend-dot das-dot" />das</span><span><i className="legend-dot verb-dot" />{copy(lang, 'verb / other', 'ক্রিয়া / অন্যান্য')}</span><span className="legend-note"><Diamond size={12} fill="currentColor" />{copy(lang, 'Goethe exam core word', 'গ্যেটে পরীক্ষার গুরুত্বপূর্ণ শব্দ')}</span></div>
         </>}
 
@@ -452,7 +458,7 @@ export function VocabSection({ lang, progress, vocabulary, onProgressChange }: V
           </div>
           {speechNotice && <p className="speech-notice" role="status">{speechNotice}</p>}
           <div className="quick-revision-list" role="list">
-            {filtered.map((item) => {
+            {visibleFiltered.map((item) => {
               const status = progress.srs[item.id] ?? 'new'
               const meaningRevealed = !quickMeaningsHidden || revealedQuickMeaningId === item.id
               return (
@@ -480,6 +486,7 @@ export function VocabSection({ lang, progress, vocabulary, onProgressChange }: V
             })}
             {filtered.length === 0 && <div className="quick-revision-empty">{copy(lang, 'No words match the current filters.', 'বর্তমান ফিল্টারে কোনো শব্দ নেই।')}</div>}
           </div>
+          {visibleFiltered.length < filtered.length && <div className="vocab-load-more"><span>{copy(lang, `Showing ${visibleFiltered.length} of ${filtered.length} words`, `${filtered.length}টির মধ্যে ${visibleFiltered.length}টি শব্দ দেখানো হচ্ছে`)}</span><button type="button" className="secondary-button" onClick={() => setVisibleItemCount((count) => count + vocabularyPageSize)}>{copy(lang, 'Show 60 more', 'আরও ৬০টি দেখান')} <ChevronRight size={15} /></button></div>}
         </section>}
       </section>
       <aside className="vocab-tip"><span className="tip-mark">✳</span><p><strong>{copy(lang, 'A little tip', 'একটি ছোট পরামর্শ')}</strong> {copy(lang, 'Say the article together with every noun — learn “die Wohnung”, not just “Wohnung”.', 'বিশেষ্যের সঙ্গে আর্টিকেলটিও বলুন — শুধু “Wohnung” নয়, শিখুন “die Wohnung”.')}</p><span className="tip-foot">{copy(lang, 'CONSISTENCY > CRAMMING', 'নিয়মিত অনুশীলন > একসাথে মুখস্থ')}</span></aside>

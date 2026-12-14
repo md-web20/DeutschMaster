@@ -363,13 +363,15 @@ export function GrammarSection({ lang, progress, onProgressChange }: GrammarSect
                     </div>
                     {lang !== 'en' && example.noteBn && <p className="grammar-example-note" lang="bn">{example.noteBn}</p>}
                     {positionChartEnabled && (example.positionGrid ? (
-                      <div className="grammar-position-grid" aria-label={bilingual(lang, 'Four sentence positions', 'চারটি বাক্য পজিশন')}>
-                        {([
-                          ['Pos 1', 'পজিশন ১', example.positionGrid.pos1, 'pos1'],
-                          ['Pos 2', 'পজিশন ২', example.positionGrid.pos2, 'pos2'],
-                          ['Pos 3 / middle', 'পজিশন ৩ / মাঝখানে', example.positionGrid.pos3, 'pos3'],
-                          ['Ende / end', 'Ende / শেষে', example.positionGrid.ende, 'ende'],
-                        ] as const).map(([en, bn, value, slot]) => <div className={`grammar-position-slot ${slot}`} key={slot}><span>{bilingual(lang, en, bn)}</span><strong>{value || '—'}</strong></div>)}
+                      <div className="grammar-position-scroll">
+                        <div className="grammar-position-grid" aria-label={bilingual(lang, 'Four sentence positions', 'চারটি বাক্য পজিশন')}>
+                          {([
+                            ['Pos 1', 'পজিশন ১', example.positionGrid.pos1, 'pos1'],
+                            ['Pos 2', 'পজিশন ২', example.positionGrid.pos2, 'pos2'],
+                            ['Pos 3 / middle', 'পজিশন ৩ / মাঝখানে', example.positionGrid.pos3, 'pos3'],
+                            ['Ende / end', 'Ende / শেষে', example.positionGrid.ende, 'ende'],
+                          ] as const).map(([en, bn, value, slot]) => <div className={`grammar-position-slot ${slot}`} key={slot}><span>{bilingual(lang, en, bn)}</span><strong>{value || '—'}</strong></div>)}
+                        </div>
                       </div>
                     ) : <p className="grammar-position-unavailable">{bilingual(lang, 'A position breakdown has not been added for this legacy example.', 'এই পুরোনো উদাহরণটির পজিশন চার্ট এখনো যোগ করা হয়নি।')}</p>)}
                   </article>

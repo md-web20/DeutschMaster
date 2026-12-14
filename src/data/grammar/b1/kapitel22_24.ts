@@ -1033,5 +1033,529 @@ const b1Kapitel23: GrammarRule = {
     }
   ]
 }
-export const b1Kapitel22_24: GrammarRule[] = [b1Kapitel22, b1Kapitel23, //b1Kapitel24
+
+const b1Kapitel24: GrammarRule = {
+  id: 'b1-kap-24-relativsaetze-3-genitiv',
+  level: 'B1',
+  chapter: 'Kapitel 24',
+  category: 'Relativsätze & Pronomen',
+  titleDe: 'Relativsätze III: Genitiv-Relativpronomen (dessen und deren)',
+  titleBn: 'সম্পর্কসূচক বাক্য ৩ (Genitiv): মালিকানা ও সম্পর্ক („যার / যাদের“) — dessen বনাম deren',
+  titleEn: 'Relative Clauses III: Genitive Relative Pronouns (dessen and deren)',
+  formula:
+    '১) মালিক দেখে বাছাই: Maskulin / Neutrum মালিক -> dessen  ||  Feminin / Plural মালিক -> deren\n' +
+    '২) পরের আর্টিকেল গায়েব!: [মালিক Noun], + dessen / deren + [আর্টিকেল ছাড়াই মালিকানাধীন Noun] + ... + Verb (Ende)\n' +
+    '৩) প্রিপোজিশন থাকলে: [মালিক Noun], + [Präposition] + dessen / deren + [Noun] + ... + Verb (Ende)',
+  explanationBn:
+    '🧠 ব্রেনে চিরতরে সেভ করার মেমোরি হুক — "সামনে নয়, সবসময় পেছনের মালিকের দিকে তাকাও!":\n' +
+    'ইংরেজিতে আমাদের শুধু একটি শব্দ আছে—**"whose"** (এবং বাংলায় **"যার / যাদের"**)। কিন্তু জার্মানে আছে দুটি: **`dessen`** এবং **`deren`**। আর ৯৫% শিক্ষার্থী ভুল করে একটিই কারণে: তারা সর্বনামের **পরের** Noun-টির দিকে তাকিয়ে ফেলে! এই একটি নিয়ম মনে রাখলে আজ থেকে আর কোনোদিন ভুল হবে না:\n\n' +
+    '🔙 **স্বর্ণসূত্র ১ — সবসময় পেছনের মালিককে (Bezugswort) দেখো, সামনের জিনিসকে নয়!**\n' +
+    '   • পেছনের মালিক যদি **Maskulin (`der`)** অথবা **Neutrum (`das`)** হয় -> চোখ বন্ধ করে **`dessen`** বসাও! (সামনে থাকা জিনিসটি `die Frau`, `das Auto`, বা বহু `Kinder` যাই হোক না কেন—তাতে কিচ্ছু যায় আসে না!)\n' +
+    '     – উদাহরণ: *"Der Mann (Mask.), **dessen** Tochter (Fem.!) Ärztin ist..."* / *"Das Kind (Neut.), **dessen** Eltern (Plural!) hier wohnen..."*\n' +
+    '   • পেছনের মালিক যদি **Feminin (`die`)** অথবা **Plural (`die Pl.`)** হয় -> চোখ বন্ধ করে **`deren`** বসাও!\n' +
+    '     – উদাহরণ: *"Die Firma (Fem.), **deren** Chef (Mask.!) aus Berlin kommt..."* / *"Meine Freunde (Plural), **deren** Auto (Neut.!) kaputt ist..."*\n\n' +
+    '🎩 **স্বর্ণসূত্র ২ — শূন্য-আর্টিকেল জাদু (Article-Delete Rule):**\n' +
+    '`dessen` ও `deren` নিজেরাই "তার / তাদের" অর্থ বহন করে! তাই এদের ঠিক পরের Noun-টির আগের `der/die/das/ein` **সম্পূর্ণ গায়েব** হয়ে যাবে!\n' +
+    '   • ❌ *"Der Kollege, dessen **der** Laptop neu ist..."* -> ✅ *"Der Kollege, **dessen Laptop** neu ist..."*\n\n' +
+    '💎 **স্বর্ণসূত্র ৩ — B1/B2 ৯০%+ গোপন রহস্য: `dessen / deren`-এর পরে Adjective থাকলে কী হবে?**\n' +
+    'যেহেতু `dessen/deren`-এর পরে আর্টিকেল (`der/die/das`) নেই, তাই মাঝখানে কোনো বিশেষণ থাকলে সেই বিশেষণটি নিজেই মূল কেস ও লিঙ্গের চিহ্ন (**Typ 3 / Strong Ending**) বহন করে!\n' +
+    '   • Nominativ-এ: *"Der Kollege, dessen **neuer** Laptop (`der`) abgestürzt ist..."* / *"Die Firma, deren **neuer** Chef (`der`)..."*\n' +
+    '   • Akkusativ-এ: *"Die Kollegin, deren **alten** Laptop (`den`) ich repariere..."*\n' +
+    '   • Dativ-এ: *"Die Wohnung, in deren **ruhigem** Innenhof (`dem`)..."*\n\n' +
+    '🔗 **স্বর্ণসূত্র ৪ — প্রিপোজিশন + `dessen / deren` (সবসময় প্রিপোজিশন আগে!):**\n' +
+    'যদি মালিকানাধীন জিনিসটির সাথে প্রিপোজিশন থাকে (যেমন: "তার অফিসে", "তাদের সাহায্যে"), তবে প্রিপোজিশনটি `dessen/deren`-এর **আগে** বসে:\n' +
+    '   • *"Das ist mein Kollege. **In seinem** Büro sitzen wir."* -> *"Das ist mein Kollege, **in dessen** Büro wir sitzen."*\n' +
+    '   • *"Das sind meine Freunde. **Mit ihrer** Hilfe schaffe ich das."* -> *"Das sind meine Freunde, **mit deren** Hilfe ich das schaffe."*\n\n' +
+    '❓ **কখন সাধারণ `der/den/dem` (Kap 22) আর কখন `dessen/deren` (Kap 24)? — "তার/তাদের টেস্ট":**\n' +
+    'বাক্য দুটিকে আলাদা করো! যদি দ্বিতীয় বাক্যে **"তার / তাদের (`sein / ihr`)"** বসে, তবেই `dessen / deren` হবে; আর যদি শুধু **"সে / তাকে (`er / ihn / ihm`)"** বসে, তবে সাধারণ `der / den / dem` হবে!\n' +
+    '   • *"Der Kollege, **den** (তাকে = ihn) ich kenne..."* (Akkusativ -> `den`)\n' +
+    '   • *"Der Kollege, **dessen** Bruder (তার ভাই = sein Bruder) ich kenne..."* (Genitiv -> `dessen`!)\n\n' +
+    '🔥 A2 (সাধারণ) বনাম B1 (৯০%+ এক্সাম স্টাইল) তুলনা:\n' +
+    '• A2: "Ich habe eine Freundin. Ihr Bruder arbeitet als Softwareentwickler in Berlin."\n' +
+    '• B1 (৯০%+ Elite): "Meine Freundin, deren Bruder als Softwareentwickler in Berlin arbeitet, hat mir viele gute Tipps gegeben."\n\n' +
+    '🎯 Goethe B1 পরীক্ষায় নম্বর তোলার ম্যাপ:\n' +
+    '• Lesen (Teil 2–5): জীবনী, সংবাদ ও চাকরির বিজ্ঞাপনে `dessen / deren` প্রচুর থাকে ("Ein Unternehmen, **dessen** Mitarbeiter weltweit arbeiten...")—মালিকের দিকে তাকিয়ে ঠিক ধরে ফেলবে কার কথা বলা হচ্ছে!\n' +
+    '• Schreiben & Sprechen: কোনো ব্যক্তি বা কোম্পানির পরিচয় দিতে গিয়ে একটি `dessen` বা `deren` যুক্ত বাক্য লিখলে বা বললে আপনার ভাষা সরাসরি উচ্চতর স্তরে পৌঁছে যায়!',
+  explanationEn:
+    'Genitive relative pronouns ("dessen" and "deren", meaning "whose") show possession or close association. The golden rule: look BACKWARD at the gender and number of the possessor in the main clause, NEVER forward at the possessed noun in the relative clause. Use "dessen" for masculine and neuter owners, and "deren" for feminine and plural owners. Immediately drop any article ("der/die/das/ein") before the possessed noun following "dessen/deren". If an adjective sits between "dessen/deren" and the noun, that adjective takes strong (article-less) endings matching the noun case and gender inside the relative clause ("dessen neuer Laptop", "deren alten Laptop"). If a preposition is needed, place it directly before "dessen/deren" ("mit deren Hilfe", "in dessen Büro").',
+  tables: [
+    {
+      title: '১. „dessen“ বনাম „deren“ গোল্ডেন ম্যাট্রিক্স (সবসময় পেছনের মালিক দেখো!)',
+      headers: ['মালিক (মূল বাক্যের Noun)', 'Genitiv সর্বনাম', 'পরের Noun (যেকোনো লিঙ্গ/সংখ্যা হতে পারে!)', 'পূর্ণ B1 উদাহরণ'],
+      rows: [
+        [
+          'Maskulin (der Mann)',
+          'dessen',
+          'Auto (Neut.) / Tochter (Fem.) / Kinder (Pl.)',
+          'Der Mann, dessen Auto / Tochter / Kinder ...'
+        ],
+        [
+          'Neutrum (das Haus / das Kind)',
+          'dessen',
+          'Dach (Neut.) / Eltern (Pl.) / Größe (Fem.)',
+          'Das Unternehmen, dessen Mitarbeiter sehr zufrieden sind...'
+        ],
+        [
+          'Feminin (die Frau / die Firma)',
+          'deren',
+          'Chef (Mask.) / Büro (Neut.) / Produkte (Pl.)',
+          'Die Firma, deren Chef aus Hamburg kommt...'
+        ],
+        [
+          'Plural (die Freunde / die Kunden)',
+          'deren',
+          'Hilfe (Fem.) / Namen (Pl.) / Laptop (Mask.)',
+          'Die Freunde, deren Hilfe ich sehr schätze...'
+        ]
+      ]
+    },
+    {
+      title: '২. „dessen / deren“-এর পরে বিশেষণ থাকলে (Strong Endings — Typ 3)',
+      headers: ['ভেতরের কেস ও লিঙ্গ', 'উদাহরণ (আর্টিকেল নেই, তাই বিশেষণেই চিহ্ন!)'],
+      rows: [
+        ['Nominativ Maskulin (-er)', 'Der Kollege, dessen neuer Laptop abgestürzt ist...'],
+        ['Akkusativ Maskulin (-en)', 'Die Kollegin, deren alten Laptop ich repariere...'],
+        ['Nominativ/Akkusativ Neutrum (-es)', 'Der Autor, dessen neues Buch sehr spannend ist...'],
+        ['Dativ প্যাসিভ/প্রিপোজিশন (-em / -er)', 'Die Wohnung, in deren ruhigem Innenhof... / mit dessen großer Hilfe...']
+      ]
+    },
+    {
+      title: '৩. সাধারণ Relativpronomen (Kap 22) বনাম Genitiv (Kap 24) — „তার/তাদের“ টেস্ট',
+      headers: ['আলাদা দুটি বাক্য', 'কোন প্রশ্ন?', 'সঠিক Relativsatz'],
+      rows: [
+        [
+          'Das ist der Kollege. Ich kenne ihn.',
+          'তাকে (ihn = Akkusativ)',
+          'Das ist der Kollege, den ich kenne.'
+        ],
+        [
+          'Das ist der Kollege. Ich kenne seinen Bruder.',
+          'তার ভাইকে (seinen = মালিকানা!)',
+          'Das ist der Kollege, dessen Bruder ich kenne.'
+        ],
+        [
+          'Das sind die Freunde. Ich danke ihnen.',
+          'তাদেরকে (ihnen = Dativ)',
+          'Das sind die Freunde, denen ich danke.'
+        ],
+        [
+          'Das sind die Freunde. Ich kenne ihre Eltern.',
+          'তাদের বাবা-মাকে (ihre = মালিকানা!)',
+          'Das sind die Freunde, deren Eltern ich kenne.'
+        ]
+      ]
+    },
+    {
+      title: '৪. ৪-ধরনের বাক্যের পজিশন চার্ট (Pos 1 | Pos 2 | Pos 3 | Ende)',
+      headers: ['বাক্যের ধরন', 'Pos 1 (Vorfeld)', 'Pos 2 (Verb)', 'Pos 3 (Mitte)', 'Ende (Verb / Relativsatz)'],
+      rows: [
+        [
+          'হ্যাঁ-বোধক (স্যান্ডউইচ dessen)',
+          'Der neue Kollege, dessen Laptop heute abgestürzt ist,',
+          'arbeitet',
+          'vorübergehend an meinem',
+          'Schreibtisch.'
+        ],
+        [
+          'হ্যাঁ-বোধক (স্যান্ডউইচ deren)',
+          'Die bekannte Softwarefirma, deren neuer Chef aus Hamburg kommt,',
+          'sucht',
+          'dringend junge',
+          'Auszubildende.'
+        ],
+        [
+          'না-বোধক (deren + kein)',
+          'Die neuen Geräte, deren Anleitung niemand versteht,',
+          'haben',
+          'leider keine gute Bewertung',
+          'bekommen.'
+        ],
+        [
+          'হ্যাঁ/না প্রশ্ন (über dessen)',
+          '∅ (Ja/Nein-Frage)',
+          'Sprechen',
+          'wir heute über das Projekt,',
+          'über dessen Budget wir gestern diskutiert haben?'
+        ],
+        [
+          'W-প্রশ্ন (mit dessen)',
+          'Wie',
+          'heißt',
+          'der Techniker,',
+          'mit dessen Unterstützung ihr das Problem gelöst habt?'
+        ]
+      ]
+    }
+  ],
+  rulesBreakdownBn: [
+    '১. পেছনে তাকাও, সামনে নয়: `der / das` মালিক -> `dessen`, `die (একবচন/বহুবচন)` মালিক -> `deren`। পরের Noun-টি কোন লিঙ্গ বা বচনে আছে, তা `dessen/deren` বাছাইয়ে কোনো ভূমিকা রাখে না!',
+    '২. `dessen / deren`-এর পর কোনো আর্টিকেল (`der, die, das, ein`) বসবে না ("dessen Auto", কখনোই "dessen das Auto" নয়)।',
+    '৩. `denen` (Kap 22) বনাম `deren` (Kap 24) পার্থক্য: Plural Dativ-এ বসে `denen` ("যাদেরকে আমি সাহায্য করি: ...denen ich helfe"), আর মালিকানা ("যাদের গাড়ি / যাদের সাহায্য") বোঝালে বসে `deren` ("...deren Auto / mit deren Hilfe")!',
+    '৪. প্রিপোজিশন থাকলে তা `dessen / deren`-এর ঠিক আগে বসে ("in dessen Büro", "mit deren Hilfe", "auf deren Antwort")।'
+  ],
+  examTrapsBn: [
+    'ভুলের এক্স-রে ১ (পরের Noun দেখে `dessen/deren` ঠিক করা): শিক্ষার্থীরা `Die Frau` (মালিক) ফেলে পরের `Haus` (Neutrum) দেখে লেখে: ❌ "Die Frau, **dessen** Haus groß ist..." অথবা `Der Mann` ফেলে `Kinder` দেখে লেখে: ❌ "Der Mann, **deren** Kinder..."। সঠিক রূপ: ✅ "Die Frau, **deren** Haus..." এবং ✅ "Der Mann, **dessen** Kinder..."!',
+    'ভুলের এক্স-রে ২ (`dessen/deren`-এর পর অতিরিক্ত আর্টিকেল রেখে দেওয়া): ❌ "Der Kollege, dessen **der** Bruder in Berlin wohnt..." সঠিক রূপ: ✅ "Der Kollege, **dessen Bruder** in Berlin wohnt..."।',
+    'ভুলের এক্স-রে ৩ (`denen` এবং `deren` গুলিয়ে ফেলা): ❌ "Die Kollegen, **mit denen** Hilfe ich das geschafft habe..." (এটা হতো "যেদের সাথে সাহায্য" — ভুল!)। সঠিক রূপ: ✅ "Die Kollegen, **mit deren** Hilfe ich das geschafft habe..." ("যাদের সাহায্যে")!',
+    'ভুলের এক্স-রে ৪ (`dessen`-এর জায়গায় `sein` রেখে দেওয়া): ❌ "Der Bewerber, **sein** Lebenslauf sehr gut war..." কেন ভুল: `sein` হলো সাধারণ Possessiv, Relativpronomen নয়! সঠিক রূপ: ✅ "Der Bewerber, **dessen** Lebenslauf sehr gut war..."।'
+  ],
+  examples: [
+    // ৪টি হ্যাঁ-বোধক (affirmative)
+    {
+      german: 'Der neue Kollege, dessen Laptop heute Morgen plötzlich abgestürzt ist, arbeitet vorübergehend an meinem Schreibtisch.',
+      pronunciationBn: 'ডেয়ার নয়ে কোলেগে, ডেসেন ল্যাপটপ হয়েটে মরগেন প্ল্যোটসলিখ আবগেশ্ট্যুর্টস্ট ইস্ট, আরবাইটেট ফোরুবারগেয়েন্ড আন মাইনেম শ্‌রাইবটিশ।',
+      meaningEn: 'The new colleague whose laptop suddenly crashed this morning is working temporarily at my desk.',
+      meaningBn: 'যে নতুন সহকর্মীর ল্যাপটপ আজ সকালে হঠাৎ ক্র্যাশ করেছে, তিনি সাময়িকভাবে আমার ডেস্কে কাজ করছেন।',
+      kind: 'affirmative',
+      noteBn: 'মালিক "Der neue Kollege" (Maskulin) -> **"dessen Laptop"** (কোনো আর্টিকেল নেই!), এবং ২য় কমার পর Verb "arbeitet"।',
+      positionGrid: {
+        pos1: 'Der neue Kollege, dessen Laptop heute Morgen abgestürzt ist,',
+        pos2: 'arbeitet',
+        pos3: 'vorübergehend an meinem',
+        ende: 'Schreibtisch.'
+      }
+    },
+    {
+      german: 'Die bekannte Softwarefirma, deren neuer Chef aus Hamburg kommt, sucht im Moment dringend junge Auszubildende.',
+      pronunciationBn: 'ডি বেকান্টে সফটওয়্যারফির্মা, ডেরেন নয়ার শেফ আউস হামবুর্গ কম্ট, জুখট ইম মোমেন্ট ড্রিঙ্গেন্ড ইয়ুঙ্গে আউসসুবিল্ডেন্ডে।',
+      meaningEn: 'The well-known software company, whose new boss comes from Hamburg, is currently urgently looking for young trainees.',
+      meaningBn: 'পরিচিত সফটওয়্যার কোম্পানিটি, যার নতুন প্রধান হামবুর্গ থেকে এসেছেন, সেটি এই মুহূর্তে জরুরি ভিত্তিতে তরুণ শিক্ষানবিশ খুঁজছে।',
+      kind: 'affirmative',
+      noteBn: 'মালিক "Die Softwarefirma" (Feminin) -> **"deren"**, আর "neuer Chef" (Maskulin Nom.) শক্তিশালী `-er` বিভক্তি নিয়েছে!',
+      positionGrid: {
+        pos1: 'Die bekannte Softwarefirma, deren neuer Chef aus Hamburg kommt,',
+        pos2: 'sucht',
+        pos3: 'im Moment dringend junge',
+        ende: 'Auszubildende.'
+      }
+    },
+    {
+      german: 'Das ist das moderne IT-Unternehmen, dessen zufriedene Mitarbeiter fast alle flexibel im Homeoffice arbeiten.',
+      pronunciationBn: 'দাস ইস্ট দাস মডের্নে আই-টি-উন্টারনেমেন, ডেসেন সুফ্রিডেনে মিটআরবাইটার ফাস্ট আলে ফ্লেক্সিবেল ইম হোমঅফিস আরবাইটেন।',
+      meaningEn: 'That is the modern IT company whose satisfied employees almost all work flexibly from home.',
+      meaningBn: 'এটিই সেই আধুনিক আইটি কোম্পানি, যার সন্তুষ্ট কর্মীরা প্রায় সবাই নমনীয়ভাবে হোমঅফিসে কাজ করেন।',
+      kind: 'affirmative',
+      noteBn: 'খুব মন দিয়ে দেখো: "Mitarbeiter" বহুবচন হলেও মালিক "das IT-Unternehmen" (Neutrum) বলে **"dessen"** বসেছে!',
+      positionGrid: {
+        pos1: 'Das',
+        pos2: 'ist',
+        pos3: 'das moderne IT-Unternehmen,',
+        ende: 'dessen zufriedene Mitarbeiter fast alle flexibel im Homeoffice arbeiten.'
+      }
+    },
+    {
+      german: 'Ich habe tolle Freunde in Berlin, auf deren schnelle Hilfe ich mich in jeder schwierigen Situation verlassen kann.',
+      pronunciationBn: 'ইখ হাবে টলে ফ্রয়ন্ডে ইন বার্লিন, আউফ ডেরেন শ্নেলে হিল্ফে ইখ মিখ ইন ইয়েডার শ্ভিরিগেন জিটুটসিওন ফেয়ার্লাসেন কান।',
+      meaningEn: 'I have great friends in Berlin on whose quick help I can rely in every difficult situation.',
+      meaningBn: 'বার্লিনে আমার দারুণ কিছু বন্ধু আছে, যাদের দ্রুত সাহায্যের ওপর আমি যেকোনো কঠিন পরিস্থিতিতে নির্ভর করতে পারি।',
+      kind: 'affirmative',
+      noteBn: 'প্রিপোজিশন + Genitiv-Relativpronomen: "sich verlassen auf" + Plural মালিক "Freunde" -> **"auf deren schnelle Hilfe"**!',
+      positionGrid: {
+        pos1: 'Ich',
+        pos2: 'habe',
+        pos3: 'tolle Freunde in Berlin,',
+        ende: 'auf deren schnelle Hilfe ich mich ... verlassen kann.'
+      }
+    },
+
+    // ৪টি না-বোধক (negative)
+    {
+      german: 'Der Bewerber, dessen aktuellen Lebenslauf wir leider noch nicht erhalten haben, bekommt morgen früh eine Erinnerung.',
+      pronunciationBn: 'ডেয়ার বেভ্যার্বার, ডেসেন আকটুয়েলেন লেবেন্সলাউফ ভিয়ার লাইডার নখ নিখট এয়ারহাল্টেন হাবেন, বেকম্ট মরগেন ফ্র্যু আইনে এয়ারইনেরুং।',
+      meaningEn: 'The applicant whose current resume we have unfortunately not received yet will get a reminder tomorrow morning.',
+      meaningBn: 'যে আবেদনকারীর হালনাগাদ সিভি আমরা দুর্ভাগ্যবশত এখনো পাইনি, তিনি আগামীকাল সকালে একটি রিমাইন্ডার পাবেন।',
+      kind: 'negative',
+      noteBn: 'মালিক "Der Bewerber" (Mask.) -> "dessen", এবং ভেতরে "Lebenslauf" হলো Akkusativ তাই বিশেষণে শক্তিশালী `-en` ("aktuellen")!',
+      positionGrid: {
+        pos1: 'Der Bewerber, dessen aktuellen Lebenslauf wir ... nicht erhalten haben,',
+        pos2: 'bekommt',
+        pos3: 'morgen früh eine',
+        ende: 'Erinnerung.'
+      }
+    },
+    {
+      german: 'Die kleine Wohnung, in deren ruhigem Innenhof man leider keine Fahrräder abstellen darf, liegt direkt am Park.',
+      pronunciationBn: 'ডি ক্লাইনে ভোনুং, ইন ডেরেন রুইগেম ইনেনহোফ মান লাইডার কাইনে ফারর‍্যাডার আবশ্টেলেন ডার্ফ, লিগট ডিরেক্ট আম পার্ক।',
+      meaningEn: 'The small apartment, in whose quiet courtyard one is unfortunately not allowed to park bicycles, is located right next to the park.',
+      meaningBn: 'ছোট বাসাটি, যার শান্ত ভেতরের আঙিনায় দুর্ভাগ্যবশত কোনো সাইকেল রাখা যায় না, সেটি ঠিক পার্কের পাশেই অবস্থিত।',
+      kind: 'negative',
+      noteBn: '"Die kleine Wohnung" (Fem.) -> **"in deren"**, আর "der Innenhof" (Dativ) হওয়ায় বিশেষণে শক্তিশালী `-em` ("ruhigem")!',
+      positionGrid: {
+        pos1: 'Die kleine Wohnung, in deren ruhigem Innenhof man keine ... darf,',
+        pos2: 'liegt',
+        pos3: 'direkt am',
+        ende: 'Park.'
+      }
+    },
+    {
+      german: 'Die neuen technischen Geräte, deren komplizierte Bedienungsanleitung niemand richtig versteht, haben leider keine gute Bewertung bekommen.',
+      pronunciationBn: 'ডি নয়েইন টেকনিশেন গেরেটে, ডেরেন কমপ্লিসিয়ার্টে বেডিনুংসআনলাইটুং নিমান্ড রিখটিখ ফেয়ারশ্টেট, হাবেন লাইডার কাইনে গুটে বেভেয়ার্টুং বেকমেন।',
+      meaningEn: 'The new technical devices, whose complicated instruction manual nobody properly understands, unfortunately did not receive a good rating.',
+      meaningBn: 'নতুন টেকনিক্যাল যন্ত্রগুলো, যেগুলোর জটিল ব্যবহার-নির্দেশিকা কেউই ঠিকমতো বোঝে না, সেগুলো দুর্ভাগ্যবশত ভালো রেটিং পায়নি।',
+      kind: 'negative',
+      noteBn: 'Plural মালিক "Die neuen technischen Geräte" -> **"deren"** + নঞর্থক "niemand" ও "keine gute Bewertung"।',
+      positionGrid: {
+        pos1: 'Die neuen Geräte, deren Bedienungsanleitung niemand versteht,',
+        pos2: 'haben',
+        pos3: 'leider keine gute Bewertung',
+        ende: 'bekommen.'
+      }
+    },
+    {
+      german: 'Das alte Hotel, dessen Internetverbindung im dritten Stock überhaupt nicht funktioniert, empfehle ich meinen Kollegen nicht.',
+      pronunciationBn: 'দাস আল্টে হোটেল, ডেসেন ইন্টারনেটফেয়ারবিন্ডুং ইম ড্রিটেন শ্টক উবারহাউপ্ট নিখট ফুঙ্কটসিওনিয়ার্ট, এম্পফেলে ইখ মাইনেন কোলেগেন নিখট।',
+      meaningEn: 'The old hotel, whose internet connection on the third floor does not work at all, I do not recommend to my colleagues.',
+      meaningBn: 'পুরোনো হোটেলটি, যার তিনতলায় ইন্টারনেট সংযোগ একদমই কাজ করে না, সেটি আমি আমার সহকর্মীদের সুপারিশ করি না।',
+      kind: 'negative',
+      noteBn: 'Neutrum মালিক "Das alte Hotel" -> **"dessen"**, এবং ২য় কমার পর মূল Verb "empfehle" (Inversion: "empfehle ich")!',
+      positionGrid: {
+        pos1: 'Das alte Hotel, dessen Internetverbindung ... nicht funktioniert,',
+        pos2: 'empfehle',
+        pos3: 'ich meinen Kollegen',
+        ende: 'nicht.'
+      }
+    },
+
+    // ৪টি হ্যাঁ-না প্রশ্ন (yesNoQuestion)
+    {
+      german: 'Kennst du eigentlich den erfahrenen Entwickler, dessen hilfreicher Artikel gestern in unserem Firmenblog erschienen ist?',
+      pronunciationBn: 'কেনস্ট দু আইগেন্টলিখ ডেন এয়ারফারেনেন এন্টভিকলার, ডেসেন হিল্ফ্রাইখার আর্টিকেল গেস্টার্ন ইন উনজেরেম ফির্মেনব্লগ এয়ারশিনেন ইস্ট?',
+      meaningEn: 'Do you actually know the experienced developer whose helpful article appeared on our company blog yesterday?',
+      meaningBn: 'যে অভিজ্ঞ ডেভেলপারের সহায়ক প্রবন্ধটি গতকাল আমাদের কোম্পানির ব্লগে প্রকাশিত হয়েছে, তুমি কি আসলে তাঁকে চেনো?',
+      kind: 'yesNoQuestion',
+      noteBn: 'মূল বাক্যে "den erfahrenen Entwickler" (Akk.) হলেও মালিক Maskulin বলে **"dessen hilfreicher Artikel"** হয়েছে!',
+      positionGrid: {
+        pos1: '∅ (Ja/Nein-Frage)',
+        pos2: 'Kennst',
+        pos3: 'du eigentlich den erfahrenen Entwickler,',
+        ende: 'dessen hilfreicher Artikel gestern ... erschienen ist?'
+      }
+    },
+    {
+      german: 'Besuchen wir am Samstag deine nette Schwester, deren neues Café erst vor zwei Wochen im Zentrum eröffnet hat?',
+      pronunciationBn: 'বেজুখেন ভিয়ার আম জাম্সটাগ ডাইনে নেটে শ্ভেস্টার, ডেরেন নয়েস কাফে এয়ার্স্ট ফোর সোয়াই ভোখেন ইম সেন্ট্রুম এয়ারঅফনেট হাট?',
+      meaningEn: 'Are we visiting your nice sister on Saturday, whose new café only opened in the center two weeks ago?',
+      meaningBn: 'শনিবার কি আমরা তোমার চমৎকার বোনের সাথে দেখা করতে যাচ্ছি, যার নতুন ক্যাফেটি মাত্র দুই সপ্তাহ আগে কেন্দ্রস্থলে চালু হয়েছে?',
+      kind: 'yesNoQuestion',
+      noteBn: 'Feminin মালিক "deine nette Schwester" -> **"deren"**, আর পরের Noun "das Café" (Neutrum Nom.) তাই "neues Café" (`-es`)!',
+      positionGrid: {
+        pos1: '∅ (Ja/Nein-Frage)',
+        pos2: 'Besuchen',
+        pos3: 'wir am Samstag deine nette Schwester,',
+        ende: 'deren neues Café ... im Zentrum eröffnet hat?'
+      }
+    },
+    {
+      german: 'Sprechen wir heute im Meeting über das wichtige Projekt, über dessen hohes Budget wir gestern noch diskutiert haben?',
+      pronunciationBn: 'শ্প্রেখেন ভিয়ার হয়েটে ইম মিটিং উবার দাস ভিখটিগে প্রোইয়্যেক্ট, উবার ডেসেন হোয়েস বুজেট ভিয়ার গেস্টার্ন নখ ডিস্কুটিয়ার্ট হাবেন?',
+      meaningEn: 'Are we talking today in the meeting about the important project whose high budget we still discussed yesterday?',
+      meaningBn: 'আজ কি আমরা মিটিংয়ে সেই গুরুত্বপূর্ণ প্রজেক্টটি নিয়ে কথা বলব, যার বড় বাজেট নিয়ে আমরা গতকালও আলোচনা করেছি?',
+      kind: 'yesNoQuestion',
+      noteBn: '"das wichtige Projekt" (Neutrum!) + "diskutieren über" -> **"über dessen hohes Budget"**!',
+      positionGrid: {
+        pos1: '∅ (Ja/Nein-Frage)',
+        pos2: 'Sprechen',
+        pos3: 'wir heute im Meeting über das wichtige Projekt,',
+        ende: 'über dessen hohes Budget wir gestern noch diskutiert haben?'
+      }
+    },
+    {
+      german: 'Sind das die neuen Nachbarn, deren kleiner Hund jeden Morgen so fröhlich im Treppenhaus bellt?',
+      pronunciationBn: 'জিন্ড দাস ডি নয়েইন নাখবার্ন, ডেরেন ক্লাইনার হুন্ড ইয়েডেন মরগেন জো ফ্র্যোলিখ ইম ট্রেপেনহাউস বেল্ট?',
+      meaningEn: 'Are those the new neighbors whose little dog barks so happily in the stairwell every morning?',
+      meaningBn: 'এঁরাই কি সেই নতুন প্রতিবেশী, যাঁদের ছোট কুকুরটি প্রতিদিন সকালে সিঁড়িঘরে এত আনন্দের সাথে ডাকে?',
+      kind: 'yesNoQuestion',
+      noteBn: 'Plural মালিক "die neuen Nachbarn" -> **"deren"** + Maskulin "kleiner Hund" (`-er`)!',
+      positionGrid: {
+        pos1: '∅ (Ja/Nein-Frage)',
+        pos2: 'Sind',
+        pos3: 'das die neuen Nachbarn,',
+        ende: 'deren kleiner Hund jeden Morgen ... bellt?'
+      }
+    },
+
+    // ৩টি W-প্রশ্ন (wQuestion)
+    {
+      german: 'Wie heißt der hilfsbereite Techniker, mit dessen schneller Unterstützung ihr das Serverproblem so rasch gelöst habt?',
+      pronunciationBn: 'ভি হাইস্ট ডেয়ার হিল্ফ্সবেরাইটে টেকনিকার, মিট ডেসেন শ্নেলার উন্টারশ্ট্যুটসুং ইয়ার দাস স্যারভারপ্রবলেম জো রাশ গেল্যোজট হাবট?',
+      meaningEn: 'What is the name of the helpful technician with whose quick support you solved the server problem so rapidly?',
+      meaningBn: 'যে সাহায্যকারী টেকনিশিয়ানের দ্রুত সহযোগিতায় তোমরা সার্ভারের সমস্যাটি এত তাড়াতাড়ি সমাধান করেছ, তাঁর নাম কী?',
+      kind: 'wQuestion',
+      noteBn: '"mit (+ Dativ)" + Feminin Noun "die Unterstützung" (শক্তিশালী `-er` = "schneller"), কিন্তু সর্বনাম হলো **"dessen"** (কারণ মালিক "Techniker" Maskulin)!',
+      positionGrid: {
+        pos1: 'Wie',
+        pos2: 'heißt',
+        pos3: 'der hilfsbereite Techniker,',
+        ende: 'mit dessen schneller Unterstützung ihr das Problem gelöst habt?'
+      }
+    },
+    {
+      german: 'Welche berühmte Universität, deren Informatikstudium weltweit sehr bekannt ist, möchtest du nächstes Jahr am liebsten besuchen?',
+      pronunciationBn: 'ভেল্খে বের্যুম্টে উনিভেয়ার্সিটেট, ডেরেন ইনফরমাটিকশ্টুডিউম ভেল্টভাইট জেয়ার বেকান্ট ইস্ট, ম্যোখটেস্ট দু নেখ্সটেস ইয়ার আম লিব্সটেন বেজুখেন?',
+      meaningEn: 'Which famous university, whose computer science degree is very well known worldwide, would you most like to attend next year?',
+      meaningBn: 'কোন বিখ্যাত বিশ্ববিদ্যালয়ে, যার ইনফরমেটিক্স পড়াশোনা বিশ্বজুড়ে সুপরিচিত, আগামী বছর তুমি সবচেয়ে বেশি পড়তে চাও?',
+      kind: 'wQuestion',
+      noteBn: 'Feminin মালিক "Welche berühmte Universität" -> **"deren Informatikstudium"**, আর ২য় কমার পর মূল Verb "möchtest"!',
+      positionGrid: {
+        pos1: 'Welche berühmte Universität, deren Informatikstudium ... bekannt ist,',
+        pos2: 'möchtest',
+        pos3: 'du nächstes Jahr am liebsten',
+        ende: 'besuchen?'
+      }
+    },
+    {
+      german: 'Warum fehlen uns immer noch die Namen der Kunden, deren Online-Bestellungen wir gestern nicht rechtzeitig abschicken konnten?',
+      pronunciationBn: 'ভারুম ফেলেন উন্স ইমার নখ ডি নামেন ডেয়ার কুন্ডেন, ডেরেন অনলাইন-বেশ্টেলুঙ্গেন ভিয়ার গেস্টার্ন নিখট রেখটসাইটিখ আবশিকেন কন্টেন?',
+      meaningEn: 'Why are we still missing the names of the customers whose online orders we could not send off on time yesterday?',
+      meaningBn: 'যে গ্রাহকদের অনলাইন অর্ডারগুলো গতকাল আমরা সময়মতো পাঠাতে পারিনি, তাঁদের নামগুলো এখনো কেন আমাদের কাছে নেই?',
+      kind: 'wQuestion',
+      noteBn: 'Plural মালিক "der Kunden" (Genitiv Plural) -> **"deren Online-Bestellungen"**!',
+      positionGrid: {
+        pos1: 'Warum',
+        pos2: 'fehlen',
+        pos3: 'uns immer noch die Namen der Kunden,',
+        ende: 'deren Online-Bestellungen wir gestern nicht abschicken konnten?'
+      }
+    }
+  ],
+  exercises: [
+    {
+      id: 'ex-b1-k24-01',
+      type: 'fillBlank',
+      promptBn: '⚠️ সামনের „drei Kinder“ দেখে বিভ্রান্ত হবে না—পেছনের মালিক „Mein Nachbar“ দেখো! কী বসবে?',
+      promptDe: 'Mein alter Nachbar, ___ drei Kinder alle schon in Berlin studieren, verkauft bald sein Haus.',
+      choices: ['dessen', 'deren', 'dem', 'denen'],
+      answer: 'dessen',
+      explanationBn:
+        'মালিক হলো "Mein alter Nachbar" (Maskulin একবচন!)। পরের "drei Kinder" বহুবচন হলেও পেছনের মালিক Maskulin বলে অবশ্যই **"dessen"** বসবে!',
+      explanationEn:
+        'Always check the owner in the main clause ("Mein alter Nachbar" = masculine singular), NOT the following noun ("drei Kinder"). Thus, "dessen" is required.'
+    },
+    {
+      id: 'ex-b1-k24-02',
+      type: 'fillBlank',
+      promptBn: 'মালিক „Die bekannte Baufirma“ (Feminin) দেখে সঠিক Genitiv-সর্বনাম বসাও:',
+      promptDe: 'Die bekannte Baufirma, ___ neuer Chef aus Österreich kommt, stellt zwanzig neue Mitarbeiter ein.',
+      choices: ['deren', 'dessen', 'der', 'die'],
+      answer: 'deren',
+      explanationBn:
+        'মালিক "Die bekannte Baufirma" হলো **Feminin**, তাই পরের শব্দটি Maskulin ("neuer Chef") হলেও অবশ্যই **"deren"** বসবে!',
+      explanationEn:
+        'Because the owner ("Die bekannte Baufirma") is feminine, "deren" must be used even though "neuer Chef" is masculine.'
+    },
+    {
+      id: 'ex-b1-k24-03',
+      type: 'fillBlank',
+      promptBn: 'Neutrum মালিক („Das alte Haus“) দেখে শূন্যস্থানে কী বসবে?',
+      promptDe: 'Das alte Haus, ___ große Fenster gestern endlich geputzt wurden, sieht jetzt viel heller aus.',
+      choices: ['dessen', 'deren', 'das', 'dem'],
+      answer: 'dessen',
+      explanationBn:
+        '"Das alte Haus" হলো **Neutrum**, আর Neutrum মালিক সর্বদা **"dessen"** নেয় (এমনকি পরের "große Fenster" Plural হলেও)!',
+      explanationEn:
+        '"Das alte Haus" is neuter, and neuter owners always take "dessen", regardless of whether the following noun ("große Fenster") is plural.'
+    },
+    {
+      id: 'ex-b1-k24-04',
+      type: 'fillBlank',
+      promptBn: '„mit denen“ নাকি „mit deren“? (মালিকানা „তাদের সাহায্যে“ বনাম „তাদের সাথে“!):',
+      promptDe: 'Das sind die hilfsbereiten Kollegen, mit ___ Hilfe ich dieses schwere Projekt geschafft habe.',
+      choices: ['deren', 'dessen', 'denen', 'die'],
+      answer: 'deren',
+      explanationBn:
+        'এখানে "যাদের **সাহায্যে**" (মালিকানা + Noun "Hilfe") বোঝাচ্ছে, আর মালিক "die Kollegen" হলো Plural -> তাই **"mit deren Hilfe"**! (শুধু "mit denen" বললে পরের Noun "Hilfe" বসার জায়গা থাকত না)।',
+      explanationEn:
+        'Because "Hilfe" follows directly ("with whose help") and the owners ("die Kollegen") are plural, use "mit deren Hilfe" (not "mit denen").'
+    },
+    {
+      id: 'ex-b1-k24-05',
+      type: 'transform',
+      promptBn: 'A2 থেকে ৯০%+ B1 রূপান্তর (আর্টিকেল-লোপ আইন খেয়াল করো!): দুটি বাক্যকে „dessen/deren“ দিয়ে যুক্ত করো:',
+      promptDe: 'A2: „Dort steht mein Kollege. Sein Bruder arbeitet bei Siemens.“',
+      choices: [
+        'Dort steht mein Kollege, dessen Bruder bei Siemens arbeitet.',
+        'Dort steht mein Kollege, deren Bruder bei Siemens arbeitet.',
+        'Dort steht mein Kollege, dessen der Bruder bei Siemens arbeitet.',
+        'Dort steht mein Kollege, sein Bruder bei Siemens arbeitet.'
+      ],
+      answer: 'Dort steht mein Kollege, dessen Bruder bei Siemens arbeitet.',
+      explanationBn:
+        '১ম বাক্যে Maskulin মালিক "mein Kollege"-এর জন্য "dessen" বসেছে, "der" আর্টিকেলটি বাদ পড়েছে এবং Verb "arbeitet" একদম শেষে গেছে!',
+      explanationEn:
+        'Option 1 uses "dessen" for the masculine owner "mein Kollege", omits any article before "Bruder", and sends "arbeitet" to the end.'
+    },
+    {
+      id: 'ex-b1-k24-06',
+      type: 'transform',
+      promptBn: 'Error X-Ray (একসাথে দুটি মারাত্মক ভুল — সামনের Noun দেখা + অতিরিক্ত আর্টিকেল রাখা): সঠিক রূপ কোনটি?',
+      promptDe: 'ভুল বাক্য: „Die Frau, dessen das Auto vor der Tür steht, ist meine Chefin.“',
+      choices: [
+        'Die Frau, deren Auto vor der Tür steht, ist meine Chefin.',
+        'Die Frau, dessen Auto vor der Tür steht, ist meine Chefin.',
+        'Die Frau, deren das Auto vor der Tür steht, ist meine Chefin.',
+        'Die Frau, der Auto vor der Tür steht, ist meine Chefin.'
+      ],
+      answer: 'Die Frau, deren Auto vor der Tür steht, ist meine Chefin.',
+      explanationBn:
+        'দুটি সংশোধন: ১) মালিক "Die Frau" (Feminin) তাই `dessen` নয় **`deren`**, ২) `deren`-এর পর আর্টিকেল `das` বসবে না!',
+      explanationEn:
+        'Two errors are corrected: using "deren" for the feminine owner "Die Frau", and deleting the extra article "das" before "Auto".'
+    },
+    {
+      id: 'ex-b1-k24-07',
+      type: 'transform',
+      promptBn: 'প্রিপোজিশন + „deren“ রূপান্তর: নিচের দুটি বাক্যকে একটি এলিট B1 বাক্যে পরিণত করো:',
+      promptDe: 'দুটি বাক্য: „Das ist unsere Lehrerin. In ihrer Klasse lernen alle Teilnehmer sehr gern.“',
+      choices: [
+        'Das ist unsere Lehrerin, in deren Klasse alle Teilnehmer sehr gern lernen.',
+        'Das ist unsere Lehrerin, in dessen Klasse alle Teilnehmer sehr gern lernen.',
+        'Das ist unsere Lehrerin, in der Klasse alle Teilnehmer sehr gern lernen.',
+        'Das ist unsere Lehrerin, deren in Klasse alle Teilnehmer sehr gern lernen.'
+      ],
+      answer: 'Das ist unsere Lehrerin, in deren Klasse alle Teilnehmer sehr gern lernen.',
+      explanationBn:
+        'প্রিপোজিশন "in" কমার ঠিক পরপরই বসবে এবং Feminin মালিক "unsere Lehrerin"-এর জন্য নেবে **"deren"** ("in deren Klasse")!',
+      explanationEn:
+        'Place the preposition "in" right after the comma before "deren" (matching the feminine owner "unsere Lehrerin").'
+    },
+    {
+      id: 'ex-b1-k24-08',
+      type: 'wordOrder',
+      promptBn: 'শব্দগুলো সাজিয়ে স্যান্ডউইচ „dessen“ (সাথে শক্তিশালী বিশেষণ „neues“) বাক্যটি তৈরি করো:',
+      promptDe: '„যে লেখকের নতুন বইটি খুবই আকর্ষণীয়, তিনি এখানে থাকেন।“',
+      tokens: ['spannend', 'Buch', 'wohnt', 'Der', 'ist,', 'neues', 'hier.', 'sehr', 'dessen', 'Autor,'],
+      answer: 'Der Autor, dessen neues Buch sehr spannend ist, wohnt hier.',
+      explanationBn:
+        '"Der Autor," + "dessen neues Buch sehr spannend ist," (২য় কমা!) + "wohnt hier."।',
+      explanationEn:
+        'Place ", dessen neues Buch sehr spannend ist," immediately after "Der Autor" and continue with the main verb "wohnt".'
+    },
+    {
+      id: 'ex-b1-k24-09',
+      type: 'wordOrder',
+      promptBn: 'শব্দগুলো সাজিয়ে „deren“ + শক্তিশালী Akkusativ বিশেষণ („alten“) বাক্য গড়ো:',
+      promptDe: '„আমি যে সহকর্মীর পুরোনো ল্যাপটপটি মেরামত করছি, তিনি আমাকে আন্তরিকভাবে ধন্যবাদ জানাচ্ছেন।“',
+      tokens: ['ich', 'Laptop', 'dankt', 'herzlich.', 'Die', 'alten', 'repariere,', 'mir', 'deren', 'Kollegin,'],
+      answer: 'Die Kollegin, deren alten Laptop ich repariere, dankt mir herzlich.',
+      explanationBn:
+        '"Die Kollegin," + "deren alten Laptop ich repariere," + "dankt mir herzlich."।',
+      explanationEn:
+        'The embedded clause ", deren alten Laptop ich repariere," stands between "Die Kollegin" and "dankt".'
+    },
+    {
+      id: 'ex-b1-k24-10',
+      type: 'wordOrder',
+      promptBn: 'শব্দগুলো সাজিয়ে Plural মালিক („meine Freunde, deren ...“) বাক্য তৈরি করো:',
+      promptDe: '„এঁরা আমার বন্ধু, যাঁদের বাবা-মা হামবুর্গে থাকেন।“',
+      tokens: ['Hamburg', 'Eltern', 'sind', 'leben.', 'Freunde,', 'in', 'deren', 'Das', 'meine'],
+      answer: 'Das sind meine Freunde, deren Eltern in Hamburg leben.',
+      explanationBn:
+        '"Das sind meine Freunde," -> Plural মালিক তাই "deren Eltern in Hamburg leben."।',
+      explanationEn:
+        'Because "meine Freunde" is plural, the possessive relative clause begins with "deren Eltern" and ends with "leben.".'
+    }
+  ]
+}
+
+export const b1Kapitel22_24: GrammarRule[] = [b1Kapitel22, b1Kapitel23, b1Kapitel24
     ]

@@ -784,6 +784,378 @@ const a2Kapitel23: GrammarRule = {
 
 
 
+
+
+const a2Kapitel24: GrammarRule = {
+  id: 'a2-kapitel-24-adjektivdeklination-2-unbestimmter-artikel',
+  level: 'A2',
+  chapter: 'Kapitel 24',
+  category: 'Adjektive & Deklination',
+  titleDe: 'Adjektivdeklination II — nach unbestimmtem Artikel (ein, kein, mein)',
+  titleBn: 'অধ্যায় ২৪: বিশেষণ রূপান্তর ২ — অনির্দিষ্ট ও পজেসিভ আর্টিকেলের পর (ein, kein, mein + Adjektiv)',
+  titleEn: 'Adjective Declension II — After Indefinite & Possessive Articles (Mixed Declension)',
+  formula:
+    'উলঙ্গ আর্টিকেলে উদ্ধারকারী সংকেত: ein Masc. Nom. → -er (der) | ein Neut. Nom./Akk. → -es (das) | বাকি সব: Kap 23-এর মতো (All Dativ & Plural = IMMER -en!)',
+  explanationBn: `Kapitel 23-এ আমরা দেখেছি নির্দিষ্ট আর্টিকেলের পর বিশেষণ অলস হয়ে দুর্বল রূপ (Schwache Deklination) নেয়।
+কিন্তু আজ আমরা শিখব **মিশ্র রূপান্তর (Gemischte Deklination)**—যা বসে অনির্দিষ্ট আর্টিকেল (**ein / eine**), না-বোধক আর্টিকেল (**kein / keine**), এবং সকল পজেসিভ আর্টিকেলের (**mein, dein, sein, ihr, unser, euer, ihr/Ihr**) পর!
+
+**১. কেন এর নাম „মিশ্র রূপান্তর“? (উদ্ধারকারী সংকেত তত্ত্ব / Rettungs-Signal):**
+Kapitel 23-এর সেই „সংকেত বাতি (Signal)“ তত্ত্বটি মনে আছে? বাক্যে লিঙ্গ ও কারকের একটি শক্ত সংকেত থাকতে হবে।
+কিন্তু অনির্দিষ্ট আর্টিকেল **ein** তিনটি জায়গায় একেবারেই ন্যাড়া বা উলঙ্গ (কোনো শেষ অক্ষর নেই!):
+- *ein* (Nominativ Maskulin) — এটা কি *der* নাকি *das*? *ein* দেখে বোঝা অসম্ভব!
+- *ein* (Nominativ Neutrum) — কোনো সংকেত নেই!
+- *ein* (Akkusativ Neutrum) — কোনো সংকেত নেই!
+
+যেহেতু আর্টিকেল এখানে দায়িত্ব পালনে ব্যর্থ হয়েছে, তাই পেছনের বিশেষণকে **উদ্ধারকারী হিরো** হিসেবে এগিয়ে আসতে হয়! সে আর্টিকেলের ঘাটতি পূরণ করতে আর্টিকেলের নিজস্ব সিগন্যাল নিজের মাথায় তুলে নেয়:
+১. **der**-এর সিগন্যাল **-er**: *ein alt**er** Mann* (Nominativ Maskulin)
+২. **das**-এর সিগন্যাল **-es**: *ein neu**es** Auto* (Nominativ Neutrum)
+৩. **das**-এর সিগন্যাল **-es**: *Ich habe ein neu**es** Auto* (Akkusativ Neutrum)
+
+**২. Kapitel 23 বনাম Kapitel 24 — মাত্র ২টি রূপের পার্থক্য! (ব্রেন-সেভার শর্টকাট!):**
+অনেকে ভাবেন দুটি অধ্যায়ের নিয়ম আলাদা মুখস্থ করতে হবে। কিন্তু গভীরভাবে লক্ষ করুন—Kapitel 23-এর সাথে Kapitel 24-এর **পুরো ছকে মাত্র ২টি জায়গার পার্থক্য**:
+- **পার্থক্য ১ (Nom. Masc.):** *der alte Mann* (-e) ↔ *ein alt**er** Mann* (**-er**!)
+- **পার্থক্য ২ (Nom./Akk. Neut.):** *das neue Auto* (-e) ↔ *ein neu**es** Auto* (**-es**!)
+**বাকি পুরো ছক Kapitel 23-এর হুবহু এক!**
+- স্ত্রীলিঙ্গ Nominativ ও Akkusativ হুবহু এক (-e): *eine schön**e** Frau*
+- পুংলিঙ্গ Akkusativ হুবহু এক (-en): *einen alt**en** Mann*
+- সকল Dativ হুবহু এক (**-en**): *mit einem alt**en** Mann*, *in einem neu**en** Haus*, *mit einer nett**en** Kollegin*
+- সকল বহুবচন হুবহু এক (**-en**): *keine neu**en** Bücher*, *meine alt**en** Freunde*!
+
+**৩. বহুবচনের রহস্য (ein-এর বহুবচন নেই, কিন্তু kein/mein-এর আছে!):**
+অনির্দিষ্ট সংখ্যাবাচক *ein* (একটি)-এর কোনো বহুবচন হয় না। কিন্তু তার সহোদর **keine** এবং পজেসিভ **meine / deine / seine / unsere / eure / ihre**-এর বহুবচন রূপ রয়েছে।
+আর নিয়মটি চিরন্তন: **বহুবচন হলেই বিশেষণ সবসময় „-en“ নেয়!**
+- *meine neu**en** Kollegen* (আমার নতুন সহকর্মীরা)
+- *keine schwierig**en** Aufgaben* (কোনো কঠিন কাজ নয়)
+- *mit unseren alt**en** Freunden* (আমাদের পুরোনো বন্ধুদের সাথে — Dativ Plural)`,
+  explanationEn:
+    'Adjective declension after indefinite articles (ein/eine), negative articles (kein/keine), and all possessive determiners (mein, dein, sein, ihr, unser, euer, ihr/Ihr) is traditionally called the Mixed Declension (gemischte Deklination). Whenever the preceding article lacks an inflectional ending (the "bare ein" in masculine Nominative and neuter Nominative/Accusative), the adjective must step up to signal the gender by taking strong endings: -er for masculine (ein alter Mann, signaling der) and -es for neuter (ein neues Auto, signaling das). In all other positions where the article already carries an ending, the adjective behaves identically to the weak declension: feminine Nom./Acc. takes -e (eine schöne Frau), masculine Acc. takes -en (einen alten Mann), all Dativ forms without exception take -en (mit einem neuen Auto), and all plural forms with kein/mein strictly take -en (meine neuen Freunde).',
+  tables: [
+    {
+      title: 'মিশ্র রূপান্তর ছক: ein / kein / mein + Adjektiv (উদ্ধারকারী -er/-es বনাম বাকি সব -e/-en)',
+      headers: ['Kasus (কারক)', 'Maskulin (ein)', 'Neutrum (ein)', 'Feminin (eine)', 'Plural (keine/meine) — IMMER -en!'],
+      rows: [
+        ['Nominativ (কর্তা)', 'ein alter Mann (-er!)', 'ein neues Auto (-es!)', 'eine schöne Frau (-e)', 'meine neuen Freunde (-en!)'],
+        ['Akkusativ (কর্ম)', 'einen alten Mann (-en!)', 'ein neues Auto (-es!)', 'eine schöne Frau (-e)', 'meine neuen Freunde (-en!)'],
+        ['Dativ (ব্যক্তি/স্থান)', 'einem alten Mann (-en!)', 'einem neuen Auto (-en!)', 'einer schönen Frau (-en!)', 'meinen neuen Freunden (-en!)'],
+      ],
+    },
+    {
+      title: '৪-ধরনের বাক্যে পজিশন চার্ট (মিশ্র রূপান্তরের বাক্য গঠন)',
+      headers: ['Satztyp', 'Pos 1', 'Pos 2 (Verb)', 'Pos 3 / Mitte (আর্টিকেল + বিশেষণ + বিশেষ্য)', 'Ende (বাকি অংশ)'],
+      rows: [
+        ['হ্যাঁ-বোধক (Nom. Masc. -er)', 'Ein alter Mann', 'sitzt', 'dort drüben auf einer Bank', '.'],
+        ['হ্যাঁ-বোধক (Akk. Neut. -es)', 'Wir', 'haben', 'gestern ein sehr schönes Hotel', 'gebucht.'],
+        ['না-বোধক (kein Akk. Masc. -en)', 'Er', 'trägt', 'heute leider keinen warmen Pullover', '.'],
+        ['হ্যাঁ-না প্রশ্ন (Dativ Neutrum -en)', 'Wohnst', 'du', 'schon lange in einem kleinen Dorf', '?'],
+        ['W-প্রশ্ন (keine Plural -en)', 'Warum', 'hast', 'du dir keine warmen Schuhe', 'gekauft?'],
+        ['Nebensatz-এ (Dativ Masc. -en)', '..., weil', 'ich', 'mit meinem besten Freund verabredet', 'bin.'],
+      ],
+    },
+  ],
+  rulesBreakdownBn: [
+    'উদ্ধারকারী সংকেত (Rettungs-Signal): ein-এর নিজের লেজ না থাকলে বিশেষণে der-এর জন্য -er (*ein guter Mann*) এবং das-এর জন্য -es (*ein gutes Buch*) বসবে!',
+    'Dativ মানেই ১০০% -en: সামনে ein, kein, mein যাই থাক—Dativ চেনা মাত্রই বিশেষণের শেষে সরাসরি -en বসবে (*mit einem neuen Auto*, *bei meiner lieben Mutter*)!',
+    'Plural মানেই ১০০% -en: meine, deine, keine ইত্যাদির পর বহুবচনে সবসময় -en (*meine alten Freunde*, *keine neuen Nachrichten*)!',
+    'Akkusativ পুংলিঙ্গে -en: einen দেখলেই বিশেষণ সবসময় -en নেয় (*Ich suche einen neuen Job* / *Er hat keinen großen Hunger*)!',
+  ],
+  examTrapsBn: [
+    'ভুল #১ (ein-এর পর ক্লীবলিঙ্গে -e দেওয়া): ভুল: Ich habe ein neu Auto. / Das ist ein schönes Auto, aber ein groß Haus. | কেন ভুল হয়: das neue Auto দেখে একবচনে ein-এর পরেও -e বা শূন্য ভেবে নেওয়া। ein-এর শেষে কোনো সংকেত নেই, তাই das-এর সংকেত -es বিশেষণে বসবেই! | সঠিক: ein neues Auto / ein großes Haus.',
+    'ভুল #২ (ein-এর পর পুংলিঙ্গে -e দেওয়া): ভুল: Er ist ein nett Mann. / ein nette Mann. | কেন ভুল হয়: der nette Mann-এর সাথে গুলিয়ে ফেলা। নির্দিষ্ট আর্টিকেলে der নিজেই সংকেত দেয়, কিন্তু ein-এ সংকেত নেই—তাই der-এর সংকেত -er বিশেষণে যাবে! | সঠিক: ein netter Mann.',
+    'ভুল #৩ (Akkusativ পুংলিঙ্গে -er বসানো): ভুল: Ich trinke einen heißer Kaffee. | কেন ভুল হয়: পুংলিঙ্গ দেখলেই -er দেওয়ার অন্ধ অভ্যাস। Akkusativ-এ আর্টিকেল schon einen হয়ে গেছে, তাই বিশেষণ -en হবে! | সঠিক: Ich trinke einen heißen Kaffee.',
+    'ভুল #৪ (Dativ-এ -em বিশেষণে বসানো): ভুল: mit einem gutem Freund | কেন ভুল হয়: einem-এর m দেখে বিশেষণেও m বসিয়ে দেওয়া। আর্টিকেলে m এসে গেছে, তাই বিশেষণে দুর্বল -en বসবে! | সঠিক: mit einem guten Freund.',
+  ],
+  examples: [
+    makeExample(
+      'affirmative',
+      'Ein alter Mann sitzt dort drüben auf einer hölzernen Bank.',
+      'আইন আল্টার মান জিটসট ডর্ট ড্রিউবেন আউফ আইনার হ্যোলৎসেরনেন বাংক।',
+      'An old man is sitting over there on a wooden bench.',
+      'একজন বৃদ্ধ লোক ওপারে একটি কাঠের বেঞ্চে বসে আছেন।',
+      'Ein alter Mann',
+      'sitzt',
+      'dort drüben auf einer',
+      'hölzernen Bank.',
+    ),
+    makeExample(
+      'affirmative',
+      'Wir haben gestern ein wunderschönes Hotel direkt am Meer gebucht.',
+      'ভিয়ার হাবেন গেস্টার্ন আইন ভুন্ডারশ্যোনেস হোটেল ডিরেক্ট আম মেয়ার গেবুখট।',
+      'We booked a wonderful hotel right by the sea yesterday.',
+      'আমরা গতকাল ঠিক সমুদ্রের পাড়ে একটি চমৎকার সুন্দর হোটেল বুক করেছি।',
+      'Wir',
+      'haben',
+      'gestern ein wunderschönes Hotel direkt am Meer',
+      'gebucht.',
+    ),
+    makeExample(
+      'affirmative',
+      'Ich fahre morgen früh mit einem guten Freund nach Hamburg.',
+      'ইখ ফারে মর্গেন ফ্র্যু মিট আইনেম গুটেন ফ্রয়ন্ট নাখ হামবুর্গ।',
+      'I am traveling to Hamburg tomorrow morning with a good friend.',
+      'আমি কাল সকালে এক ভালো বন্ধুর সাথে হামবুর্গে যাচ্ছি।',
+      'Ich',
+      'fahre',
+      'morgen früh mit einem guten Freund',
+      'nach Hamburg.',
+    ),
+    makeExample(
+      'affirmative',
+      'Meine besten Kollegen haben mir heute herzlich zum Geburtstag gratuliert.',
+      'মাইনে বেস্টেন কোলেগেন হাবেন মিয়ার হয়টে হেয়ার্ৎসলিখ ৎসুম গেবুর্টসটাগ গ্রাটুলিয়ার্ট।',
+      'My best colleagues warmly congratulated me on my birthday today.',
+      'আমার সেরা সহকর্মীরা আজ আমাকে জন্মদিনের আন্তরিক অভিনন্দন জানিয়েছেন।',
+      'Meine besten Kollegen',
+      'haben',
+      'mir heute herzlich zum Geburtstag',
+      'gratuliert.',
+    ),
+    makeExample(
+      'negative',
+      'Er hat bei diesem kalten Wetter leider keinen warmen Pullover angezogen.',
+      'এয়ার হাট বাই ডিজেম কাল্টেন ভেটার লাইডার কাইনেন ভার্মেন পুলোভার আনগেৎসোগেন।',
+      'Unfortunately, he did not put on a warm sweater in this cold weather.',
+      'দুঃখজনকভাবে সে এই ঠান্ডা আবহাওয়ায় কোনো গরম সোয়েটার পরেনি।',
+      'Er',
+      'hat',
+      'leider keinen warmen Pullover',
+      'angezogen.',
+    ),
+    makeExample(
+      'negative',
+      'Das ist wirklich kein leichtes Thema für die mündliche Prüfung.',
+      'দাস ইস্ট ভির্কলিখ কাইন লাইখটেস টেমা ফ্যুয়ার ডি ম্যূন্টলিখ প্র্যুফুং।',
+      'That is really not an easy topic for the oral exam.',
+      'মৌখিক পরীক্ষার জন্য এটি সত্যিই কোনো সহজ বিষয় নয়।',
+      'Das',
+      'ist',
+      'wirklich kein leichtes Thema',
+      'für die Prüfung.',
+    ),
+    makeExample(
+      'negative',
+      'Wir wohnen zurzeit zum Glück nicht in einer lauten Straße.',
+      'ভিয়ার ভোনেন ৎসুরৎসাইট ৎসুম গ্ল্যুক নিখট ইন আইনার লাউটেন শ্ট্রাসে।',
+      'Fortunately, we are not living in a noisy street at present.',
+      'ভাগ্যক্রমে বর্তমানে আমরা কোনো কোলাহলপূর্ণ রাস্তায় বাস করি না।',
+      'Wir',
+      'wohnen',
+      'zurzeit zum Glück nicht',
+      'in einer lauten Straße.',
+    ),
+    makeExample(
+      'negative',
+      'Ich habe gestern Abend keine interessanten Filme im Fernsehen gefunden.',
+      'ইখ হাবে গেস্টার্ন আবেন্ট কাইনে ইন্টেরেসান্টেন ফিল্মে ইম ফেয়ার্নজেহেন গেফুন্ডেন।',
+      'I did not find any interesting movies on television yesterday evening.',
+      'আমি গতকাল সন্ধ্যায় টেলিভিশনে কোনো মজার সিনেমা খুঁজে পাইনি।',
+      'Ich',
+      'habe',
+      'gestern keine interessanten Filme',
+      'gefunden.',
+    ),
+    makeExample(
+      'yesNoQuestion',
+      'Suchst du schon seit mehreren Monaten einen neuen Job in Deutschland?',
+      'জুখস্ট দু শোন জাইট মেহরারেন মোনাটেন কাইনেন নয়েন ইয়ব ইন ডয়চলান্ট?',
+      'Have you been looking for a new job in Germany for several months?',
+      'তুমি কি কয়েক মাস ধরে জার্মানিতে একটি নতুন চাকরি খুঁজছ?',
+      'Suchst',
+      'du',
+      'schon seit Monaten einen neuen Job',
+      'in Deutschland?',
+    ),
+    makeExample(
+      'yesNoQuestion',
+      'Ist das dort drüben ein echtes deutsches Wörterbuch?',
+      'ইস্ট দাস ডর্ট ড্রিউবেন আইন এশ্টেস ডয়চেস ভ্যোরটারবুখ?',
+      'Is that over there a real German dictionary?',
+      'ওপাশের ওটা কি একটি আসল জার্মান অভিধান?',
+      'Ist',
+      'das dort drüben',
+      'ein echtes deutsches',
+      'Wörterbuch?',
+    ),
+    makeExample(
+      'yesNoQuestion',
+      'Wohnst du lieber in einer modernen Wohnung oder in einem alten Haus?',
+      'ভোনস্ট দু লিবার ইন আইনার মডের্নেন ভোনুং ওডার ইন আইনেম আল্টেন হাউস?',
+      'Do you prefer living in a modern apartment or in an old house?',
+      'তুমি কি আধুনিক ফ্ল্যাটে থাকতে বেশি পছন্দ করো নাকি পুরোনো বাড়িতে?',
+      'Wohnst',
+      'du',
+      'lieber in einer modernen Wohnung',
+      'oder im alten Haus?',
+    ),
+    makeExample(
+      'yesNoQuestion',
+      'Hast du deine alten Fotos aus der Schulzeit schon wiedergefunden?',
+      'হাস্ট দু ডাইনে আল্টেন ফটোজ আউস ডেয়ার শুলৎসাইট শোন ভিডারগেফুন্ডেন?',
+      'Have you already found your old photos from school days again?',
+      'তুমি কি স্কুলজীবনের তোমার পুরোনো ছবিগুলো ইতিমধ্যে আবার খুঁজে পেয়েছ?',
+      'Hast',
+      'du',
+      'deine alten Fotos aus der Schulzeit',
+      'wiedergefunden?',
+    ),
+    makeExample(
+      'wQuestion',
+      'Warum kaufst du dir eigentlich keinen schnelleren Laptop für die Arbeit?',
+      'ভারুম কাউফস্ট দু ডিয়ার আইগেন্টলিখ কাইনেন শ্নেলারেন ল্যাপটপ ফ্যুয়ার ডি আরবাইট?',
+      'Why do you actually not buy yourself a faster laptop for work?',
+      'কাজের জন্য তুমি আসলে আরও দ্রুতগতির একটি ল্যাপটপ কিনছ না কেন?',
+      'Warum',
+      'kaufst',
+      'du dir keinen schnelleren Laptop',
+      'für die Arbeit?',
+    ),
+    makeExample(
+      'wQuestion',
+      'Mit welcher netten Kollegin hast du gestern Nachmittag so lange gesprochen?',
+      'মিট ভেলখার নেটটেন কোলেগিন হাস্ট দু গেস্টার্ন নাখমিটটাগ জো লাঙে গেশ্প্রখেন?',
+      'Which kind female colleague did you talk with for so long yesterday afternoon?',
+      'গতকাল বিকেলে তুমি কোন ভদ্র নারী সহকর্মীর সাথে এতক্ষণ কথা বলেছিলে?',
+      'Mit welcher netten Kollegin',
+      'hast',
+      'du gestern so lange',
+      'gesprochen?',
+    ),
+    makeExample(
+      'wQuestion',
+      'Was für ein spannendes Buch liest du denn da gerade?',
+      'ভাস ফ্যুয়ার আইন শ্পানেন্দেস বুখ লিস্ট দু ডেন ডা গেরাডে?',
+      'What kind of exciting book are you reading right there?',
+      'তুমি ওখানে এই মুহূর্তে কী চমৎকার রোমাঞ্চকর বই পড়ছ?',
+      'Was für ein spannendes Buch',
+      'liest',
+      'du denn da',
+      'gerade?',
+    ),
+  ],
+  exercises: [
+    makeExercise(
+      'adj2-01',
+      'fillBlank',
+      'Nominativ পুংলিঙ্গ (der-এর উদ্ধারকারী সংকেত -er) অনুযায়ী সঠিক রূপ বাছুন।',
+      'Dort drüben steht ein ___ Mann (der Mann).',
+      'alter',
+      'Mann পুংলিঙ্গ এবং ein-এর শেষে কোনো সংকেত নেই। তাই der-এর সংকেত -er বিশেষণে বসবে: ein alter Mann। alte নির্দিষ্ট আর্টিকেলের পর বসে।',
+      'Because the article ein has no ending in masculine Nominative, the adjective rescues the gender signal with -er: ein alter Mann.',
+      { choices: ['alter', 'alte', 'alten'] },
+    ),
+    makeExercise(
+      'adj2-02',
+      'fillBlank',
+      'Nominativ ক্লীবলিঙ্গ (das-এর উদ্ধারকারী সংকেত -es) অনুযায়ী সঠিক রূপ বাছুন।',
+      'Das ist wirklich ein ___ Auto (das Auto).',
+      'neues',
+      'das Auto ক্লীবলিঙ্গ এবং ein সংকেতহীন। তাই das-এর সংকেত -es বিশেষণে বসবে: ein neues Auto। neue শুধু নির্দিষ্ট আর্টিকেলে বসে।',
+      'Neuter Nominative with bare ein requires the strong signal -es on the adjective: ein neues Auto.',
+      { choices: ['neues', 'neue', 'neuem'] },
+    ),
+    makeExercise(
+      'adj2-03',
+      'fillBlank',
+      'Akkusativ পুংলিঙ্গ (einen + -en) অনুযায়ী সঠিক বিশেষণ রূপ বেছে নিন।',
+      'Ich trinke jeden Morgen einen ___ Kaffee (der Kaffee).',
+      'heißen',
+      'পুংলিঙ্গ কর্মে আর্টিকেল schon einen হয়ে গেছে, তাই বিশেষণ সবসময় -en নেয়: einen heißen Kaffee। heißer Nominativ-এর জন্য।',
+      'In masculine Accusative with einen, the adjective takes -en: einen heißen Kaffee.',
+      { choices: ['heißen', 'heißer', 'heißes'] },
+    ),
+    makeExercise(
+      'adj2-04',
+      'fillBlank',
+      'Dativ নিয়ম: অনির্দিষ্ট বা পজেসিভ আর্টিকেলের পর Dativ-এ বিশেষণ সবসময় কী নেয়?',
+      'Ich fahre morgen mit einem ___ Freund (der Freund) nach Köln.',
+      'guten',
+      'Dativ দেখলেই (einem, einer, meinem) পেছনের বিশেষণ সবসময় -en নেয়: mit einem guten Freund। gutem ভুল রূপ।',
+      'Every adjective following a Dativ indefinite or possessive article strictly takes -en: einem guten Freund.',
+      { choices: ['guten', 'gutem', 'guter'] },
+    ),
+    makeExercise(
+      'adj2-05',
+      'fillBlank',
+      'পজেসিভ আর্টিকেলের পর বহুবচনে (Plural) বিশেষণের সঠিক রূপ বেছে নিন।',
+      'Meine ___ Freunde (Plural) kommen heute zu Besuch.',
+      'besten',
+      'বহুবচনে (meine, deine, keine) বিশেষণ সবসময় -en নেয়: meine besten Freunde। beste একবচন স্ত্রীলিঙ্গের জন্য।',
+      'Plural adjectives after possessive determiners (meine) strictly take -en: meine besten Freunde.',
+      { choices: ['besten', 'beste', 'bester'] },
+    ),
+    makeExercise(
+      'adj2-06',
+      'transform',
+      '„Der Mann ist alt.“ বাক্যটিকে „ein“-যুক্ত Nominativ বাক্যে রূপান্তর করুন।',
+      'Transformieren Sie: „Der Mann ist alt.“ → „Er ist ein ...“',
+      'Er ist ein alter Mann.',
+      'পুংলিঙ্গ Nominativ-এ ein-এর পর der-এর সংকেত হিসেবে -er বসবে: Er ist ein alter Mann।',
+      'In masculine Nominative, bare ein requires -er on the adjective: Er ist ein alter Mann.',
+      {
+        choices: [
+          'Er ist ein alter Mann.',
+          'Er ist ein alte Mann.',
+          'Er ist ein alten Mann.',
+        ],
+      },
+    ),
+    makeExercise(
+      'adj2-07',
+      'transform',
+      'সবচেয়ে সাধারণ ভুলটি সংশোধন করুন: „Ich kaufe ein neu Handy.“',
+      'Korrigieren Sie: „Ich kaufe ein neu Handy.“ (das Handy)',
+      'Ich kaufe ein neues Handy.',
+      'das Handy ক্লীবলিঙ্গ এবং Akkusativ-এ ein সংকেতহীন থাকে। তাই das-এর সংকেত -es বিশেষণে বসবে: ein neues Handy।',
+      'Neuter Accusative requires the strong ending -es on the adjective after ein: ein neues Handy.',
+      {
+        choices: [
+          'Ich kaufe ein neues Handy.',
+          'Ich kaufe ein neue Handy.',
+          'Ich kaufe einen neuen Handy.',
+        ],
+      },
+    ),
+    makeExercise(
+      'adj2-08',
+      'transform',
+      'Dativ স্ত্রীলিঙ্গে সঠিক রূপযুক্ত বাক্যটি বেছে নিন।',
+      'Welcher Satz mit Dativ Feminin ist völlig richtig?',
+      'Er wohnt bei einer netten Familie.',
+      'bei Dativ নেয় এবং die Familie স্ত্রীলিঙ্গ। einer-এর পর Dativ বিশেষণে সবসময় -en বসে: bei einer netten Familie।',
+      'Dativ feminine with einer requires the adjective ending -en: bei einer netten Familie.',
+      {
+        choices: [
+          'Er wohnt bei einer netten Familie.',
+          'Er wohnt bei einer nette Familie.',
+          'Er wohnt bei einer netter Familie.',
+        ],
+      },
+    ),
+    makeExercise(
+      'adj2-09',
+      'wordOrder',
+      '„Ich suche“ দিয়ে শুরু করে Akkusativ পুংলিঙ্গ বাক্যটি সাজান।',
+      'Start with „Ich suche“.',
+      'Ich suche einen neuen Job.',
+      'Ich suche (Pos 1 ও 2) → einen neuen Job (Akk. Masc. -en)।',
+      'Put Ich suche first, followed by the direct object einen neuen Job.',
+      { tokens: ['Job.', 'einen', 'neuen', 'Ich suche'] },
+    ),
+    makeExercise(
+      'adj2-10',
+      'wordOrder',
+      'শব্দগুলো সাজিয়ে Dativ ক্লীবলিঙ্গের বাক্য তৈরি করুন।',
+      'Make a sentence with Dativ neuter (-en).',
+      'Sie wohnt in einem schönen Haus.',
+      'Sie (Pos 1) → wohnt (Pos 2) → in einem schönen Haus (Dativ Neutrum -en)।',
+      'Place Sie first, verb wohnt second, and in einem schönen Haus at the end.',
+      { tokens: ['Haus.', 'einem', 'schönen', 'Sie', 'wohnt', 'in'] },
+    ),
+  ],
+}
+
+
+
+
 // পরবর্তীতে এখানে a2Kapitel23 ও a2Kapitel24 যোগ হবে
-export const a2Kapitel22_24: GrammarRule[] = [a2Kapitel22, a2Kapitel23, //a2Kapitel24
+export const a2Kapitel22_24: GrammarRule[] = [a2Kapitel22, a2Kapitel23, a2Kapitel24
     ]
