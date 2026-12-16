@@ -23,6 +23,8 @@ export type ModuleQuestion = {
   evidence: string
   keyword: string
   synonym: string
+  evidenceKeywords?: string[]
+  targetClue?: BilingualText
   xrayEn: string
   xrayBn: string
   distractorTrap?: BilingualText

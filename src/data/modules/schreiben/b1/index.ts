@@ -1,5 +1,5 @@
 import type { WritingTask, WritingPhrase } from '../../../../types/modules'
-import { schreibenB1Lesson1 } from './lesson1'
+import { schreibenB1Lesson1, schreibenRedemittelB1Lesson1 } from './lesson1'
 import { schreibenB1Lesson2 } from './lesson2'
 import { schreibenB1Lesson3 } from './lesson3'
 import { schreibenB1Lesson4 } from './lesson4'
@@ -19,10 +19,6 @@ import { schreibenB1Lesson17 } from './lesson17'
 import { schreibenB1Lesson18 } from './lesson18'
 import { schreibenB1Lesson19 } from './lesson19'
 import { schreibenB1Lesson20 } from './lesson20'
-import { schreibenRedemittelB1Lesson1 } from './lesson1'
-import { schreibenRedemittelB1Lesson6_10 } from './lesson6_10'
-import { schreibenRedemittelB1Lesson11_15 } from './lesson11_15'
-import { schreibenRedemittelB1Lesson16_20 } from './lesson16_20'
 
 export const schreibenTasksB1: WritingTask[] = [
   ...schreibenB1Lesson1,
@@ -49,7 +45,4 @@ export const schreibenTasksB1: WritingTask[] = [
 
 export const schreibenRedemittelB1: WritingPhrase[] = [
   ...schreibenRedemittelB1Lesson1,
-  ...schreibenRedemittelB1Lesson6_10,
-  ...schreibenRedemittelB1Lesson11_15,
-  ...schreibenRedemittelB1Lesson16_20,
 ]

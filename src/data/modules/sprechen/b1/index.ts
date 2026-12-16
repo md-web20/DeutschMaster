@@ -1,9 +1,9 @@
 import type { DiscussionPrompt, PlanningTask, PresentationTopic, SpeakingPhrase, SpeakingTaskItem } from '../../../../types/modules'
-import { sprechenB1Lesson1 } from './lesson1'
-import { sprechenB1Lesson2 } from './lesson2'
-import { sprechenB1Lesson3 } from './lesson3'
-import { sprechenB1Lesson4 } from './lesson4'
-import { sprechenB1Lesson5 } from './lesson5'
+import { sprechenB1Lesson1, sprechenRedemittelB1Lesson1 } from './lesson1'
+import { sprechenB1Lesson2, sprechenRedemittelB1Lesson2 } from './lesson2'
+import { sprechenB1Lesson3, sprechenRedemittelB1Lesson3 } from './lesson3'
+import { sprechenB1Lesson4, sprechenRedemittelB1Lesson4 } from './lesson4'
+import { sprechenB1Lesson5, sprechenRedemittelB1Lesson5 } from './lesson5'
 import { sprechenB1Lesson6 } from './lesson6'
 import { sprechenB1Lesson7 } from './lesson7'
 import { sprechenB1Lesson8 } from './lesson8'
@@ -19,10 +19,6 @@ import { sprechenB1Lesson17 } from './lesson17'
 import { sprechenB1Lesson18 } from './lesson18'
 import { sprechenB1Lesson19 } from './lesson19'
 import { sprechenB1Lesson20 } from './lesson20'
-import { sprechenRedemittelB1Lesson1 } from './lesson1'
-import { sprechenRedemittelB1Lesson6_10 } from './lesson6_10'
-import { sprechenRedemittelB1Lesson11_15 } from './lesson11_15'
-import { sprechenRedemittelB1Lesson16_20 } from './lesson16_20'
 
 export const sprechenB1Lessons: SpeakingTaskItem[] = [
   ...sprechenB1Lesson1,
@@ -59,7 +55,8 @@ for (const item of sprechenB1Lessons) {
 
 export const sprechenRedemittelB1: SpeakingPhrase[] = [
   ...sprechenRedemittelB1Lesson1,
-  ...sprechenRedemittelB1Lesson6_10,
-  ...sprechenRedemittelB1Lesson11_15,
-  ...sprechenRedemittelB1Lesson16_20,
+  ...sprechenRedemittelB1Lesson2,
+  ...sprechenRedemittelB1Lesson3,
+  ...sprechenRedemittelB1Lesson4,
+  ...sprechenRedemittelB1Lesson5,
 ]

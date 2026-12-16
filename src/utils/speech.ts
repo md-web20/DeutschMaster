@@ -40,12 +40,14 @@ type SpeechStep = {
   pitch?: number
   voice?: SpeechSynthesisVoice
   audioUrl?: string
+  errorMessage?: string
 }
 
 export const VOICE_MODE_STORAGE_KEY = 'deutschmaster.voiceMode.v1'
 
 let activeSequence = 0
 let pauseTimer: number | undefined
+let audioTimeoutTimer: number | undefined
 let activeAudio: HTMLAudioElement | undefined
 
 function speechRate(speed: SpeechSpeed): number {
@@ -54,11 +56,41 @@ function speechRate(speed: SpeechSpeed): number {
   return 1
 }
 
-function getSpeechSynthesis(): SpeechSynthesis {
-  if (!('speechSynthesis' in window)) {
-    throw new Error('Speech synthesis is not available in this browser.')
+function getSpeechSynthesis(): SpeechSynthesis | undefined {
+  return 'speechSynthesis' in window ? window.speechSynthesis : undefined
+}
+
+function cleanBengaliText(text: string): string {
+  return text.normalize('NFC')
+    .replace(/\//gu, ' ')
+    .replace(/[()]/gu, ' ')
+    .replace(/\[/gu, ' ')
+    .replace(/\]/gu, ' ')
+    .replace(/[{}]/gu, ' ')
+    .replace(/[A-Za-z]+(?:['’-][A-Za-z]+)*/gu, ' ')
+    .replace(/[^\u0980-\u09FF\u0964\u0965\s]/gu, ' ')
+    .replace(/\s+/gu, ' ')
+    .trim()
+}
+
+function bengaliSpeechStep(text: string): SpeechStep {
+  const synthesis = getSpeechSynthesis()
+  const voice = synthesis?.getVoices().find((candidate) =>
+    /^bn(?:-|$)/i.test(candidate.lang) || /bangla|bengali/i.test(candidate.name),
+  )
+  if (voice) return { text, lang: voice.lang, rate: 1, voice }
+
+  const cleanText = cleanBengaliText(text)
+  if (!cleanText) {
+    return {
+      text: '',
+      lang: 'bn-BD',
+      rate: 1,
+      errorMessage: 'No Bengali text is available to speak.',
+    }
   }
-  return window.speechSynthesis
+  const url = `https://translate.google.com/translate_tts?ie=UTF-8&tl=bn&client=tw-ob&q=${encodeURIComponent(cleanText)}`
+  return { text: cleanText, lang: 'bn-BD', rate: 1, audioUrl: url }
 }
 
 function cancelCurrentSequence(): void {
@@ -67,24 +99,35 @@ function cancelCurrentSequence(): void {
     window.clearTimeout(pauseTimer)
     pauseTimer = undefined
   }
+  if (audioTimeoutTimer !== undefined) {
+    window.clearTimeout(audioTimeoutTimer)
+    audioTimeoutTimer = undefined
+  }
   if (activeAudio) {
     activeAudio.onended = null
     activeAudio.onerror = null
+    activeAudio.onabort = null
     activeAudio.pause()
     activeAudio = undefined
   }
-  getSpeechSynthesis().cancel()
+  getSpeechSynthesis()?.cancel()
 }
 
 function startSequence(
   steps: SpeechStep[],
   onComplete?: () => void,
-  onError?: () => void,
+  onError?: (message: string) => void,
   pauseMs = 250,
 ): void {
   cancelCurrentSequence()
   const sequenceId = activeSequence
   const synthesis = getSpeechSynthesis()
+
+  function fail(message: string): void {
+    if (sequenceId !== activeSequence) return
+    activeSequence += 1
+    onError?.(message)
+  }
 
   function playStep(index: number): void {
     if (sequenceId !== activeSequence) return
@@ -106,25 +149,60 @@ function startSequence(
       }, pauseMs)
     }
 
+    if (step.errorMessage) {
+      fail(step.errorMessage)
+      return
+    }
+
     if (step.audioUrl) {
-      const audio = new Audio(step.audioUrl)
+      let audio: HTMLAudioElement
+      try {
+        audio = new Audio(step.audioUrl)
+      } catch {
+        fail('Bengali audio could not be initialized.')
+        return
+      }
       activeAudio = audio
       const playback = new Promise<void>((resolve, reject) => {
         audio.onended = () => resolve()
         audio.onerror = () => reject(new Error('Bengali audio could not be played.'))
+        audio.onabort = () => reject(new Error('Bengali audio playback was interrupted.'))
+        const timeoutMs = Math.min(180_000, Math.max(15_000, step.text.length * 650))
+        audioTimeoutTimer = window.setTimeout(
+          () => reject(new Error('Bengali audio playback timed out before it finished.')),
+          timeoutMs,
+        )
         audio.play().catch(reject)
       })
       void playback.then(() => {
         if (sequenceId !== activeSequence) return
+        if (audioTimeoutTimer !== undefined) {
+          window.clearTimeout(audioTimeoutTimer)
+          audioTimeoutTimer = undefined
+        }
+        audio.onended = null
+        audio.onerror = null
+        audio.onabort = null
         activeAudio = undefined
         advance()
-      }).catch(() => {
+      }).catch((error: unknown) => {
         if (sequenceId !== activeSequence) return
+        if (audioTimeoutTimer !== undefined) {
+          window.clearTimeout(audioTimeoutTimer)
+          audioTimeoutTimer = undefined
+        }
+        audio.onended = null
+        audio.onerror = null
+        audio.onabort = null
+        audio.pause()
         activeAudio = undefined
-        activeSequence += 1
-        onError?.()
-        onComplete?.()
+        fail(error instanceof Error ? error.message : 'Bengali audio could not be played.')
       })
+      return
+    }
+
+    if (!synthesis) {
+      fail('Speech synthesis is not available in this browser.')
       return
     }
 
@@ -139,11 +217,13 @@ function startSequence(
     }
     utterance.onerror = () => {
       if (sequenceId !== activeSequence) return
-      activeSequence += 1
-      onError?.()
-      onComplete?.()
+      fail('Speech playback could not continue.')
     }
-    synthesis.speak(utterance)
+    try {
+      synthesis.speak(utterance)
+    } catch {
+      fail('Speech playback could not start.')
+    }
   }
 
   playStep(0)
@@ -176,6 +256,21 @@ export function speakGerman(text: string, speed: SpeechSpeed = 'normal'): void {
   startSequence([{ text, lang: 'de-DE', rate: speechRate(speed) }], undefined, undefined, 0)
 }
 
+export function speakText(
+  text: string,
+  lang: 'de' | 'en' | 'bn',
+  onComplete?: () => void,
+  onNotice?: (message: string) => void,
+): void {
+  const step = lang === 'bn'
+    ? bengaliSpeechStep(text)
+    : { text, lang: lang === 'de' ? 'de-DE' : 'en-US', rate: 1 }
+  startSequence([step], onComplete, (message) => {
+    if (onNotice) onNotice(message)
+    else console.error(message)
+  }, 0)
+}
+
 export function speakMultilingual(
   text: MultilingualSpeechText,
   mode: VoiceMode,
@@ -191,22 +286,12 @@ export function speakMultilingual(
   }
 
   if (mode === 'de-bn' || mode === 'de-en-bn') {
-    if (text.bn) {
-      const banglaVoice = getSpeechSynthesis().getVoices().find((voice) =>
-        /^bn-(?:BD|IN)$/i.test(voice.lang) || /bangla|bengali/i.test(voice.name),
-      )
-      if (banglaVoice) {
-        steps.push({ text: text.bn, lang: banglaVoice.lang, rate: 1, voice: banglaVoice })
-      } else {
-        const cleanBanglaText = text.bn.normalize('NFC').replace(/\s+/g, ' ').trim()
-        const audioUrl = `https://translate.google.com/translate_tts?ie=UTF-8&tl=bn&client=tw-ob&q=${encodeURIComponent(cleanBanglaText)}`
-        steps.push({ text: cleanBanglaText, lang: 'bn-BD', rate: 1, audioUrl })
-      }
-    }
+    if (text.bn) steps.push(bengaliSpeechStep(text.bn))
   }
 
-  startSequence(steps, onComplete, () => {
-    onNotice?.('Speech playback could not continue. Check that your browser has speech voices enabled.')
+  startSequence(steps, onComplete, (message) => {
+    if (onNotice) onNotice(message)
+    else console.error(message)
   }, pauseMs)
 }
 

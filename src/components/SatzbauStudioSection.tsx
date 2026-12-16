@@ -8,7 +8,7 @@ import { vocab } from '../data/vocab'
 import type { Level, UiLang, UserProgress, VocabCategory, VocabItem } from '../types/app'
 import { VOCAB_CATEGORY_META } from '../types/app'
 import { speakGerman } from '../utils/speech'
-import { createVocabPracticeExercises } from '../utils/vocabSentenceBuilder'
+import { createVocabPracticeExercises, createVocabWordFamilyCards } from '../utils/vocabSentenceBuilder'
 
 type StudioTab = 'guided' | 'teacher' | 'context' | 'weaknesses'
 
@@ -148,11 +148,18 @@ function passageDetails(passage: ContextPassage, lang: UiLang) {
 }
 
 function lessonTokens(sentence: string): string[] {
-  return sentence.match(/[\p{L}\p{M}]+(?:['’-][\p{L}\p{M}]+)*|[0-9]+|[.,!?;:]/gu) ?? []
+  return sentence.match(/[\p{L}\p{M}]+(?:['’-][\p{L}\p{M}]+)*|[0-9]+|[^\s\p{L}\p{N}]/gu) ?? []
 }
 
 function formatTokens(tokens: string[]): string {
-  return tokens.join(' ').replace(/\s+([,!?;:.])/g, '$1')
+  const closingPunctuation = new Set([',', '.', '!', '?', ';', ':', '…', ')', ']', '}', '»', '”', '“'])
+  const openingPunctuation = new Set(['(', '[', '{', '„', '«'])
+  return tokens.reduce((sentence, token, index) => {
+    if (!sentence) return token
+    return closingPunctuation.has(token) || openingPunctuation.has(tokens[index - 1])
+      ? `${sentence}${token}`
+      : `${sentence} ${token}`
+  }, '')
 }
 
 function filterVocabulary(level: Level | 'all', category: VocabCategory | 'all', searchText: string): VocabItem[] {
@@ -206,9 +213,10 @@ export function SatzbauStudioSection({ lang, progress, onProgressChange }: Satzb
   const [selectedVocabIndex, setSelectedVocabIndex] = useState(0)
   const [vocabExerciseIndex, setVocabExerciseIndex] = useState(0)
   const [vocabBuiltTokens, setVocabBuiltTokens] = useState<number[]>([])
+  const [showVocabModel, setShowVocabModel] = useState(false)
   const [completedVocabExercises, setCompletedVocabExercises] = useState<string[]>([])
   const [vocabFreeWrite, setVocabFreeWrite] = useState('')
-  const [vocabFreeWriteChecked, setVocabFreeWriteChecked] = useState(false)
+  const [vocabFreeWriteResult, setVocabFreeWriteResult] = useState<GermanAnalysisResult | null>(null)
   const [sandboxText, setSandboxText] = useState('')
   const [sandboxResult, setSandboxResult] = useState<GermanAnalysisResult | null>(null)
   const [selectedDrill, setSelectedDrill] = useState(0)
@@ -229,6 +237,10 @@ export function SatzbauStudioSection({ lang, progress, onProgressChange }: Satzb
     () => currentVocab ? createVocabPracticeExercises(currentVocab) : [],
     [currentVocab],
   )
+  const vocabWordFamilyCards = useMemo(
+    () => currentVocab ? createVocabWordFamilyCards(currentVocab) : [],
+    [currentVocab],
+  )
   const vocabExercise = vocabExercises[vocabExerciseIndex]
   const vocabModelTokens = useMemo(
     () => vocabExercise ? lessonTokens(vocabExercise.sentence) : [],
@@ -241,10 +253,6 @@ export function SatzbauStudioSection({ lang, progress, onProgressChange }: Satzb
   const vocabBuiltSentence = formatTokens(vocabBuiltTokens.map((index) => vocabModelTokens[index]))
   const vocabBuiltCorrect = !!vocabExercise
     && vocabBuiltSentence.toLocaleLowerCase('de-DE') === vocabExercise.sentence.toLocaleLowerCase('de-DE')
-  const liveVocabResult = useMemo(
-    () => analyzeGermanSentence(vocabFreeWrite, currentVocab ? { targetWords: [currentVocab.word] } : undefined),
-    [currentVocab, vocabFreeWrite],
-  )
   const unit = satzbauUnits[unitIndex]
   const level = unit.ladder[ladderIndex]
   const modelTokens = useMemo(() => lessonTokens(level.sentence), [level.sentence])
@@ -271,9 +279,10 @@ export function SatzbauStudioSection({ lang, progress, onProgressChange }: Satzb
     setGuidedStep(0)
     setVocabExerciseIndex(0)
     setVocabBuiltTokens([])
+    setShowVocabModel(false)
     setCompletedVocabExercises([])
     setVocabFreeWrite('')
-    setVocabFreeWriteChecked(false)
+    setVocabFreeWriteResult(null)
   }
 
   function chooseUnit(index: number) {
@@ -327,6 +336,15 @@ export function SatzbauStudioSection({ lang, progress, onProgressChange }: Satzb
       setCompletedVocabExercises((completed) => completed.includes(vocabExercise.id)
         ? completed
         : [...completed, vocabExercise.id])
+    } else {
+      setCompletedVocabExercises((completed) => completed.filter((id) => id !== vocabExercise.id))
+    }
+  }
+
+  function removeVocabToken(position: number) {
+    setVocabBuiltTokens((current) => current.filter((_, index) => index !== position))
+    if (vocabExercise) {
+      setCompletedVocabExercises((completed) => completed.filter((id) => id !== vocabExercise.id))
     }
   }
 
@@ -335,11 +353,13 @@ export function SatzbauStudioSection({ lang, progress, onProgressChange }: Satzb
       setCompletedVocabExercises((completed) => completed.filter((id) => id !== vocabExercise.id))
     }
     setVocabBuiltTokens([])
+    setShowVocabModel(false)
   }
 
   function checkVocabFreeWrite() {
-    setVocabFreeWriteChecked(true)
-    trackIssues(liveVocabResult.issues, onProgressChange)
+    const result = analyzeGermanSentence(vocabFreeWrite, currentVocab ? { targetWords: [currentVocab.word] } : undefined)
+    setVocabFreeWriteResult(result)
+    trackIssues(result.issues, onProgressChange)
   }
 
   function checkFreeWrite() {
@@ -565,13 +585,13 @@ export function SatzbauStudioSection({ lang, progress, onProgressChange }: Satzb
                 <>
                   <div className="studio-stepper">
                     {[
-                      copy(lang, 'Word introduction', 'শব্দ পরিচিতি'),
-                      copy(lang, 'Token practice', 'টোকেন অনুশীলন'),
-                      copy(lang, 'Write on your own', 'নিজে লিখুন'),
+                      copy(lang, 'Word family', 'শব্দ পরিবার'),
+                      copy(lang, '7-level sentence ladder', '৭-স্তরের বাক্য গঠন'),
+                      copy(lang, 'Write & teacher check', 'নিজে লিখুন · শিক্ষক যাচাই'),
                     ].map((label, index) => {
                       const complete = index === 0 ? guidedStep > 0
                         : index === 1 ? vocabExercises.length > 0 && completedVocabExercises.length === vocabExercises.length
-                          : vocabFreeWriteChecked
+                          : vocabFreeWriteResult !== null
                       const number = uiStepNumber(lang, index)
                       return <button type="button" className={guidedStep === index ? 'active' : ''} key={label} onClick={() => setGuidedStep(index)}>
                         <span>{complete ? '✓' : number}</span>{copy(lang, `Step ${index + 1}`, `ধাপ ${number}`)} · {label}<ChevronRight size={15} />
@@ -581,6 +601,7 @@ export function SatzbauStudioSection({ lang, progress, onProgressChange }: Satzb
 
                   {guidedStep === 0 && (
                     <section className="studio-step-panel">
+                      <div className="studio-subheading"><div><span className="section-kicker">{copy(lang, 'STEP 1', 'ধাপ ১')}</span><h3>{copy(lang, 'Word family & natural chunks', 'শব্দ পরিবার ও স্বাভাবিক শব্দবন্ধ')}</h3></div><BookOpen size={20} /></div>
                       <div className="studio-vocab-word-card">
                         <div className="studio-vocab-word-heading">
                           {currentVocabArticle && <span className={`studio-vocab-article ${currentVocabArticle.toLocaleLowerCase('de-DE').startsWith('der') ? 'article-der' : currentVocabArticle.toLocaleLowerCase('de-DE').startsWith('die') ? 'article-die' : 'article-das'}`}>{currentVocabArticle}</span>}
@@ -588,67 +609,89 @@ export function SatzbauStudioSection({ lang, progress, onProgressChange }: Satzb
                           <span className="grammar-level-pill">{currentVocab.level}</span>
                         </div>
                         <span className="studio-vocab-category">{copy(lang, VOCAB_CATEGORY_META.find((category) => category.id === currentVocab.category)?.labelEn ?? currentVocab.category, VOCAB_CATEGORY_META.find((category) => category.id === currentVocab.category)?.labelBn ?? currentVocab.category)}</span>
-                        <div className="studio-vocab-detail-grid">
-                          <div><strong>{copy(lang, 'Plural / forms', 'বহুবচন / রূপ')}</strong><p lang="de">{currentVocab.pluralOrForms}</p></div>
-                          <div><strong>{copy(lang, 'Word parts', 'শব্দের অংশ')}</strong><p>{currentVocab.wordSplitter ?? copy(lang, 'No word breakdown provided', 'শব্দের অংশ যোগ করা হয়নি')}</p></div>
-                          {currentVocab.pronunciationBn && <div><strong>{copy(lang, 'Pronunciation', 'উচ্চারণ')}</strong><p lang="bn">{currentVocab.pronunciationBn}</p></div>}
-                        </div>
                         <div className="studio-vocab-meanings">
                           <strong>{copy(lang, 'Meaning', 'অর্থ')}</strong>
                           <p lang="bn">{currentVocab.meaningBn}</p>
                           <p lang="en">{currentVocab.meaningEn}</p>
+                          {currentVocab.pronunciationBn && <p className="studio-vocab-pronunciation" lang="bn">🗣️ {currentVocab.pronunciationBn}</p>}
                         </div>
                       </div>
-                      <article className="studio-vocab-example">
-                        <div className="studio-subheading"><div><span className="section-kicker">{copy(lang, 'OFFICIAL EXAMPLE', 'মূল উদাহরণ')}</span><h3>{copy(lang, 'Hear it in context', 'প্রসঙ্গে শুনুন')}</h3></div></div>
-                        <p className="studio-vocab-example-de" lang="de"><strong>{currentVocab.exampleDe}</strong><AudioButton text={currentVocab.exampleDe} lang={lang} /></p>
-                        {currentVocab.examplePronunciationBn && <p className="studio-vocab-pronunciation" lang="bn">🗣️ {currentVocab.examplePronunciationBn}</p>}
-                        <p className="studio-translation-block">{translated(lang, currentVocab.exampleEn, currentVocab.exampleBn)}</p>
-                      </article>
-                      <button type="button" className="primary-button studio-next" onClick={() => setGuidedStep(1)}>{copy(lang, 'Start token practice', 'টোকেন অনুশীলন শুরু করুন')} <ArrowRight size={15} /></button>
+                      <div className="studio-word-family">
+                        {vocabWordFamilyCards.map((card) => (
+                          <article className="studio-family-card studio-vocab-family-card" key={card.id}>
+                            <span>{copy(lang, card.titleEn, card.titleBn)}</span>
+                            <h4 lang="de">{card.term}<AudioButton text={card.term} lang={lang} /></h4>
+                            <p>{translated(lang, card.meaningEn, card.meaningBn)}</p>
+                            {card.details.length > 0 && <div className="studio-vocab-card-details">
+                              {card.details.map((detail) => <div key={detail.labelEn}><strong>{copy(lang, detail.labelEn, detail.labelBn)}</strong><span lang="de">{detail.value}</span></div>)}
+                            </div>}
+                            <div className="studio-vocab-card-example">
+                              <p lang="de"><strong>{card.exampleDe}</strong><AudioButton text={card.exampleDe} lang={lang} /></p>
+                              <span className="studio-translation-block">{translated(lang, card.exampleEn, card.exampleBn)}</span>
+                            </div>
+                          </article>
+                        ))}
+                      </div>
+                      <button type="button" className="primary-button studio-next" onClick={() => setGuidedStep(1)}>{copy(lang, 'Continue to the 7-level ladder', '৭ স্তরের বাক্য-সিঁড়িতে যান')} <ArrowRight size={15} /></button>
                     </section>
                   )}
 
                   {guidedStep === 1 && vocabExercise && (
                     <section className="studio-step-panel">
                       <div className="studio-subheading">
-                        <div><span className="section-kicker">{copy(lang, 'STEP 2 · PRACTISE FIRST', 'ধাপ ২ · প্রথমে অনুশীলন')}</span><h3>{copy(lang, 'Build the sentence from tokens', 'টোকেন সাজিয়ে বাক্য তৈরি করুন')}</h3></div>
+                        <div><span className="section-kicker">{copy(lang, 'STEP 2 · 7 LEVELS', 'ধাপ ২ · ৭টি স্তর')}</span><h3>{copy(lang, 'Sentence expansion ladder · Satzbau-Treppe', 'বাক্য গঠনের ৭টি স্তর · Satzbau-Treppe')}</h3></div>
                         <span className="grammar-level-pill">{completedVocabExercises.length} / {vocabExercises.length}</span>
                       </div>
-                      <nav className="studio-vocab-exercise-list" aria-label={copy(lang, 'Token exercises', 'টোকেন অনুশীলন')}>
-                        {vocabExercises.map((exercise, index) => <button type="button" key={exercise.id} className={vocabExerciseIndex === index ? 'active' : ''} onClick={() => { setVocabExerciseIndex(index); setVocabBuiltTokens([]) }}>
-                          <span>{completedVocabExercises.includes(exercise.id) ? '✓' : index + 1}</span>{copy(lang, exercise.titleEn, exercise.titleBn)}
-                        </button>)}
-                      </nav>
-                      <div className="studio-pattern-note"><Lightbulb size={17} /><span className="studio-translation-block">{translated(lang, vocabExercise.explanationEn, vocabExercise.explanationBn)}</span></div>
-                      <p className="studio-builder-label">{copy(lang, 'Tap each word token to rebuild the model sentence', 'নমুনা বাক্যটি সাজাতে প্রতিটি শব্দের টোকেনে চাপ দিন')}</p>
-                      <div className="studio-built-zone" aria-live="polite">
-                        {vocabBuiltTokens.length
-                          ? vocabBuiltTokens.map((tokenIndex, position) => <button type="button" className="studio-token selected" key={`${tokenIndex}-${position}`} onClick={() => setVocabBuiltTokens((current) => current.filter((_, index) => index !== position))}>{vocabModelTokens[tokenIndex]}</button>)
-                          : <span>{copy(lang, 'Your sentence will appear here…', 'আপনার বাক্য এখানে দেখা যাবে…')}</span>}
+                      <div className="studio-ladder-layout">
+                        <nav className="studio-ladder-levels" aria-label={copy(lang, 'Sentence expansion levels', 'বাক্য সম্প্রসারণের স্তর')}>
+                          {vocabExercises.map((exercise, index) => <button type="button" className={vocabExerciseIndex === index ? 'active' : ''} key={exercise.id} onClick={() => { setVocabExerciseIndex(index); setVocabBuiltTokens([]); setShowVocabModel(false) }}>
+                            <span>{completedVocabExercises.includes(exercise.id) ? '✓' : exercise.level}</span><small>{copy(lang, exercise.titleEn, exercise.titleBn)}</small>
+                          </button>)}
+                        </nav>
+                        <div className="studio-ladder-content">
+                          <div className="studio-pattern-note"><Lightbulb size={17} /><span className="studio-translation-block">{translated(lang, vocabExercise.explanationEn, vocabExercise.explanationBn)}</span></div>
+                          <div className="studio-ladder-pattern"><strong>{copy(lang, 'Grammar pattern', 'ব্যাকরণ কাঠামো')}</strong><code>{vocabExercise.pattern}</code><AudioButton text={vocabExercise.sentence} lang={lang} /></div>
+                          <p className="studio-builder-label">{copy(lang, 'Tap the word tokens to build the model sentence', 'শব্দের টোকেনে চাপ দিয়ে নমুনা বাক্য তৈরি করুন')}</p>
+                          <div className="studio-built-zone" aria-live="polite">
+                            {vocabBuiltTokens.length
+                              ? vocabBuiltTokens.map((tokenIndex, position) => <button type="button" className="studio-token selected" key={`${tokenIndex}-${position}`} onClick={() => removeVocabToken(position)}>{vocabModelTokens[tokenIndex]}</button>)
+                              : <span>{copy(lang, 'Your sentence will appear here…', 'আপনার বাক্য এখানে দেখা যাবে…')}</span>}
+                          </div>
+                          <div className="studio-token-bank">
+                            {shuffledVocabTokenIndexes.map((tokenIndex) => vocabBuiltTokens.includes(tokenIndex) ? null : <button type="button" className="studio-token" key={`${tokenIndex}-${vocabModelTokens[tokenIndex]}`} onClick={() => addVocabToken(tokenIndex)}>{vocabModelTokens[tokenIndex]}</button>)}
+                          </div>
+                          <div className="studio-builder-actions">
+                            <button type="button" className="secondary-button" onClick={resetVocabExercise}><RotateCcw size={14} />{copy(lang, 'Reset', 'আবার শুরু')}</button>
+                            <button type="button" className="quiet-button" aria-expanded={showVocabModel} onClick={() => setShowVocabModel((visible) => !visible)}>{copy(lang, showVocabModel ? 'Hide model sentence' : 'Show model sentence', showVocabModel ? 'নমুনা বাক্য লুকান' : 'নমুনা বাক্য দেখুন')}</button>
+                          </div>
+                          {showVocabModel && <div className="studio-model-answer">
+                            <p lang="de"><strong>{vocabExercise.sentence}</strong><AudioButton text={vocabExercise.sentence} lang={lang} /></p>
+                            <span>{vocabExercise.pattern}</span>
+                          </div>}
+                          {vocabBuiltTokens.length === vocabModelTokens.length && <div className={`studio-model-answer ${vocabBuiltCorrect ? 'correct' : 'incorrect'}`}>
+                            <p lang="de"><strong>{vocabBuiltSentence}</strong></p>
+                            <span>{vocabBuiltCorrect ? copy(lang, 'Correct sentence order!', 'বাক্যের শব্দক্রম সঠিক!') : copy(lang, `Compare your order with the model: ${vocabExercise.sentence}`, `নমুনার সঙ্গে শব্দক্রম মিলিয়ে দেখুন: ${vocabExercise.sentence}`)}</span>
+                          </div>}
+                        </div>
                       </div>
-                      <div className="studio-token-bank">
-                        {shuffledVocabTokenIndexes.map((tokenIndex) => vocabBuiltTokens.includes(tokenIndex) ? null : <button type="button" className="studio-token" key={`${tokenIndex}-${vocabModelTokens[tokenIndex]}`} onClick={() => addVocabToken(tokenIndex)}>{vocabModelTokens[tokenIndex]}</button>)}
-                      </div>
-                      <div className="studio-builder-actions">
-                        <button type="button" className="secondary-button" onClick={resetVocabExercise}><RotateCcw size={14} />{copy(lang, 'Reset', 'আবার শুরু')}</button>
-                        {vocabBuiltCorrect && <div className="studio-model-answer correct"><p lang="de"><strong>{vocabBuiltSentence}</strong><AudioButton text={vocabExercise.sentence} lang={lang} /></p><span>{copy(lang, 'Correct sentence order!', 'বাক্যের শব্দক্রম সঠিক!')}</span></div>}
+                      <div className="studio-ladder-controls">
+                        <button type="button" className="secondary-button" disabled={vocabExerciseIndex === 0} onClick={() => { setVocabExerciseIndex((index) => index - 1); setVocabBuiltTokens([]); setShowVocabModel(false) }}>{copy(lang, 'Previous level', 'আগের স্তর')}</button>
+                        <button type="button" className="primary-button" disabled={vocabExerciseIndex === vocabExercises.length - 1} onClick={() => { setVocabExerciseIndex((index) => index + 1); setVocabBuiltTokens([]); setShowVocabModel(false) }}>{copy(lang, 'Next level', 'পরের স্তর')} <ArrowRight size={15} /></button>
                       </div>
                       {vocabExercises.length > 0 && completedVocabExercises.length === vocabExercises.length && (
                         <button type="button" className="studio-practice-complete" onClick={() => setGuidedStep(2)}>{copy(lang, 'Excellent! Write your own sentence in Step 3 →', 'চমৎকার! এবার ধাপ ৩-এ নিজে একা বাক্য লিখুন →')}</button>
                       )}
+                      {completedVocabExercises.length !== vocabExercises.length && <button type="button" className="primary-button studio-next" onClick={() => setGuidedStep(2)}>{copy(lang, 'Continue to Step 3', 'ধাপ ৩-এ যান')} <ArrowRight size={15} /></button>}
                     </section>
                   )}
 
                   {guidedStep === 2 && (
                     <section className="studio-step-panel studio-write-panel">
                       <div className="studio-subheading"><div><span className="section-kicker">{copy(lang, 'STEP 3 · WRITE ON YOUR OWN', 'ধাপ ৩ · নিজে বাক্য লিখুন')}</span><h3>{copy(lang, 'Use this exact word in an original sentence', 'এই শব্দটি দিয়ে নিজের জার্মান বাক্য লিখুন')}</h3></div><Sparkles size={20} /></div>
-                      <div className="studio-prompt-card"><strong>{copy(lang, 'Your challenge', 'আপনার চ্যালেঞ্জ')}</strong><p>{copy(lang, `Write an original sentence using “${currentVocab.word}”.`, `“${currentVocab.word}” শব্দটি ব্যবহার করে একটি নতুন বাক্য লিখুন।`)}</p></div>
                       <label className="studio-textarea-label" htmlFor="studio-vocab-write">{copy(lang, 'Your German sentence', 'আপনার জার্মান বাক্য')}</label>
-                      <textarea id="studio-vocab-write" className="studio-textarea" value={vocabFreeWrite} onChange={(event) => { setVocabFreeWrite(event.target.value); setVocabFreeWriteChecked(false) }} placeholder={copy(lang, `Write a sentence with ${currentVocab.word}…`, `${currentVocab.word} দিয়ে একটি বাক্য লিখুন…`)} rows={4} />
-                      {vocabFreeWrite.trim() && <div className="studio-live-note">{copy(lang, `${liveVocabResult.issues.length} suggestion(s) detected live.`, `লাইভে ${liveVocabResult.issues.length}টি পরামর্শ পাওয়া গেছে।`)}</div>}
+                      <textarea id="studio-vocab-write" className="studio-textarea" value={vocabFreeWrite} onChange={(event) => { setVocabFreeWrite(event.target.value); setVocabFreeWriteResult(null) }} placeholder={copy(lang, 'Write an original German sentence…', 'নিজের একটি জার্মান বাক্য লিখুন…')} rows={4} />
                       <button type="button" className="primary-button" disabled={!vocabFreeWrite.trim()} onClick={checkVocabFreeWrite}>{copy(lang, 'Check with teacher', 'শিক্ষকের কাছে যাচাই করুন')} <ArrowRight size={15} /></button>
-                      {vocabFreeWriteChecked && <FeedbackList lang={lang} result={liveVocabResult} />}
+                      {vocabFreeWriteResult && <FeedbackList lang={lang} result={vocabFreeWriteResult} />}
                     </section>
                   )}
                 </>

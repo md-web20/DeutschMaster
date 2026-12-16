@@ -170,7 +170,7 @@ export function VocabSection({ lang, progress, vocabulary, onProgressChange }: V
   useEffect(() => () => {
     autoListenId.current += 1
     quickReviewId.current += 1
-    if ('speechSynthesis' in window) stopSpeech()
+    stopSpeech()
   }, [])
 
   function resetStudy() {
@@ -254,7 +254,10 @@ export function VocabSection({ lang, progress, vocabulary, onProgressChange }: V
 
   function showSpeechNotice(message: string) {
     autoListenId.current += 1
+    quickReviewId.current += 1
     setAutoListening(false)
+    setQuickReviewing(false)
+    setQuickActiveWordId(null)
     setSpeechNotice(copy(lang, message, 'অডিও চালানো যায়নি। ব্রাউজারের স্পিচ ভয়েস সেটিংস পরীক্ষা করুন।'))
   }
 
@@ -287,14 +290,14 @@ export function VocabSection({ lang, progress, vocabulary, onProgressChange }: V
   function stopAutoListen() {
     autoListenId.current += 1
     setAutoListening(false)
-    if ('speechSynthesis' in window) stopSpeech()
+    stopSpeech()
   }
 
   function stopQuickRevision() {
     quickReviewId.current += 1
     setQuickReviewing(false)
     setQuickActiveWordId(null)
-    if ('speechSynthesis' in window) stopSpeech()
+    stopSpeech()
   }
 
   function startQuickRevision() {

@@ -94,6 +94,33 @@ const readingDistractorTrap = {
   bn: 'ভুল বক্তব্যেও পরিচিত শব্দ থাকতে পারে। পুরো দাবিটি মিলিয়ে দেখুন—কে কী করেছে, কোথায় ও কখন?',
 }
 
+const evidenceStopWords = new Set([
+  'aber', 'alle', 'also', 'als', 'am', 'an', 'auf', 'aus', 'bei', 'bin', 'bis', 'das', 'dass', 'dem', 'den',
+  'der', 'des', 'die', 'doch', 'dort', 'durch', 'ein', 'eine', 'einem', 'einen', 'einer', 'er', 'es', 'für',
+  'hat', 'haben', 'ich', 'im', 'in', 'ist', 'man', 'mit', 'nach', 'nicht', 'noch', 'oder', 'sein', 'sich',
+  'sie', 'sind', 'um', 'und', 'uns', 'vom', 'von', 'war', 'was', 'weil', 'wie', 'wir', 'zu', 'zur', 'the',
+  'and', 'for', 'from', 'have', 'has', 'into', 'its', 'not', 'that', 'the', 'their', 'they', 'this', 'was',
+  'were', 'with',
+])
+
+function evidenceKeywords(question: ModuleQuestion): string[] {
+  const normalize = (word: string) => word.normalize('NFC').toLocaleLowerCase()
+  const tokenize = (value: string) => value.match(/[\p{L}\p{N}][\p{L}\p{M}\p{N}'’-]*/gu) ?? []
+  const explicitKeywords = (question.evidenceKeywords ?? []).flatMap(tokenize)
+  const candidates = explicitKeywords.length ? explicitKeywords : [
+    ...tokenize(question.synonym).filter((word) => !evidenceStopWords.has(normalize(word))),
+    ...tokenize(question.evidenceSnippet ?? question.evidence)
+      .filter((word) => !evidenceStopWords.has(normalize(word)) && word.length >= 4),
+  ]
+  const uniqueCandidates = new Set<string>()
+  return candidates.filter((word) => {
+    const normalized = normalize(word)
+    if (!/\p{Script=Latin}/u.test(word) || uniqueCandidates.has(normalized)) return false
+    uniqueCandidates.add(normalized)
+    return true
+  })
+}
+
 export function LesenSection({ lang, progress, onProgressChange }: LesenSectionProps) {
   const [activeId, setActiveId] = useState(lesenExercises.find((item) => item.level === 'B1')?.id ?? lesenExercises[0].id)
   const [activeLessonKey, setActiveLessonKey] = useState('B1-1')
@@ -104,6 +131,8 @@ export function LesenSection({ lang, progress, onProgressChange }: LesenSectionP
   const [pencilMode, setPencilMode] = useState(false)
   const [clearMarksKey, setClearMarksKey] = useState(0)
   const [focusedEvidence, setFocusedEvidence] = useState('')
+  const [focusedEvidenceKeywords, setFocusedEvidenceKeywords] = useState<string[]>([])
+  const [focusedQuestionId, setFocusedQuestionId] = useState('')
   const filteredExercises = lesenExercises.filter((item) => level === 'All' || item.level === level)
   const lessonGroups = groupByLesson(filteredExercises)
   const activeLesson = lessonGroups.find((group) => group.key === activeLessonKey)
@@ -119,7 +148,6 @@ export function LesenSection({ lang, progress, onProgressChange }: LesenSectionP
   }
   const correctCount = exercise.questions.filter((question) => answers[question.id] === question.answer).length
   const savedWordIds = new Set(progress.customSavedWords.map((item) => item.id))
-  const highlightedEvidence = focusedEvidence ? [focusedEvidence] : []
   const strategyTip = exercise.strategyTip ?? {
     en: 'Match the meaning, not just an identical word. Check the surrounding sentence for proof.',
     bn: 'শুধু একই শব্দ নয়, অর্থের মিল খুঁজুন। প্রমাণের জন্য আশপাশের বাক্য পড়ুন।',
@@ -131,6 +159,8 @@ export function LesenSection({ lang, progress, onProgressChange }: LesenSectionP
     setAnswers({})
     setSubmitted(false)
     setFocusedEvidence('')
+    setFocusedEvidenceKeywords([])
+    setFocusedQuestionId('')
   }
 
   function chooseLesson(group: ReadingLessonGroup) {
@@ -139,6 +169,15 @@ export function LesenSection({ lang, progress, onProgressChange }: LesenSectionP
     setAnswers({})
     setSubmitted(false)
     setFocusedEvidence('')
+    setFocusedEvidenceKeywords([])
+    setFocusedQuestionId('')
+  }
+
+  function showEvidence(question: ModuleQuestion) {
+    const snippet = question.evidenceSnippet ?? question.evidence
+    setFocusedEvidence(snippet)
+    setFocusedEvidenceKeywords(evidenceKeywords(question))
+    setFocusedQuestionId(question.id)
   }
 
   function saveWord(item: VocabItem) {
@@ -192,6 +231,8 @@ export function LesenSection({ lang, progress, onProgressChange }: LesenSectionP
         setAnswers({})
         setSubmitted(false)
         setFocusedEvidence('')
+        setFocusedEvidenceKeywords([])
+        setFocusedQuestionId('')
       }} />
       <section className="module-lesson-navigation" aria-label={bilingual(lang, 'Reading lesson navigation', 'পড়ার পাঠ নির্বাচন')}>
         <nav className="module-lesson-pills" aria-label={bilingual(lang, 'Lessons', 'পাঠ')}>
@@ -240,8 +281,8 @@ export function LesenSection({ lang, progress, onProgressChange }: LesenSectionP
               text={exercise.passage}
               glossary={exercise.glossary}
               lang={lang}
-              highlightSentences={highlightedEvidence}
               focusSnippet={focusedEvidence}
+              focusKeywords={focusedEvidenceKeywords}
               pencilMode={pencilMode}
               clearMarksKey={clearMarksKey}
               onSaveWord={saveWord}
@@ -255,6 +296,9 @@ export function LesenSection({ lang, progress, onProgressChange }: LesenSectionP
           <div className="questions-title"><div><span className="section-kicker">{bilingual(lang, 'SHOW WHAT YOU UNDERSTOOD', 'আপনি কী বুঝেছেন দেখুন')}</span><h2>{bilingual(lang, 'Your questions', 'আপনার প্রশ্ন')}</h2></div><span>{exercise.questions.length} Q</span></div>
           {exercise.questions.map((question, index) => {
             const correct = isCorrect(question)
+            const targetClue = question.targetClue
+              ? learningText(lang, question.targetClue.en, question.targetClue.bn)
+              : question.keyword
             return (
               <article className={`reading-question card ${submitted ? correct ? 'question-correct' : 'question-incorrect' : ''}`} key={question.id}>
                 <div className="question-number">0{index + 1}</div>
@@ -263,6 +307,16 @@ export function LesenSection({ lang, progress, onProgressChange }: LesenSectionP
                     ? <><span lang="en">{question.prompt.en}</span><span lang="bn">{question.prompt.bn}</span></>
                     : learningText(lang, question.prompt.en, question.prompt.bn)}
                 </p>
+                <div className="reading-clue-card">
+                  <div className="reading-clue-item">
+                    <strong>{bilingual(lang, '🎯 Target clue', '🎯 নির্দিষ্ট লক্ষ্য (Target Clue)')}</strong>
+                    <span>{targetClue}</span>
+                  </div>
+                  <div className="reading-clue-item">
+                    <strong>{bilingual(lang, '🔑 Signal words to scan for', '🔑 সিগন্যাল শব্দ (Signal Words to Hunt)')}</strong>
+                    <span lang="de">{question.synonym || question.evidenceSnippet || question.evidence}</span>
+                  </div>
+                </div>
                 <div className="reading-answer-list">
                   {question.choices.map((choice) => (
                     <button
@@ -277,11 +331,23 @@ export function LesenSection({ lang, progress, onProgressChange }: LesenSectionP
                   ))}
                 </div>
                 {submitted && <div className="xray-breakdown">
-                  <div className="xray-title"><Diamond size={13} /> {lang === 'en' ? 'SYNONYM X-RAY' : 'সমার্থক শব্দ এক্স-রে'}</div>
-                  <div className="synonym-pair"><span>{question.keyword}</span><ArrowRight size={13} /><strong>{question.synonym}</strong></div>
-                  <p>{learningText(lang, question.xrayEn, question.xrayBn)}</p>
-                  <p className="distractor-trap"><strong>{bilingual(lang, 'Distractor trap', 'ভুল বিকল্পের ফাঁদ')}:</strong> {learningText(lang, (question.distractorTrap ?? readingDistractorTrap).en, (question.distractorTrap ?? readingDistractorTrap).bn)}</p>
-                  <button type="button" className="evidence-jump-button" onClick={() => setFocusedEvidence(question.evidenceSnippet ?? question.evidence)}>{bilingual(lang, '🔍 Show proof in passage', '🔍 গল্পে প্রমাণ দেখুন')}</button>
+                  <div className="xray-title"><Diamond size={13} /> {lang === 'en' ? 'GOETHE EXAM X-RAY' : 'গ্যেটে পরীক্ষার এক্স-রে'}</div>
+                  <button type="button" className="evidence-jump-button" onClick={() => showEvidence(question)}>{bilingual(lang, '🔍 Show proof in passage', '🔍 গল্পে প্রমাণ দেখুন')}</button>
+                  {focusedQuestionId === question.id && <div className="exam-breakdown-card" role="status">
+                    <div className="exam-breakdown-part">
+                      <strong>{bilingual(lang, '📌 Question keyword', '📌 প্রশ্নের কি-ওয়ার্ড (Question Keyword)')}</strong>
+                      <span>{question.keyword}</span>
+                    </div>
+                    <div className="exam-breakdown-part">
+                      <strong>{bilingual(lang, '🔍 Evidence words in the text', '🔍 টেক্সটের আসল শব্দ/সিনোনিম (Evidence in Text)')}</strong>
+                      <span>{question.synonym}</span>
+                    </div>
+                    <div className="exam-breakdown-part exam-breakdown-trap">
+                      <strong>{bilingual(lang, '⚠️ Goethe trap & logic', '⚠️ পরীক্ষকের ফাঁদ ও যুক্তি (Goethe Trap & Logic)')}</strong>
+                      <p>{learningText(lang, (question.distractorTrap ?? readingDistractorTrap).en, (question.distractorTrap ?? readingDistractorTrap).bn)}</p>
+                      <p>{learningText(lang, question.xrayEn, question.xrayBn)}</p>
+                    </div>
+                  </div>}
                   <span className="question-result">{correct ? bilingual(lang, 'Correct', 'সঠিক') : `${bilingual(lang, 'Correct answer', 'সঠিক উত্তর')}: ${displayAnswer(lang, question.answer)}`}</span>
                 </div>}
               </article>
